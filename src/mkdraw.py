@@ -24,6 +24,7 @@ MAT = {  # 기본색, 결 방향 표시 여부
     "mesh": ((222, 206, 150), False), "paint": ((178, 198, 186), False),
     "gwool": ((240, 214, 120), False), "shingle": ((92, 94, 98), False), "shingle2": ((72, 74, 78), False), "wrap2": ((58, 62, 70), False), "soffit": ((246, 247, 244), True),
     "tapeb": ((70, 112, 168), False), "butyl": ((52, 54, 60), False),
+    "pvcbr": ((124, 88, 58), False), "ucap": ((92, 64, 42), False),
 }
 S = 2  # 슈퍼샘플
 
@@ -968,6 +969,21 @@ for x in _PP:
         m += [B(x, (89 + 75 * i) if sy > 0 else (2311 - 75 - 75 * i), 1960 + 75 * i, 89, 75, 146, "bangbu") for i in range(5)]
 m += [B(-300, -300 + j * 296.2, 2546, 3000, 38, 38, "bangbu") for j in range(11)]
 SGM["bangbu-pagora"] = ("방부목 파고라 2.4×2.4m · 지붕 3.0×3.0m (콘크리트 기초·기둥받침)", m, "0:8|8:16|16:62|62:73")
+
+_LP = [0, 1175.5, 2351]
+m = [B(-300, -300, -100, 3040, 700, 100, "conc")]
+m += [B(x - 5, -5, 0, 99, 99, 5, "metal") for x in _LP] + [B(x - 5, 10, 5, 5, 69, 120, "metal") for x in _LP] + [B(x + 89, 10, 5, 5, 69, 120, "metal") for x in _LP]
+n1 = len(m)
+m += [B(x, 0, 5, 89, 89, 1995, "bangbu") for x in _LP]
+n2 = len(m)
+m += [B(a, 51, z, 1086.5, 38, 89, "bangbu") for a in (89, 1264.5) for z in (150, 1861)]
+n3 = len(m)
+for x0 in (0, 1220):
+    m += [B(x0 + 20 + k * 100, 89, 150, 25, 5, 1800, "pvcbr") for k in range(12)]
+    m += [B(x0, 94, 170 + k * 100, 1220, 5, 25, "pvcbr") for k in range(18)]
+    m += [B(x0 + 3, 87, 1943, 1214, 14, 14, "ucap"), B(x0 + 3, 87, 143, 1214, 14, 14, "ucap")]
+    m += [B(x0, 87, 155, 12, 14, 1790, "ucap"), B(x0 + 1208, 87, 155, 12, 14, 1790, "ucap")]
+SGM["lattice-garimak"] = ("PVC 래티스 가림막 2.44m · 높이 2.0m (기둥받침·4×4 기둥 3개)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n1, n1, n2, n2, n3, n3, len(m)))
 
 if __name__ == "__main__":
     root = os.path.dirname(os.path.abspath(__file__))
