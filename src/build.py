@@ -792,7 +792,9 @@ def page(path, title, desc, body, active="", jsonld=None, img=None):
         body = body.replace('<section class="cta">', _bh + '<section class="cta">', 1) if '<section class="cta">' in body else body + _bh
         if _bb.get("faq"):
             _qe = [{"@type": "Question", "name": _q, "acceptedAnswer": {"@type": "Answer", "text": _a}} for _q, _a in _bb["faq"]]
-            _ex = [j for j in (jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])) if isinstance(j, dict) and j.get("@type") == "FAQPage"]
+            _jl = jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])
+            _jl = _jl + [g for j in _jl if isinstance(j, dict) for g in j.get("@graph", [])]
+            _ex = [j for j in _jl if isinstance(j, dict) and j.get("@type") == "FAQPage"]
             if _ex: _ex[0]["mainEntity"] = list(_ex[0].get("mainEntity", [])) + _qe
             elif "FAQPage" not in body:
                 _fq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": _qe}
