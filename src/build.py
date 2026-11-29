@@ -688,6 +688,8 @@ def _newrel(path, body):
     return ('<section class="wrap sec"><h2>새로 올라온 관련 글</h2><div class="pl hs">' + "".join(f'<a class="pc" href="/news/{p["slug"]}.html"><b>{html.escape(p["title"])}</b><span>{p.get("date", "")}</span></a>' for p in hit) + '</div></section>')
 # 검색 클릭률 개선: data/title_override.json {"경로.html": {"title": .., "desc": .., "date": .., "why": ..}} — 주간 자동 작업이 서치콘솔 실적 보고 고침
 TOV = json.load(open(f"{ROOT}/data/title_override.json", encoding="utf-8")) if os.path.exists(f"{ROOT}/data/title_override.json") else {}
+# 순위 보강: data/page_boost.json {"경로.html": {"h": 제목, "lead": [문단], "faq": [[질문, 답]]}} — 노출 많은데 7~15위인 페이지에 검색어 맞춤 요약·FAQ
+BOOST = json.load(open(f"{ROOT}/data/page_boost.json", encoding="utf-8")) if os.path.exists(f"{ROOT}/data/page_boost.json") else {}
 _THC = {}
 def _thumbs(body):
     """목록 카드의 lazy 사진: 480px webp 썸네일 + srcset + width/height(모바일 속도·화면 들썩임 방지)."""
@@ -782,6 +784,19 @@ def page(path, title, desc, body, active="", jsonld=None, img=None):
     _nr = _newrel(path, body)
     if _nr: body = body.replace('<section class="cta">', _nr + '<section class="cta">', 1) if '<section class="cta">' in body else body + _nr
     if path not in _SW_SKIP and "<table" in body and "/p/" not in path: body = _tbl_cards(body)
+    if path in BOOST:
+        _bb = BOOST[path]
+        _bh = '<section class="wrap sec"><h2>' + E(_bb.get("h", "한눈에 정리")) + '</h2>' + "".join(f'<p>{E(_p)}</p>' for _p in _bb.get("lead", []))
+        if _bb.get("faq"): _bh += '<h3>자주 묻는 질문</h3>' + "".join(f'<details><summary>{E(_q)}</summary><p>{E(_a)}</p></details>' for _q, _a in _bb["faq"])
+        _bh += '</section>'
+        body = body.replace('<section class="cta">', _bh + '<section class="cta">', 1) if '<section class="cta">' in body else body + _bh
+        if _bb.get("faq"):
+            _qe = [{"@type": "Question", "name": _q, "acceptedAnswer": {"@type": "Answer", "text": _a}} for _q, _a in _bb["faq"]]
+            _ex = [j for j in (jsonld if isinstance(jsonld, list) else ([jsonld] if jsonld else [])) if isinstance(j, dict) and j.get("@type") == "FAQPage"]
+            if _ex: _ex[0]["mainEntity"] = list(_ex[0].get("mainEntity", [])) + _qe
+            elif "FAQPage" not in body:
+                _fq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": _qe}
+                jsonld = _fq if jsonld is None else ((jsonld if isinstance(jsonld, list) else [jsonld]) + [_fq])
     if path in TOV: title = TOV[path].get("title") or title; desc = TOV[path].get("desc") or desc
     title = _tshort(title)
     if path in _REL:
