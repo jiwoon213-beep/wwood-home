@@ -563,3 +563,13 @@ CITY += [("anyang","안양","gyeonggi-south"),("bucheon","부천","gyeonggi-sout
  ("iksan","익산","jeonbuk"),("jeongeup","정읍","jeonbuk"),
  ("mokpo","목포","gwangju-jeonnam"),("gwangyang","광양","gwangju-jeonnam"),("naju","나주","gwangju-jeonnam"),
  ("sokcho","속초","gangwon"),("donghae","동해","gangwon"),("seogwipo","서귀포","jeju")]
+
+# 2026-11-29 보강
+BIZ += [
+ _b("esthetic", "피부관리실·에스테틱", "피부관리샵·에스테틱·뷰티 관리실", "관리룸 가벽·흡음, 세면 구역 방수, 수건·제품 수납장, 간접 조명", ["gypsum", "sound", "tile", "jipseong"], ["관리룸 사이 가벽 속에 흡음재를 채워 대화 소리가 새지 않게 합니다.", "물 쓰는 세면대 주변 벽은 방수 석고보드·타일로 마감합니다."], [("/qna/pibu-gwanrisil-interior.html", "피부관리실 인테리어"), ("/qna/seokgo-kanmagi.html", "석고 칸막이")]),
+ _b("printshop", "인쇄소·출력소", "출력실·복사·인쇄 매장·현수막 출력", "대형 출력기 자리 바닥·배선, 재단 작업대, 용지 선반, 접수 카운터", ["jipseong", "gujo", "hapan", "hardware"], ["출력기·코팅기가 많으니 콘센트와 배선 경로를 전기 업체와 먼저 정합니다.", "용지 묶음은 무거우니 선반을 두껍게 짜고 벽·바닥에 단단히 고정합니다."], [("/qna/changgo-seonban.html", "튼튼한 선반"), ("/qna/table-sangpan-jejak.html", "작업대 상판")]),
+]
+GJ += [
+ ("booth", "붙박이 소파·부스 좌석", "식당·카페 벽쪽 벤치·부스 좌석", ["좌석 줄 길이와 테이블 위치를 정하고 앉는 높이·깊이를 맞춥니다.", "구조재로 좌석 틀을 짜고 합판으로 덮은 뒤 벽 하지에 고정합니다.", "등받이·방석은 쿠션 업체와 치수를 맞추고, 아래쪽은 수납이나 몰딩으로 마감합니다."],
+  ["gujo", "hapan", "molding", "film"], [("/qna/sikdang-booth-sofa.html", "식당 부스 좌석 만들기"), ("/qna/bench-nopi.html", "벤치 높이·깊이"), ("/qna/geosil-sunap-bench.html", "수납 벤치")]),
+]
