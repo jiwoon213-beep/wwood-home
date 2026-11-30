@@ -2644,7 +2644,7 @@ var h=location.hash.slice(1);if(h){{var ix=[].slice.call(sl.children).findIndex(
                              (r"필름", "film"), (r"몰딩|걸레받이", "molding"), (r"침목", "chimmok"), (r"타일", "tile"), (r"문짝|방문|도어|문틀|중문", "door"), (r"흡음|방음", "sound"), (r"피스|타카|경첩|철물", "hardware"), (r"온실|비닐하우스|골조|파고라|퍼걸러|창고", "gujo"), (r"아트월|원목|라왕|테이블|선반|책상", "jipseong"), (r"벽|천장", "gypsum")]:
                 if re.search(rx_, v["title"]) and sl_ not in _ms: _ms.append(sl_)
         if not _ms:
-            _cf = {"deck": "bangbu", "greenhouse": "gujo", "furniture": "jipseong", "kitchen": "jipseong", "exterior": "siding", "wall": "gypsum", "floor": "maru", "finish": "film", "electric": "insul", "door": "door", "tool": "hardware"}.get(v["cat"])
+            _cf = {"deck": "bangbu", "greenhouse": "gujo", "furniture": "jipseong", "kitchen": "jipseong", "exterior": "siding", "wall": "gypsum", "floor": "maru", "finish": "film", "door": "door", "tool": "hardware"}.get(v["cat"])
             if _cf: _ms = [_cf]
         _mm = [m for sl_ in _ms for m in MATS if m["slug"] == sl_][:2]
         _vx = '<section class="wrap sec"><h2>영상 정보</h2><div class="tw"><table class="rt"><tbody>' + \
