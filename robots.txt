@@ -1,65 +1,86 @@
 User-agent: *
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Googlebot
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Bingbot
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Yeti
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Daumoa
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: GPTBot
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Claude-SearchBot
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Claude-User
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: PerplexityBot
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Perplexity-User
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Google-Extended
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Applebot
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Applebot-Extended
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Bravebot
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: DuckAssistBot
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: Amazonbot
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: meta-externalagent
 Allow: /
+Disallow: /bupum/p/*.html
 
 User-agent: CCBot
 Allow: /
+Disallow: /bupum/p/*.html
 
 Sitemap: https://www.wwood.co.kr/sitemap.xml
 Sitemap: https://www.wwood.co.kr/sitemap-video.xml

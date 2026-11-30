@@ -1,6 +1,6 @@
 from urllib.parse import quote
 import glob
-import collections, re
+import collections, re, hashlib
 #!/usr/bin/env python3
 """월드건축자재 홍보 사이트 생성기. python3 build.py [BASE_URL]"""
 import csv, html, json, math, os, re, shutil, sys, datetime
@@ -227,15 +227,18 @@ SGXFQ.update({
  "ebod-dobae": [("이보드 위에 바로 도배해도 되나요?", "이보드는 표면에 도배용 면이 있는 제품이 많아 바로 도배하기도 하지만, 이음매는 테이프·퍼티로 정리해야 자국이 덜 보입니다."), ("이보드 두께는?", "두께별 쓰임은 /bigyo/eboard-duggae.html 에 정리했습니다.")],
 })
 
-def _autofq(key, have, n=3):
-    """자재 페이지 자동 FAQ — 그 자재의 최신 하는 법 Q&A 답 첫 문장 + 링크(새 글이 허브에서 바로 링크되게)."""
+def _autofq(key, have, n=3, seed=None):
+    """자재 페이지 자동 FAQ — 그 자재의 최신 하는 법 Q&A 답 첫 문장 + 링크(새 글이 허브에서 바로 링크되게).
+    seed 를 주면(용어·시공법·비교 같은 개별 페이지) 최신순 대신 seed+slug 해시순으로 골라, 새 Q&A가 생겨도 대부분 페이지 본문이 그대로 유지되게 함(lastmod 안정)."""
     try:
         from qna_data import QNA as _Q
     except Exception:
         return []
     hv = {q for q, a in have}
     out = []
-    for q in reversed(_Q):
+    _src = list(reversed(_Q))
+    if seed: _src = sorted(_src, key=lambda q: hashlib.md5(f"{seed}|{q[0]}".encode()).hexdigest())
+    for q in _src:
         if len(q) > 6 and key in (q[6] or []):
             t = q[1].split(" — ")[0].strip()
             if not t.endswith("?"):
@@ -2236,7 +2239,7 @@ def build():
         _sq.append((f"{nm} 시공도 맡길 수 있나요?", "네. 월드아키텍쳐(실내건축공사업 등록)가 대전·세종에서 직접 시공합니다. 전화 042-545-2900으로 문의하세요."))
         _sq.append(("자재를 원하는 크기로 잘라 주나요?", f"네. 대전 {ADDR} 매장에서 원하는 크기로 재단해 드리고, 전국 용달 배송도 됩니다."))
         _sq += [tuple(x) for x in SGXFQ.get(slug, [])]
-        if ms: _sq += _autofq(ms if isinstance(ms, str) else ms[0], _sq, 2)
+        if ms: _sq += _autofq(ms if isinstance(ms, str) else ms[0], _sq, 2, seed=slug)
         ALLFAQ.append(("자재 시공법", _sq[:3], f"/sigongbeop/{slug}.html", nm))
         body = body.replace("<!--SGFAQ-->", f'<section class="wrap sec"><h2>{E(nm)} 자주 묻는 질문</h2>' + faqslide(_sq) + '</section>')
         ld = [{"@context": "https://schema.org", "@type": "HowTo", "name": title.split(" — ")[0], "description": lead,
@@ -2467,7 +2470,7 @@ var h=location.hash.slice(1);if(h){{var ix=[].slice.call(sl.children).findIndex(
             if r[0] in ("물", "물 흡수", "관리", "시공", "작업"):
                 out.append((f"{_jo(a, '과', '와')} {b}, {_jo(r[0], '은', '는')} 어떻게 다른가요?", f"{_jo(a, '은', '는')} {r[1]}, {_jo(b, '은', '는')} {r[2]}.")); break
         out += [tuple(x) for x in c.get("faq", [])]
-        out += _autofq((c.get("mats") or [""])[0], out, 2)
+        out += _autofq((c.get("mats") or [""])[0], out, 2, seed=c.get("slug") or str(c.get("t", "")))
         out.append(("매장에서 실물을 볼 수 있나요?", "대전 유성구 영진종합목재(월드건축자재) 매장에서 실물을 비교해 보실 수 있고, 원하는 크기로 재단해 전국 배송도 합니다. 전화 문의 후 방문하시면 편합니다."))
         return out
     for c in CMP:
@@ -2717,7 +2720,7 @@ var h=location.hash.slice(1);if(h){{var ix=[].slice.call(sl.children).findIndex(
                 _alt = re.split(r"[(·,]", t[1])[0].strip(); _ks = [k for k in (key, _alt) if 2 <= len(k) <= 8 and " " not in k]; links += [(f"/qna/{x[0]}.html", x[1].split(" — ")[0]) for x in sorted(__import__("qna_data").QNA, key=lambda x: key not in x[1]) if any(k in x[1].split(" — ")[0] for k in _ks) and f"/qna/{x[0]}.html" not in [h for h, _ in links]][:6]
                 fq = [(f"{t[0]} 뜻이 뭔가요?", f"{t[1]}. {t[2]}"), *([(f"{t[0]}{_eun} 현장에서 어떻게 쓰나요?", t[5])] if len(t) > 5 and t[5] else []), (f"{t[0]}{_eun} 표준어로 뭐라고 하나요?", f"표준어·우리말로는 '{t[1]}'(이)라고 합니다. 현장·지역에 따라 조금 다르게 쓰기도 합니다.")]
                 _ym = _YM.get(t[4], {}); fq = fq[:1] + [tuple(x) for x in _ym.get("fq", [])] + [x for x in fq[1:] if not ("표준어" in x[0] and any("표준어" in y[0] for y in _ym.get("fq", [])))]
-                if len(t) > 3 and t[3]: fq += _autofq(t[3], fq, 2)
+                if len(t) > 3 and t[3]: fq += _autofq(t[3], fq, 2, seed=t[4] or t[0])
                 ld = {"@context": "https://schema.org", "@graph": [{"@type": "DefinedTerm", "name": t[0], "description": f"{t[1]}. {t[2]}", "inDefinedTermSet": "https://www.wwood.co.kr/yongeo.html"},
                       {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fq]}]}
                 page(f"yongeo/{t[4]}.html", f"{t[0]} 뜻 — {t[1]}" + (" · 어원·예문" if _ym.get("yu") else "") + " | 현장 용어 · 영진목재", (f"{t[0]} 뜻: {t[1]}. {_ym['yu']} {t[2]}" if _ym.get("yu") else f"{t[0]} 뜻: {t[1]}. {t[2]}")[:155],
@@ -3202,7 +3205,7 @@ EV.forEach(function(s){var t=document.createElement("tr");t.innerHTML="<td>"+s[1
 - [공간 사진 둘러보기]({BASE}/gonggan/) · [인테리어 트렌드]({BASE}/trend/)
 - [전국 배송 지역]({BASE}/jeonguk/) · [시공팀 연결]({BASE}/yeongyeol/)
 """)
-    open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\n\nUser-agent: Googlebot\nAllow: /\n\nUser-agent: Bingbot\nAllow: /\n\nUser-agent: Yeti\nAllow: /\n\nUser-agent: Daumoa\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ChatGPT-User\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: Claude-SearchBot\nAllow: /\n\nUser-agent: Claude-User\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Perplexity-User\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nUser-agent: Applebot\nAllow: /\n\nUser-agent: Applebot-Extended\nAllow: /\n\nUser-agent: Bravebot\nAllow: /\n\nUser-agent: DuckAssistBot\nAllow: /\n\nUser-agent: Amazonbot\nAllow: /\n\nUser-agent: meta-externalagent\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap-video.xml\nSitemap: {BASE}/sitemap-products.xml\nSitemap: {BASE}/sitemap-apt.xml\nSitemap: {BASE}/rss.xml\n\n#DaumWebMasterTool:99e0908a419948d27287fb3d562fb5c6a299e4c3c385ed57b261247546dd22cc:VC4npJliHmrJLtJDnWYFDA==\n")
+    open(f"{OUT}/robots.txt", "w").write(f"User-agent: *\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Bingbot\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Yeti\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Daumoa\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: OAI-SearchBot\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: ChatGPT-User\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: GPTBot\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: ClaudeBot\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Claude-SearchBot\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Claude-User\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: PerplexityBot\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Perplexity-User\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Google-Extended\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Applebot\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Applebot-Extended\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Bravebot\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: DuckAssistBot\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: Amazonbot\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: meta-externalagent\nAllow: /\nDisallow: /bupum/p/*.html\n\nUser-agent: CCBot\nAllow: /\nDisallow: /bupum/p/*.html\n\nSitemap: {BASE}/sitemap.xml\nSitemap: {BASE}/sitemap-video.xml\nSitemap: {BASE}/sitemap-products.xml\nSitemap: {BASE}/sitemap-apt.xml\nSitemap: {BASE}/rss.xml\n\n#DaumWebMasterTool:99e0908a419948d27287fb3d562fb5c6a299e4c3c385ed57b261247546dd22cc:VC4npJliHmrJLtJDnWYFDA==\n")
     today = datetime.date.today().isoformat()
     # lastmod: 내용이 실제로 바뀐 날만 갱신(매일 오늘 날짜면 구글이 lastmod를 무시함)
     _lmf = f"{ROOT}/data/lastmod.json"
@@ -3216,8 +3219,12 @@ EV.forEach(function(s){var t=document.createElement("tr");t.innerHTML="<td>"+s[1
         i0, i1 = b.find(b"<main"), b.rfind(b"</main>")
         if i0 >= 0 and i1 > i0: b = b[i0:i1]  # 메뉴·바닥글 변경은 빼고 본문만 비교
         b = re.sub(rb"<head>.*?</head>", b"", b, flags=re.S)
-        h = "m1" + hashlib.md5(b).hexdigest()[:12]
-        if _lm.get(u, [None])[0] != h: _lm[u] = [h, today]
+        b = re.sub(rb'<i class="newb">NEW</i>', b"", b)  # NEW 표시가 붙고 빠지는 것만으로는 '내용 바뀜'이 아님
+        b = re.sub(rb"20\d\d-\d\d-\d\d", b"", b)  # '기준일 2026-11-30' 같은 날짜만 바뀐 것도 제외
+        h = "m2" + hashlib.md5(b).hexdigest()[:12]
+        _pv = _lm.get(u, [None, None])
+        if _pv[0] is None: _lm[u] = [h, today]
+        elif _pv[0] != h: _lm[u] = [h, _pv[1] if not str(_pv[0]).startswith("m2") else today]  # 해시 방식 바꾼 첫 빌드는 날짜 유지
         return _lm[u][1]
     LMD = {u: _lmod(u) for u in SITEMAP}
     json.dump(_lm, open(_lmf, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
