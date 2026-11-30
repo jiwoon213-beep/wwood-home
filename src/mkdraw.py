@@ -27,6 +27,7 @@ MAT = {  # 기본색, 결 방향 표시 여부
     "pvcbr": ((124, 88, 58), False), "ucap": ((92, 64, 42), False),
     "birch": ((234, 214, 178), True), "birch2": ((226, 196, 150), True),
     "factron": ((206, 212, 220), False),
+    "mtex": ((238, 236, 228), False),
 }
 S = 2  # 슈퍼샘플
 
@@ -1029,6 +1030,21 @@ m = _wall(3000, 2400) + [B(995, 0, 0, 10, 1, 2400, "gap"), B(1995, 0, 0, 10, 1, 
 m += [B(0, 0, 0, 999, 5, 2400, "factron"), B(1000, 0, 0, 999, 5, 2400, "factron"), B(2000, 0, 0, 1000, 5, 2400, "factron")]
 m += [B(975, 5, 0, 50, 1, 2400, "sil"), B(1975, 5, 0, 50, 1, 2400, "sil"), B(0, 5, 2350, 3000, 1, 50, "sil"), B(0, 5, 0, 3000, 1, 50, "sil")]
 SGM["factron-gyeollo"] = ("팩트론 결로 단열 벽 3.0×2.4m (단면접착 5T 세로 3장)", m, "0:1|1:3|3:6|6:10")
+
+m = [B(0, 0, -100, 3600, 3000, 100, "conc"), B(0, 0, 0, 3600, 30, 30, "daru"), B(0, 2970, 0, 3600, 30, 30, "daru")]
+_FX = [min(max(k * 300 - 15, 0), 3570) for k in range(13)]
+m += [B(x, 30, 0, 30, 2940, 30, "daru") for k, x in enumerate(_FX) if k not in (4, 8)]
+n1 = len(m)
+m += [B(_FX[k], 30, 0, 30, 2940, 30, "gujo") for k in (4, 8)]
+n2 = len(m)
+def _texrow(i):
+    y = i * 300; xs = [0, 600, 1200, 1800, 2400, 3000, 3600] if i % 2 == 0 else [0, 300, 900, 1500, 2100, 2700, 3300, 3600]
+    return [B(a + 2, y + 2, 30, b - a - 4, 296, 12, "mtex") for a, b in zip(xs, xs[1:])]
+for i in range(1, 9): m += _texrow(i)
+n3 = len(m)
+m += _texrow(0) + _texrow(9)
+m += [B(-20, -20, 30, 3640, 20, 50, "white"), B(-20, 0, 30, 20, 3000, 50, "white")]
+SGM["tex-cheonjang"] = ("천장 텍스(마이텍스) 교체 3.6×3.0m (아래에서 본 모습)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n1, n1, n2, n2, n3, n3, len(m)))
 
 if __name__ == "__main__":
     root = os.path.dirname(os.path.abspath(__file__))
