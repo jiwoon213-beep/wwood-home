@@ -1,41 +1,52 @@
-"""우리 유튜브 일반영상·라이브(yt_all.tsv L·V)를 낮은 화질로 받아, 설명란 챕터(0:00 ○○) 시간마다 장면을 뽑음.
-챕터가 없으면 영상 길이를 고르게 나눠 최대 10장. 결과: src/assets/vc/<id>-<초>.jpg(640x360), src/data/vchapters.json {id: [[초, 설명], ...]}.
-이미 처리한 영상은 건너뜀. 한 번에 MAXV 개."""
-import os, re, json, gzip, subprocess, sys, time
-MAXV = int(os.environ.get("MAXV", "400")); DEADLINE = time.time() + int(os.environ.get("SECS", "15000"))
+"""우리 유튜브 일반영상·라이브(yt_all.tsv L·V)의 장면을 챕터(설명란 0:00 ○○)마다 뽑음.
+유튜브 미리보기 장면 묶음(storyboard, 320x180)을 받아 챕터 시간의 칸을 잘라 냄. 챕터가 없으면 고르게 10장.
+결과: src/assets/vc/<id>-<초>.jpg, src/data/vchapters.json {id: [[초, 설명], ...]}. 이미 처리한 영상은 건너뜀."""
+import os, re, json, gzip, io, time, urllib.request
+from PIL import Image
+MAXV = int(os.environ.get("MAXV", "400"))
 OUT = "src/assets/vc"; os.makedirs(OUT, exist_ok=True)
 JP = "src/data/vchapters.json"
 M = json.load(open(JP, encoding="utf-8")) if os.path.exists(JP) else {}
 D = json.load(gzip.open("src/data/vdesc.json.gz"))
 rows = [l.rstrip("\n").split("\t") for l in open("src/data/yt_all.tsv", encoding="utf-8") if l.count("\t") >= 4]
 todo = [r for r in rows if r[1] in ("L", "V") and r[0] not in M][:MAXV]
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36", "Accept-Language": "ko-KR,ko;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
+def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read()
 def ts(s):
     p = [int(x) for x in s.split(":")]; return p[0] * 60 + p[1] if len(p) == 2 else p[0] * 3600 + p[1] * 60 + p[2]
-def save():
-    json.dump(M, open(JP, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+sheets = {}
 done = 0
 for vid, typ, _, _, title in todo:
-    if time.time() > DEADLINE: break
+    try:
+        h = get(f"https://www.youtube.com/watch?v={vid}").decode("utf-8", "ignore")
+    except Exception as e:
+        print("FAIL page", vid, e); continue
+    m = re.search(r'"playerStoryboardSpecRenderer":\{"spec":"([^"]+)"', h); L = re.search(r'"lengthSeconds":"(\d+)"', h)
+    if not m: print("FAIL spec", vid, "consent" if "consent" in h[:5000] else ""); continue
+    spec = json.loads('"' + m.group(1) + '"').split("|"); base = spec[0]; lv = len(spec) - 2
+    w, hh, cnt, cols, rws, itv, name, sigh = spec[-1].split("#"); w, hh, cnt, cols, rws, itv = map(int, (w, hh, cnt, cols, rws, itv))
+    dur = int(L.group(1)) if L else cnt * itv // 1000
     desc = (D.get(vid) or [""])[0] or ""
     ch = [(ts(t), c.strip()[:60]) for t, c in re.findall(r"(?m)^\s*\[?(\d{1,2}:\d{2}(?::\d{2})?)\]?\s*[-–:]?\s*(.+)$", desc)]
-    fn = f"/tmp/{vid}.mp4"
-    r = subprocess.run(["yt-dlp", "-q", "--no-warnings", "-f", "bv*[height<=480][ext=mp4]/bv*[height<=480]/b[height<=480]", "-o", fn, f"https://www.youtube.com/watch?v={vid}"], capture_output=True, text=True, timeout=600)
-    if not os.path.exists(fn):
-        print("FAIL", vid, r.stderr[-300:]); continue
-    dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", fn], capture_output=True, text=True).stdout.strip() or 0)
+    ch = [(t, c) for t, c in ch if t < dur]
     if len(ch) < 2:
-        n = max(3, min(10, int(dur // 60)))
-        ch = [(int(dur * (k + 0.5) / n), "") for k in range(n)]
+        n = max(3, min(10, dur // 60)); ch = [(int(dur * (k + 0.5) / n), "") for k in range(n)]
     out = []
     for i, (t, c) in enumerate(ch):
         nxt = ch[i + 1][0] if i + 1 < len(ch) else dur
-        s = min(max(t + 3, t + (nxt - t) * 0.3), max(0, dur - 1))  # 챕터 시작 자막 화면을 피해 조금 뒤
-        fp = f"{OUT}/{vid}-{int(s)}.jpg"
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(s), "-i", fn, "-frames:v", "1", "-vf", "scale=640:360:force_original_aspect_ratio=decrease,pad=640:360:(ow-iw)/2:(oh-ih)/2", "-q:v", "5", fp])
-        if os.path.exists(fp) and os.path.getsize(fp) > 4000: out.append([int(s), c])
-    os.remove(fn)
+        s = int(min(max(t + 3, t + (nxt - t) * 0.3), max(0, dur - 2)))
+        k = min(cnt - 1, s * 1000 // itv); per = cols * rws; sh, pos = k // per, k % per
+        url = base.replace("$L", str(lv)).replace("$N", name.replace("$M", str(sh))) + "&sigh=" + sigh
+        try:
+            if url not in sheets: sheets.clear(); sheets[url] = Image.open(io.BytesIO(get(url))).convert("RGB")
+            im = sheets[url]; x, y = (pos % cols) * w, (pos // cols) * hh
+            fr = im.crop((x, y, x + w, y + hh))
+            if fr.size != (320, 180): fr = fr.resize((320, 180))
+            fp = f"{OUT}/{vid}-{s}.jpg"; fr.save(fp, "JPEG", quality=85); out.append([s, c])
+        except Exception as e:
+            print("FAIL sheet", vid, e)
     M[vid] = out; done += 1
-    if done % 20 == 0: save()
     print("ok", vid, len(out))
-save()
+    time.sleep(0.5)
+json.dump(M, open(JP, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 print("videos", done, "total", len(M), "frames", sum(len(v) for v in M.values()))
