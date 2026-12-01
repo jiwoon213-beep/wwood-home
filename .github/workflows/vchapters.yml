@@ -1,0 +1,33 @@
+name: 유튜브 영상 챕터별 장면 뽑기
+on:
+  push:
+    paths: ['.github/workflows/vchapters.yml']
+  schedule: [{ cron: '40 13 * * *' }]   # 22:40 KST (새 영상만)
+  workflow_dispatch:
+    inputs: { maxv: { default: '400' } }
+permissions:
+  contents: write
+concurrency: { group: vchapters, cancel-in-progress: false }
+jobs:
+  frames:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q -U yt-dlp
+      - run: python3 .github/scripts/fetch_vchapters.py
+        env: { MAXV: "${{ github.event.inputs.maxv || '400' }}", SECS: "15000" }
+      - name: commit
+        if: always()
+        run: |
+          [ -z "$(git status --porcelain src/assets/vc src/data/vchapters.json)" ] && { echo "no change"; exit 0; }
+          git config user.name "wwood-build-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/assets/vc src/data/vchapters.json && git commit -q -m "유튜브 영상 챕터별 장면 갱신"
+          git pull -q --rebase -X theirs
+          cd src && python3 build.py https://www.wwood.co.kr && cp -r out/. .. && rm -rf out && cd ..
+          test -f CNAME && test -f .nojekyll && test -f googlebdb67d0a828cfb44.html && test -f naverba93ea476932b627cd632929e26465dd.html
+          git add -A && git commit -q -m "영상 챕터 장면 반영" || true
+          git pull -q --rebase -X theirs && git push
