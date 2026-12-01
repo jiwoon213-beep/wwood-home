@@ -1,0 +1,51 @@
+"""쇼핑몰(wwood.kr) 상품 상세에 올린 우리 현장·시공·실물 사진을 홈페이지로 가져옴(사장님 2026-12-02 "wwood.kr 시공사진 전부 우리 것, 전부 올려도 된다").
+상품 상세(shoplist.php?idx=..&pmode=view)의 편집기 사진(/common/ezs_editor/popup/upload/...)을 받음.
+뺌: 여러 상품에 같이 붙은 안내 그림(3개 상품 이상), 가로 500 미만, 아주 긴 세로 그림, 글자 위주 그림(흰 배경 비율 높음).
+저장: src/assets/mallp/<상품id>-<n>.jpg (가로 최대 1200, 위치정보 등 메타 제거), 목록 src/data/mallphotos.json {id: [[파일, 원래 이름], ...]}"""
+import os, io, re, json, time, collections, urllib.request, urllib.parse
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image, ImageStat
+R = os.path.join(os.path.dirname(__file__), "..", "..", "src")
+D = os.path.join(R, "assets", "mallp"); os.makedirs(D, exist_ok=True)
+JP = os.path.join(R, "data", "mallphotos.json")
+OLD = json.load(open(JP, encoding="utf-8")) if os.path.exists(JP) else {}
+UA = {"User-Agent": "Mozilla/5.0 wwood-mallphotos"}
+def get(u, t=20): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read()
+ids = [l.split("\t")[0] for l in open(os.path.join(R, "data", "products.tsv"), encoding="utf-8") if not l.startswith("#") and l.count("\t") >= 3]
+RX = re.compile(r"(?:https?:)?(?://(?:www\.)?wwood\.kr)?(?:\.\./)*/?common/ezs_editor/popup/upload/[^\"'\s<>)]+?\.(?:jpe?g|png)", re.I)
+def page(i):
+    try:
+        h = get(f"https://wwood.kr/home/mall/shoplist.php?idx={i}&pmode=view").decode("utf-8", "ignore")
+        return i, list(dict.fromkeys("/common/" + m.split("/common/", 1)[1] for m in RX.findall(h)))
+    except Exception as e:
+        print("page fail", i, e); return i, []
+with ThreadPoolExecutor(6) as ex: P = dict(ex.map(page, ids))
+cnt = collections.Counter(u for v in P.values() for u in v)
+def textish(im):
+    s = im.convert("L").resize((96, 96))
+    px = list(s.getdata()); white = sum(p > 235 for p in px) / len(px)
+    return white > 0.5
+def one(a):
+    i, n, u = a
+    out = f"{i}-{n}.jpg"
+    if os.path.exists(os.path.join(D, out)): return i, out, u
+    try:
+        im = Image.open(io.BytesIO(get("https://wwood.kr" + u))); im.seek(0); im = im.convert("RGB")
+        if im.width < 500 or im.height > im.width * 2.2 or textish(im): return i, None, u
+        if im.width > 1200: im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
+        im.save(os.path.join(D, out), "JPEG", quality=80, optimize=True, progressive=True)  # 새로 저장 → EXIF·위치정보 없음
+        return i, out, u
+    except Exception as e:
+        print("img fail", u, e); return i, None, u
+jobs = []
+for i, v in P.items():
+    n = 0
+    for u in v:
+        if cnt[u] >= 3: continue
+        n += 1; jobs.append((i, n, u))
+M = collections.defaultdict(list)
+with ThreadPoolExecutor(6) as ex:
+    for i, out, u in ex.map(one, jobs):
+        if out: M[i].append([out, urllib.parse.unquote(u.rsplit("/", 1)[1])[:80]])
+json.dump(dict(sorted(M.items(), key=lambda x: int(x[0]))), open(JP, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+print("products", len(P), "with photos", len(M), "photos", sum(len(v) for v in M.values()), "candidates", len(jobs))

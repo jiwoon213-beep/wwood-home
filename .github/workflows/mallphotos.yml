@@ -1,0 +1,25 @@
+name: 쇼핑몰 상세 현장 사진 가져오기
+on:
+  push: { paths: ['.github/workflows/mallphotos.yml', '.github/scripts/fetch_mallphotos.py'] }
+  schedule: [{ cron: '11 19 * * 1' }]   # 매주 화 04:11 KST
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: vendors, cancel-in-progress: false }
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install -q pillow
+      - run: python3 .github/scripts/fetch_mallphotos.py
+      - name: commit
+        run: |
+          [ -z "$(git status --porcelain src/assets/mallp src/data/mallphotos.json)" ] && { echo "no change"; exit 0; }
+          git config user.name "wwood-build-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add src/assets/mallp src/data/mallphotos.json && git commit -qm "쇼핑몰 상세 현장 사진 가져오기"
+          for i in 1 2 3; do git pull -q --rebase -X theirs && git push -q && break; sleep 10; done
