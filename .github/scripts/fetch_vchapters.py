@@ -14,18 +14,20 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read()
 def ts(s):
     p = [int(x) for x in s.split(":")]; return p[0] * 60 + p[1] if len(p) == 2 else p[0] * 3600 + p[1] * 60 + p[2]
+# 장면 묶음 주소 정보(src/data/vsb.txt — 사장님 컴퓨터 브라우저에서 모음): id sqp끝 칸수 간격초 서명 길이초 [w,h,cols,rows,lv]
+P = "-oaymwENSDfyq4qpAwVwAcABBqLzl_8DBg"
+SB = {}
+for l in open("src/data/vsb.txt", encoding="utf-8"):
+    f = l.split()
+    if len(f) >= 6: SB[f[0]] = ((f[1][1:] if f[1].startswith("!") else P + f[1]), int(f[2]), int(float(f[3]) * 1000), "rs$AOn4CL" + f[4], int(f[5]), f[6] if len(f) > 6 else "")
+todo = [r for r in todo if r[0] in SB]
 sheets = {}
 done = 0
 for vid, typ, _, _, title in todo:
-    try:
-        h = get(f"https://www.youtube.com/watch?v={vid}").decode("utf-8", "ignore")
-    except Exception as e:
-        print("FAIL page", vid, e); continue
-    m = re.search(r'"playerStoryboardSpecRenderer":\{"spec":"([^"]+)"', h); L = re.search(r'"lengthSeconds":"(\d+)"', h)
-    if not m: print("FAIL spec", vid, "consent" if "consent" in h[:5000] else ""); continue
-    spec = json.loads('"' + m.group(1) + '"').split("|"); base = spec[0]; lv = len(spec) - 2
-    w, hh, cnt, cols, rws, itv, name, sigh = spec[-1].split("#"); w, hh, cnt, cols, rws, itv = map(int, (w, hh, cnt, cols, rws, itv))
-    dur = int(L.group(1)) if L else cnt * itv // 1000
+    if vid not in SB: continue
+    sqp, cnt, itv, sigh, dur, ex = SB[vid]
+    w, hh, cols, rws, lv = (320, 180, 3, 3, 3) if not ex else tuple(map(int, ex.split(",")))
+    base = f"https://i.ytimg.com/sb/{vid}/storyboard3_L$L/$N.jpg?sqp={sqp}"; name = "M$M"
     desc = (D.get(vid) or [""])[0] or ""
     ch = [(ts(t), c.strip()[:60]) for t, c in re.findall(r"(?m)^\s*\[?(\d{1,2}:\d{2}(?::\d{2})?)\]?\s*[-–:]?\s*(.+)$", desc)]
     ch = [(t, c) for t, c in ch if t < dur]

@@ -2,7 +2,7 @@ name: 유튜브 영상 챕터별 장면 뽑기
 on:
   push:
     paths: ['.github/workflows/vchapters.yml']
-  schedule: [{ cron: '40 13 * * *' }]   # 22:40 KST (새 영상만)
+  schedule: [{ cron: '40 13 * * *' }]   # 22:40 KST (새 영상만, 장면 묶음 정보 src/data/vsb.txt)
   workflow_dispatch:
     inputs: { maxv: { default: '400' } }
 permissions:
