@@ -9,7 +9,7 @@ JP = "src/data/vchapters.json"
 M = json.load(open(JP, encoding="utf-8")) if os.path.exists(JP) else {}
 D = json.load(gzip.open("src/data/vdesc.json.gz"))
 rows = [l.rstrip("\n").split("\t") for l in open("src/data/yt_all.tsv", encoding="utf-8") if l.count("\t") >= 4]
-todo = [r for r in rows if r[1] in ("L", "V") and r[0] not in M][:MAXV]
+todo = [r for r in rows if r[1] in ("L", "V", "S") and r[0] not in M][:MAXV]
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36", "Accept-Language": "ko-KR,ko;q=0.9", "Cookie": "CONSENT=YES+1; SOCS=CAI"}
 def get(u): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30).read()
 def ts(s):
@@ -39,10 +39,10 @@ for vid, typ, _, _, title in todo:
     ch = [(ts(t), c.strip()[:60]) for t, c in re.findall(r"(?m)^\s*\[?(\d{1,2}:\d{2}(?::\d{2})?)\]?\s*[-–:]?\s*(.+)$", desc)]
     ch = [(t, c) for t, c in ch if t < dur]
     if len(ch) < 2: ch = []
-    want = 20 if typ == "V" else 10  # 챕터가 적으면 고르게 채워 최소 want 장(라이브는 20장)
+    want = 20 if typ == "V" else (4 if typ == "S" else 10)  # 챕터가 적으면 고르게 채워 최소 want 장(라이브는 20장)
     if len(ch) < want:
-        n = min(want - len(ch), max(3, dur // 30)); ext = [(int(dur * (k + 0.5) / n), "") for k in range(n)]
-        ch = sorted(ch + [e for e in ext if all(abs(e[0] - c[0]) > 20 for c in ch)])
+        n = min(want - len(ch), max(2, dur // 8) if typ == "S" else max(3, dur // 30)); ext = [(int(dur * (k + 0.5) / n), "") for k in range(n)]
+        ch = sorted(ch + [e for e in ext if all(abs(e[0] - c[0]) > (3 if typ == "S" else 20) for c in ch)])
     out = []
     for i, (t, c) in enumerate(ch):
         nxt = ch[i + 1][0] if i + 1 < len(ch) else dur
