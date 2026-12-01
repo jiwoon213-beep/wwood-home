@@ -31,8 +31,11 @@ for vid, typ, _, _, title in todo:
     desc = (D.get(vid) or [""])[0] or ""
     ch = [(ts(t), c.strip()[:60]) for t, c in re.findall(r"(?m)^\s*\[?(\d{1,2}:\d{2}(?::\d{2})?)\]?\s*[-–:]?\s*(.+)$", desc)]
     ch = [(t, c) for t, c in ch if t < dur]
-    if len(ch) < 2:
-        n = max(3, min(10, dur // 60)); ch = [(int(dur * (k + 0.5) / n), "") for k in range(n)]
+    if len(ch) < 2: ch = []
+    want = 20 if typ == "V" else 10  # 챕터가 적으면 고르게 채워 최소 want 장(라이브는 20장)
+    if len(ch) < want:
+        n = min(want - len(ch), max(3, dur // 30)); ext = [(int(dur * (k + 0.5) / n), "") for k in range(n)]
+        ch = sorted(ch + [e for e in ext if all(abs(e[0] - c[0]) > 20 for c in ch)])
     out = []
     for i, (t, c) in enumerate(ch):
         nxt = ch[i + 1][0] if i + 1 < len(ch) else dur
@@ -43,7 +46,10 @@ for vid, typ, _, _, title in todo:
             if url not in sheets: sheets.clear(); sheets[url] = Image.open(io.BytesIO(get(url))).convert("RGB")
             im = sheets[url]; x, y = (pos % cols) * w, (pos // cols) * hh
             fr = im.crop((x, y, x + w, y + hh))
-            if fr.size != (320, 180): fr = fr.resize((320, 180))
+            if fr.size != (320, 180):
+                if fr.width * 9 < fr.height * 16 - 8:  # 세로 화면(라이브 등): 가운데 두고 양옆 어둡게
+                    fr = fr.resize((int(fr.width * 180 / fr.height), 180)); bg = Image.new("RGB", (320, 180), (24, 22, 20)); bg.paste(fr, ((320 - fr.width) // 2, 0)); fr = bg
+                else: fr = fr.resize((320, 180))
             fp = f"{OUT}/{vid}-{s}.jpg"; fr.save(fp, "JPEG", quality=85); out.append([s, c])
         except Exception as e:
             print("FAIL sheet", vid, e)
