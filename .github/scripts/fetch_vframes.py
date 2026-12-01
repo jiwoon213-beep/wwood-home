@@ -4,11 +4,12 @@ import os, io, urllib.request
 from PIL import Image
 OUT = "src/assets/vf"; os.makedirs(OUT, exist_ok=True)
 ids = [l.split("\t")[0] for l in open("src/data/yt_all.tsv", encoding="utf-8") if l.count("\t") >= 2 and l.split("\t")[1] == "L"]
+BLK = set(open("src/data/vf_block.txt").read().split()) if os.path.exists("src/data/vf_block.txt") else set()  # 인트로·끝 카드(로고·구독 화면)
 new = 0
 for vid in ids:
     for n in (1, 2, 3):
         fp = f"{OUT}/{vid}-{n}.jpg"
-        if os.path.exists(fp): continue
+        if os.path.exists(fp) or f"{vid}-{n}.jpg" in BLK: continue
         for k in (f"maxres{n}", f"sd{n}", f"hq{n}"):
             try:
                 b = urllib.request.urlopen(urllib.request.Request(f"https://i.ytimg.com/vi/{vid}/{k}.jpg", headers={"User-Agent": "Mozilla/5.0"}), timeout=20).read()
