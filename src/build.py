@@ -698,6 +698,8 @@ def _newrel(path, body):
 # 검색 클릭률 개선: data/title_override.json {"경로.html": {"title": .., "desc": .., "date": .., "why": ..}} — 주간 자동 작업이 서치콘솔 실적 보고 고침
 TOV = json.load(open(f"{ROOT}/data/title_override.json", encoding="utf-8")) if os.path.exists(f"{ROOT}/data/title_override.json") else {}
 # 순위 보강: data/page_boost.json {"경로.html": {"h": 제목, "lead": [문단], "faq": [[질문, 답]]}} — 노출 많은데 7~15위인 페이지에 검색어 맞춤 요약·FAQ
+VCH = json.load(open(f"{ROOT}/data/vchapters.json", encoding="utf-8")) if os.path.exists(f"{ROOT}/data/vchapters.json") else {}  # 영상 id → [[초, 챕터 제목]...] (src/assets/vc/)
+SIMGX = {}  # 페이지 경로 → [(사진, 설명)] — 이미지 사이트맵용
 VFR = {}  # 영상 id → 장면 번호들(src/assets/vf/<id>-<n>.jpg 있는 것)
 if os.path.isdir(f"{ROOT}/assets/vf"):
     for _f in sorted(os.listdir(f"{ROOT}/assets/vf")):
@@ -798,16 +800,29 @@ def page(path, title, desc, body, active="", jsonld=None, img=None):
     _nr = _newrel(path, body)
     if _nr: body = body.replace('<section class="cta">', _nr + '<section class="cta">', 1) if '<section class="cta">' in body else body + _nr
     if path not in _SW_SKIP and "<table" in body and "/p/" not in path: body = _tbl_cards(body)
-    # 유튜브 영상 속 현장 장면(우리 채널 영상에서 뽑은 사진) — 본문에 나온 영상의 장면을 갤러리로(2026-12-01, 우리만의 현장 사진)
+    # 유튜브 영상 속 현장 장면(우리 채널 영상에서 뽑은 사진) — 챕터별 장면(vchapters.json) 우선, 없으면 유튜브 자동 장면 3장(VFR)
     if not _noidx(path) and re.match(r"(v|qna|sigongbeop|mandeul|jajae|bigyo|gagyeok|yongeo|gyugyeok|news|issue|gonggan)/", path) and "<!--vf-->" not in body:
-        _vids = list(dict.fromkeys(x for x in re.findall(r'(?:youtube\.com/embed/|/v/|youtu\.be/|[?&]v=)([A-Za-z0-9_-]{11})', body) if x in VFR))[:2]
+        _vids = list(dict.fromkeys(x for x in re.findall(r'(?:youtube\.com/embed/|/v/|youtu\.be/|[?&]v=)([A-Za-z0-9_-]{11})', body) if x in VFR or VCH.get(x)))[:2]
         if _vids:
             _vt = {x["id"]: x["title"] for x in V}
-            _fg = "".join(f'<figure style="margin:0"><a href="/v/{i}.html"><img src="/assets/vf/{i}-{n}.jpg" alt="{E(_vt.get(i, "영진목재 현장 영상"))} — 현장 장면 {n}" loading="lazy" width="800" height="450" style="width:100%;height:auto;border-radius:10px;display:block"></a>'
-                          f'<figcaption class="small muted" style="margin-top:4px">{E((_vt.get(i, "") or "현장 영상")[:40])} · 장면 {n}</figcaption></figure>' for i in _vids for n in VFR[i])
-            _vfh = ('<!--vf--><section class="wrap sec"><h2>영상 속 현장 장면</h2><p class="small muted">월드건축자재DIY 유튜브 영상에서 뽑은 실제 작업 장면입니다. 사진을 누르면 영상과 자재 정보로 갑니다.</p>'
-                    f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px">{_fg}</div></section>')
+            _own = path.startswith("v/")
+            _items = []
+            for i in _vids:
+                _t = (_vt.get(i) or "영진목재 현장 영상")
+                if VCH.get(i):
+                    _fr = VCH[i] if _own else VCH[i][:8]
+                    for sec, cap in _fr:
+                        _items.append((i, f"/assets/vc/{i}-{sec}.jpg", (f"{cap} — " if cap else "") + _t, f"{sec // 60}:{sec % 60:02d}" + (f" {cap}" if cap else ""), f"https://www.youtube.com/watch?v={i}&t={sec}s" if _own else f"/v/{i}.html"))
+                else:
+                    for n in VFR.get(i, []):
+                        _items.append((i, f"/assets/vf/{i}-{n}.jpg", f"{_t} — 현장 장면 {n}", f"장면 {n}", f"/v/{i}.html"))
+            _fg = "".join(f'<figure style="margin:0"><a href="{E(h)}"{" target=_blank rel=noopener" if h.startswith("http") else ""}><img src="{src}" alt="{E(alt)}" loading="lazy" width="640" height="360" style="width:100%;height:auto;border-radius:10px;display:block"></a>'
+                          f'<figcaption class="small muted" style="margin-top:4px">{E(cap[:60])}</figcaption></figure>' for _i, src, alt, cap, h in _items)
+            _vfh = ('<!--vf--><section class="wrap sec"><h2>' + ("영상 장면별로 보기" if _own else "영상 속 현장 장면") + '</h2><p class="small muted">월드건축자재DIY 유튜브 영상에서 뽑은 실제 작업 장면입니다. '
+                    + ("사진을 누르면 영상의 그 장면부터 재생됩니다." if _own else "사진을 누르면 영상과 자재 정보로 갑니다.") + '</p>'
+                    f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">{_fg}</div></section>')
             body = body.replace('<section class="cta">', _vfh + '<section class="cta">', 1) if '<section class="cta">' in body else body + _vfh
+            SIMGX[path] = [(src, alt) for _i, src, alt, cap, h in _items][:30]
     if path in BOOST:
         _bb = BOOST[path]
         _bh = '<section class="wrap sec"><h2>' + E(_bb.get("h", "한눈에 정리")) + '</h2>' + "".join(f'<p>{E(_p)}</p>' for _p in _bb.get("lead", []))
@@ -3269,7 +3284,7 @@ EV.forEach(function(s){var t=document.createElement("tr");t.innerHTML="<td>"+s[1
     _isapt = lambda u: bool(re.search(r"/apt/[a-z]+/[^/]+\.html$", u))
     for _fn, _us in (("sitemap.xml", [u for u in SITEMAP if not _isp(u) and not _isapt(u)]), ("sitemap-products.xml", [u for u in SITEMAP if _isp(u) and "/bupum/p/" not in u]), ("sitemap-apt.xml", [u for u in SITEMAP if _isapt(u)])):
       open(f"{OUT}/{_fn}", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
-        "".join(f"<url><loc>{quote(u, safe=':/?=&%#')}</loc><lastmod>{LMD[u]}</lastmod>" + (f"<image:image><image:loc>{html.escape((BASE + SIMG[u]) if SIMG[u].startswith('/') else SIMG[u])}</image:loc></image:image>" if SIMG.get(u) else "") + "".join(f"<image:image><image:loc>{BASE}/assets/{d_}/{u.rsplit('/', 1)[1][:-5]}-steps.jpg</image:loc></image:image>" for d_ in ("mandeul", "sigongbeop") if f"/{d_}/" in u and not u.endswith("/") and os.path.exists(f"{ROOT}/assets/{d_}/{u.rsplit('/', 1)[1][:-5]}-steps.jpg")) + "</url>\n" for u in _us) + "</urlset>\n")
+        "".join(f"<url><loc>{quote(u, safe=':/?=&%#')}</loc><lastmod>{LMD[u]}</lastmod>" + (f"<image:image><image:loc>{html.escape((BASE + SIMG[u]) if SIMG[u].startswith('/') else SIMG[u])}</image:loc></image:image>" if SIMG.get(u) else "") + "".join(f"<image:image><image:loc>{BASE}{_s}</image:loc><image:caption>{html.escape(_a)}</image:caption></image:image>" for _s, _a in SIMGX.get(u[len(BASE) + 1:] + ("index.html" if u.endswith("/") else ""), [])) + "".join(f"<image:image><image:loc>{BASE}/assets/{d_}/{u.rsplit('/', 1)[1][:-5]}-steps.jpg</image:loc></image:image>" for d_ in ("mandeul", "sigongbeop") if f"/{d_}/" in u and not u.endswith("/") and os.path.exists(f"{ROOT}/assets/{d_}/{u.rsplit('/', 1)[1][:-5]}-steps.jpg")) + "</url>\n" for u in _us) + "</urlset>\n")
     # 전체 자재 검색: 쇼핑몰 자재 + 제조사·철물·본덱스 사진 카드(.yri) 전부 → /assets/search.json
     _sx, _seen = list(idx), set()
     for d_ in ("bondex", "bupum", "yerim", "younglim", "shenu", "nichiha", "geonjae", "knauf", "suip"):
