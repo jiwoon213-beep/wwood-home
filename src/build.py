@@ -377,6 +377,10 @@ def _noidx(path):
     if path.startswith("v/") and path[2:-5] in VTHIN: return True
     if re.match(r"bupum/samu(-\d+)?\.html$", path): return True
     if re.match(r"bupum/(?!index\.html)[a-z]+(-\d+)?\.html$", path): return True  # 철물박사 분류 목록 100여 쪽: 원 판매처와 같은 목록이라 구글 '크롤링됨-색인 안 됨'(11/18 확인) — 사람은 그대로 보고, 크롤링은 우리만의 페이지로
+    # 2026-12-01 구글 11월 핵심 업데이트 뒤 노출 95% 하락 → 자동으로 대량 생성한 얇은 페이지는 검색 제외(사람은 볼 수 있음, 사장님 승인)
+    if re.match(r"apt/[^/]+/[^/]+-[^/]+\.html$", path): return True  # 아파트 동별 2,600여 쪽(시·군·구 페이지는 유지)
+    if path.startswith("geuncheo/"): return True  # 현장 근처 찾기 지역별 780여 쪽(목록 /geuncheo.html 은 유지)
+    if re.match(r"franchise/c-[^/]+\.html$", path): return True  # 체인점 × 도시 70쪽
     if path.startswith("bupum/p/") and path != "bupum/p/index.html": return True  # 철물박사 상품 6천여 개: 원 판매처와 같은 사진·이름이라 구글이 색인 안 함 — 크롤링을 우리만의 페이지로  # 사무용품: 우리 업종과 무관 — 크롤링 예산 낭비
     return False
 def _tshort(t):
