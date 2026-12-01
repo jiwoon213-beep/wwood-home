@@ -2,7 +2,7 @@ name: 유튜브 영상 장면 사진 받기
 on:
   push:
     paths: ['.github/workflows/vframes.yml']
-  schedule: [{ cron: '10 13 * * *' }]   # 22:10 KST (새 영상만)
+  schedule: [{ cron: '10 13 * * *' }]   # 22:10 KST (새 영상·라이브만)
   workflow_dispatch:
 permissions:
   contents: write
