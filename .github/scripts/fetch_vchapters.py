@@ -22,6 +22,13 @@ for l in open("src/data/vsb.txt", encoding="utf-8"):
     if len(f) >= 6: SB[f[0]] = ((f[1][1:] if f[1].startswith("!") else P + f[1]), int(f[2]), int(float(f[3]) * 1000), "rs$AOn4CL" + f[4], int(f[5]), f[6] if len(f) > 6 else "")
 todo = [r for r in todo if r[0] in SB]
 sheets = {}
+def enhance(fr):  # 보정: 2배 확대 + 노이즈 제거 + 밝기·색 + 선명하게
+    from PIL import ImageFilter, ImageEnhance, ImageOps
+    fr = fr.convert("RGB").resize((fr.width * 2, fr.height * 2), Image.LANCZOS)
+    fr = ImageOps.autocontrast(fr.filter(ImageFilter.MedianFilter(3)), cutoff=1)
+    fr = ImageEnhance.Color(fr).enhance(1.15)
+    return fr.filter(ImageFilter.UnsharpMask(radius=2.2, percent=140, threshold=2))
+
 done = 0
 for vid, typ, _, _, title in todo:
     if vid not in SB: continue
@@ -50,7 +57,7 @@ for vid, typ, _, _, title in todo:
                 if fr.width * 9 < fr.height * 16 - 8:  # 세로 화면(라이브 등): 가운데 두고 양옆 어둡게
                     fr = fr.resize((int(fr.width * 180 / fr.height), 180)); bg = Image.new("RGB", (320, 180), (24, 22, 20)); bg.paste(fr, ((320 - fr.width) // 2, 0)); fr = bg
                 else: fr = fr.resize((320, 180))
-            fp = f"{OUT}/{vid}-{s}.jpg"; fr.save(fp, "JPEG", quality=85); out.append([s, c])
+            fp = f"{OUT}/{vid}-{s}.jpg"; enhance(fr).save(fp, "JPEG", quality=82, optimize=True, progressive=True); out.append([s, c])
         except Exception as e:
             print("FAIL sheet", vid, e)
     M[vid] = out; done += 1
