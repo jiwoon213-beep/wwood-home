@@ -1046,6 +1046,20 @@ m += _texrow(0) + _texrow(9)
 m += [B(-20, -20, 30, 3640, 20, 50, "white"), B(-20, 0, 30, 20, 3000, 50, "white")]
 SGM["tex-cheonjang"] = ("천장 텍스(마이텍스) 교체 3.6×3.0m (아래에서 본 모습)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n1, n1, n2, n2, n3, n3, len(m)))
 
+m = [B(0, 0, -12, 4200, 3000, 12, "hapan"), B(0, -20, -12, 4200, 20, 1200, "white"), B(-20, -20, -12, 20, 3020, 1200, "white")]
+m += [B(x, 0, 0, 40, 10, 30, "wood2") for x in (300, 1300, 2300, 3300)] + [B(0, y, 0, 10, 40, 30, "wood2") for y in (400, 1400, 2400)]
+n1 = len(m)
+_HJ = [600, 2400, 1200, 3000, 1800, 3600]
+def _hrow(r):
+    y = 10 + r * 2980 / 43; j = _HJ[r % 6]
+    return [B(12, y + 0.6, 0, j - 14, 68, 15, "maru"), B(j + 1, y + 0.6, 0, 4188 - j - 1, 68, 15, "maru")]
+for r in range(3): m += _hrow(r)
+n2 = len(m)
+for r in range(3, 43): m += _hrow(r)
+n3 = len(m)
+m += [B(0, 0, 15, 4200, 9, 90, "white"), B(0, 9, 15, 9, 2991, 90, "white")]
+SGM["wonmok-hurorying"] = ("원목 후로링 마루 4.2×3.0m (합판 바닥 위)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n1, n1, n2, n2, n3, n3, len(m)))
+
 if __name__ == "__main__":
     root = os.path.dirname(os.path.abspath(__file__))
     od = os.path.join(root, "assets", "mandeul"); os.makedirs(od, exist_ok=True)
