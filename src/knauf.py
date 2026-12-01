@@ -101,7 +101,7 @@ def gen(page, E, CTA, faqslide, ADDR, HOURS, ROOT):
             fq = [(f"크나우프 {r[1]} 어디서 사나요?", f"대전 유성구 영진종합목재(월드건축자재) 매장에서 상담·주문하실 수 있고, 전국 용달 배송도 됩니다. {HOURS}."),
                   (f"크나우프 {r[1]} 가격은 얼마인가요?", "규격·수량에 따라 달라 매장이나 전화(042-545-2900)로 견적을 드립니다."),
                   (f"크나우프 {r[1]}는 어디에 쓰나요?", r[2] or g)] + [x for k, xs in PFAQ.items() if k in r[1] for x in xs]
-            ld = [{"@context": "https://schema.org", "@type": "Product", "name": f"크나우프 {r[1]}", "image": IMG(r[4], 900), "description": (r[2] or g)[:200], "brand": {"@type": "Brand", "name": "Knauf"}, "category": g},
+            ld = [{"@context": "https://schema.org", "@type": "ItemPage", "name": f"크나우프 {r[1]}", "primaryImageOfPage": IMG(r[4], 900), "description": (r[2] or g)[:200]},
                   {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fq]}]
             body = (f'<section class="wrap sec gg"><p class="crumb"><a href="/jaryo/">전체 자재</a> › <a href="/knauf/">크나우프</a> › <a href="/knauf/{GRP[g][0]}.html">{E(g)}</a> › {E(r[1])}</p>'
                     f'<h1>크나우프 {E(r[1])}</h1><p class="glead">{E(r[2] or g)}</p>'

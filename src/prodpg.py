@@ -15,6 +15,8 @@ def _ld(name, img, desc, brand, cat, price=None):
     d = {"@context": "https://schema.org", "@type": "Product", "name": name[:150], "image": img if img.startswith("http") else "https://www.wwood.co.kr" + img,
          "description": desc[:300], "category": cat}
     if brand: d["brand"] = {"@type": "Brand", "name": brand}
+    if not price:  # 가격 없는 제품(매장 문의)은 Product 대신 웹페이지로 — 구글 '제품 스니펫: offers 필요' 오류 517건 방지(2026-12-01)
+        return {"@context": "https://schema.org", "@type": "ItemPage", "name": d["name"], "primaryImageOfPage": d["image"], "description": d["description"]}
     if price: d["offers"] = {"@type": "Offer", "priceCurrency": "KRW", "price": str(price), "availability": "https://schema.org/InStoreOnly",
                              "seller": {"@type": "Organization", "name": "영진종합목재(월드건축자재)"}}
     return d
