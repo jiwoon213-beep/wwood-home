@@ -1086,6 +1086,11 @@ m += [B(2300, 520, 38, 450, 450, 2, "lgroove"), B(2315, 535, 40, 420, 420, 2, "l
 m += [B(-20, -20, 30, 3040, 20, 50, "white"), B(-20, 0, 30, 20, 1500, 50, "white")]
 SGM["living-cheonjang"] = ("리빙 천장재 베란다 천장 3.0×1.5m (아래에서 본 모습)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n1, n1, n2, n2, n3, n3, len(m)))
 
+m = _wall(2400, 2300)
+m += [B(0, 0, z, 2400, 30, 30, "metal") for z in (35, 585, 1135, 1685, 2215)]
+m += [B(10 + i * 160, 30, 5, 140, 15, 2290, "misong") for i in range(15)]
+SGM["ganssal-artwall"] = ("집성판 간살 아트월 2.4×2.3m (미송 140mm 띠 15줄·20mm 간격)", m, "0:6|6:7|7:20|20:21")
+
 if __name__ == "__main__":
     root = os.path.dirname(os.path.abspath(__file__))
     od = os.path.join(root, "assets", "mandeul"); os.makedirs(od, exist_ok=True)
