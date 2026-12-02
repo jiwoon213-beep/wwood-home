@@ -98,7 +98,7 @@ for line in open(f"{ROOT}/data/products.tsv", encoding="utf-8") if os.path.exist
 MALLP = json.load(open(f"{ROOT}/data/mallphotos.json", encoding="utf-8")) if os.path.exists(f"{ROOT}/data/mallphotos.json") else {}
 _MPOK = set(l.strip() for l in open(f"{ROOT}/data/mallphotos_ok.txt", encoding="utf-8") if l.strip() and not l.startswith("#")) if os.path.exists(f"{ROOT}/data/mallphotos_ok.txt") else set()
 _MPSIG = {p["id"] for p in PROD if any(c.split("/")[0] in ("54", "59") and c != "54/373" for c in p["cats"])}  # 시공 분류 사진은 사장님이 전부 우리 것이라 함
-MALLP = {k: [x for x in v if (x[0] in _MPOK or (k in _MPSIG and x[0].endswith("-0.jpg"))) and os.path.exists(f"{ROOT}/assets/mallp/{x[0]}")] for k, v in MALLP.items()}  # 눈으로 확인한 우리 사진만
+MALLP = {k: [x for x in v if os.path.exists(f"{ROOT}/assets/mallp/{x[0]}")] for k, v in MALLP.items()}  # 사장님 2026-12-02 "우리가 다 찍은 거" → 안내문 그림만 빼고 전부
 def _mpalt(name, orig, n):
     t = re.sub(r"\.[A-Za-z]+$", "", orig); t = re.sub(r"^\d{8,}", "", t); t = re.sub(r"[_+\-]+", " ", t)
     t = re.sub(r"\b(IMG|DSC|KakaoTalk|Photo|image|\d+)\b", " ", t, flags=re.I); t = re.sub(r"\s+", " ", t).strip()
