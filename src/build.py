@@ -721,6 +721,7 @@ TOV = json.load(open(f"{ROOT}/data/title_override.json", encoding="utf-8")) if o
 # 순위 보강: data/page_boost.json {"경로.html": {"h": 제목, "lead": [문단], "faq": [[질문, 답]]}} — 노출 많은데 7~15위인 페이지에 검색어 맞춤 요약·FAQ
 VCH = json.load(open(f"{ROOT}/data/vchapters.json", encoding="utf-8")) if os.path.exists(f"{ROOT}/data/vchapters.json") else {}  # 영상 id → [[초, 챕터 제목]...] (src/assets/vc/)
 SIMGX = {}  # 페이지 경로 → [(사진, 설명)] — 이미지 사이트맵용
+NOIDXL = []  # 검색 제외 페이지 주소
 VFR = {}  # 영상 id → 장면 번호들(src/assets/vf/<id>-<n>.jpg 있는 것)
 if os.path.isdir(f"{ROOT}/assets/vf"):
     for _f in sorted(os.listdir(f"{ROOT}/assets/vf")):
@@ -947,6 +948,7 @@ addEventListener("online",fl);addEventListener("pagehide",function(){{busy=0;fl(
     doc = _lazyimg(doc)
     fp = os.path.join(OUT, path); os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, "w", encoding="utf-8").write(doc)
+    if _noidx(path) and canon.startswith(BASE) and "/bupum/p/" not in canon: NOIDXL.append(canon)  # 검색 제외 페이지 → 구글이 빨리 다시 와서 빼도록 별도 사이트맵
     if not _noidx(path): SITEMAP.append(canon); SIMG[canon] = img  # 상품 상세(/p/)는 얇은 페이지라 색인 제외(구글: 크롤링됨-색인 안 됨 734건)
 
 def vcard(v, big=False):
@@ -3345,6 +3347,8 @@ EV.forEach(function(s){var t=document.createElement("tr");t.innerHTML="<td>"+s[1
                 + "<video:family_friendly>yes</video:family_friendly></video:video></url>\n" for u, v, dd, ts, ln in VSM if v["id"] not in VTHIN) + "</urlset>\n")
     _isp = lambda u: re.search(r"/[a-z]+/p/[^/]+\.html$", u) is not None
     _isapt = lambda u: bool(re.search(r"/apt/[a-z]+/[^/]+\.html$", u))
+    # 검색 제외(noindex)로 바꾼 페이지 목록 — 구글이 이 주소들을 빨리 다시 읽어 색인에서 빼게 함(2026-12-02, 약 4주만 유지)
+    open(f"{OUT}/sitemap-removed.xml", "w", encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{u}</loc><lastmod>2026-12-02</lastmod></url>\n" for u in sorted(set(NOIDXL))[:45000]) + "</urlset>\n")
     for _fn, _us in (("sitemap.xml", [u for u in SITEMAP if not _isp(u) and not _isapt(u)]), ("sitemap-products.xml", [u for u in SITEMAP if _isp(u) and "/bupum/p/" not in u]), ("sitemap-apt.xml", [u for u in SITEMAP if _isapt(u)])):
       open(f"{OUT}/{_fn}", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' +
         "".join(f"<url><loc>{quote(u, safe=':/?=&%#')}</loc><lastmod>{LMD[u]}</lastmod>" + (f"<image:image><image:loc>{html.escape((BASE + SIMG[u]) if SIMG[u].startswith('/') else SIMG[u])}</image:loc></image:image>" if SIMG.get(u) else "") + "".join(f"<image:image><image:loc>{BASE}{_s}</image:loc><image:caption>{html.escape(_a)}</image:caption></image:image>" for _s, _a in SIMGX.get(u[len(BASE) + 1:] + ("index.html" if u.endswith("/") else ""), [])) + "".join(f"<image:image><image:loc>{BASE}/assets/{d_}/{u.rsplit('/', 1)[1][:-5]}-steps.jpg</image:loc></image:image>" for d_ in ("mandeul", "sigongbeop") if f"/{d_}/" in u and not u.endswith("/") and os.path.exists(f"{ROOT}/assets/{d_}/{u.rsplit('/', 1)[1][:-5]}-steps.jpg")) + "</url>\n" for u in _us) + "</urlset>\n")
