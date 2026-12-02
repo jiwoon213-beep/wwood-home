@@ -20,18 +20,13 @@ def page(i):
         return i, list(dict.fromkeys("/common/" + m.split("/common/", 1)[1] for m in RX.findall(h)))
     except Exception as e:
         print("page fail", i, e); return i, []
-with ThreadPoolExecutor(6) as ex: P = dict(ex.map(page, ids))
+with ThreadPoolExecutor(12) as ex: P = dict(ex.map(page, ids))
 cnt = collections.Counter(u for v in P.values() for u in v)
-import subprocess, tempfile, shutil
-HAS_OCR = bool(shutil.which("tesseract"))
-def textish(im):  # 쇼핑 안내문·설명 그림(글자가 대부분)만 거름 — 사진 속 작은 글자·워터마크는 통과
-    if not HAS_OCR:
-        px = list(im.convert("L").resize((96, 96)).getdata()); return sum(p > 235 for p in px) / len(px) > 0.6
-    with tempfile.NamedTemporaryFile(suffix=".png") as f:
-        im.convert("L").save(f.name)
-        t = subprocess.run(["tesseract", f.name, "-", "-l", "kor+eng", "--psm", "6"], capture_output=True, text=True).stdout
-    t = re.sub(r"(?i)copyright|all ?rights? ?reserved|by|월드건축자재|www\.?wwood\.?kr", "", t)
-    return len(re.findall(r"[가-힣]", t)) >= 40 or len(re.findall(r"[A-Za-z0-9가-힣]", t)) >= 120
+def textish(im):  # 쇼핑 안내문 그림(흰 바탕 + 무채색 글자)만 거름 — OCR은 너무 느려 뺌(1시간 초과)
+    g = im.convert("RGB").resize((96, 96)); px = list(g.getdata())
+    white = sum(min(p) > 235 for p in px) / len(px)
+    sat = sum(max(p) - min(p) for p in px) / len(px)
+    return white > 0.6 and sat < 18
 BLK = set(l.strip() for l in open(os.path.join(R, "data", "mallphotos_block.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")) if os.path.exists(os.path.join(R, "data", "mallphotos_block.txt")) else set()
 def one(a):
     i, n, u = a
@@ -58,7 +53,7 @@ for i, v in P.items():
         if cnt[u] >= 3: continue
         n += 1; jobs.append((i, n, u))
 M = collections.defaultdict(list)
-with ThreadPoolExecutor(6) as ex:
+with ThreadPoolExecutor(12) as ex:
     for i, out, u in ex.map(one, jobs):
         if out: M[i].append([out, urllib.parse.unquote(u.rsplit("/", 1)[1])[:80]])
 def _dh(f):
