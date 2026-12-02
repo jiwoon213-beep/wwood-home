@@ -22,6 +22,13 @@ for l in open("src/data/vsb.txt", encoding="utf-8"):
     if len(f) >= 6: SB[f[0]] = ((f[1][1:] if f[1].startswith("!") else P + f[1]), int(f[2]), int(float(f[3]) * 1000), "rs$AOn4CL" + f[4], int(f[5]), f[6] if len(f) > 6 else "")
 todo = [r for r in todo if r[0] in SB]
 sheets = {}
+def badframe(fr):  # 검은 화면·깨진 화면·로고/엔딩 화면·뭉개진 화면은 버림(사장님 2026-12-02 "검은 거 다 지워")
+    from PIL import ImageStat
+    g = fr.convert("L"); w, h = g.size
+    if ImageStat.Stat(g.crop((0, 0, int(w * .12), h))).stddev[0] < 3: g = g.crop((int(w * .36), 0, int(w * .64), h))
+    g = g.resize((96, 96)); px = list(g.getdata())
+    sm = list(g.resize((24, 24)).resize((96, 96)).getdata())
+    return sum(p < 35 for p in px) / len(px) > 0.55 or sum(abs(a - b) for a, b in zip(px, sm)) / len(px) < 4.5
 def enhance(fr):  # 보정: 2배 확대 + 노이즈 제거 + 밝기·색 + 선명하게
     from PIL import ImageFilter, ImageEnhance, ImageOps
     fr = fr.convert("RGB").resize((fr.width * 2, fr.height * 2), Image.LANCZOS)
@@ -57,7 +64,9 @@ for vid, typ, _, _, title in todo:
                 if fr.width * 9 < fr.height * 16 - 8:  # 세로 화면(라이브 등): 가운데 두고 양옆 어둡게
                     fr = fr.resize((int(fr.width * 180 / fr.height), 180)); bg = Image.new("RGB", (320, 180), (24, 22, 20)); bg.paste(fr, ((320 - fr.width) // 2, 0)); fr = bg
                 else: fr = fr.resize((320, 180))
-            fp = f"{OUT}/{vid}-{s}.jpg"; enhance(fr).save(fp, "JPEG", quality=82, optimize=True, progressive=True); out.append([s, c])
+            e_ = enhance(fr)
+            if badframe(e_): continue
+            fp = f"{OUT}/{vid}-{s}.jpg"; e_.save(fp, "JPEG", quality=82, optimize=True, progressive=True); out.append([s, c])
         except Exception as e:
             print("FAIL sheet", vid, e)
     M[vid] = out; done += 1
