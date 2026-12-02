@@ -11,6 +11,7 @@ JP = os.path.join(R, "data", "mallphotos.json")
 OLD = json.load(open(JP, encoding="utf-8")) if os.path.exists(JP) else {}
 UA = {"User-Agent": "Mozilla/5.0 wwood-mallphotos"}
 def get(u, t=20): return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=t).read()
+SIG = {l.split("\t")[0] for l in open(os.path.join(R, "data", "products.tsv"), encoding="utf-8") if not l.startswith("#") and l.count("\t") >= 3 and any(c.split("/")[0] in ("54", "59") and c != "54/373" for c in l.rstrip("\n").split("\t")[3].split(","))}  # 시공·시공사례 분류(업체소개 제외)
 ids = [l.split("\t")[0] for l in open(os.path.join(R, "data", "products.tsv"), encoding="utf-8") if not l.startswith("#") and l.count("\t") >= 3]
 RX = re.compile(r"(?:https?:)?(?://(?:www\.)?wwood\.kr)?(?:\.\./)*/?common/ezs_editor/popup/upload/[^\"'\s<>)]+?\.(?:jpe?g|png)", re.I)
 def page(i):
@@ -25,13 +26,16 @@ def textish(im):
     s = im.convert("L").resize((96, 96))
     px = list(s.getdata()); white = sum(p > 235 for p in px) / len(px)
     return white > 0.5
+BLK = set(l.strip() for l in open(os.path.join(R, "data", "mallphotos_block.txt"), encoding="utf-8") if l.strip() and not l.startswith("#")) if os.path.exists(os.path.join(R, "data", "mallphotos_block.txt")) else set()
 def one(a):
     i, n, u = a
     out = f"{i}-{n}.jpg"
+    if out in BLK: return i, None, u
     if os.path.exists(os.path.join(D, out)): return i, out, u
     try:
         im = Image.open(io.BytesIO(get("https://wwood.kr" + u))); im.seek(0); im = im.convert("RGB")
-        if im.width < 500 or im.height > im.width * 2.2 or textish(im): return i, None, u
+        sg = i in SIG  # 시공 사진은 흰 벽 실내도 많아 글자 검사 없이, 가로 300 이상이면 받음
+        if im.width < (300 if sg else 500) or im.height > im.width * 2.2 or (not sg and textish(im)): return i, None, u
         if im.width > 1200: im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
         im.save(os.path.join(D, out), "JPEG", quality=80, optimize=True, progressive=True)  # 새로 저장 → EXIF·위치정보 없음
         return i, out, u

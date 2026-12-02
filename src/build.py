@@ -94,6 +94,21 @@ for line in open(f"{ROOT}/data/products.tsv", encoding="utf-8") if os.path.exist
     img = r[2].replace("@", "/common/ezs_data/product/", 1) if r[2].startswith("@") else r[2].replace("!", "/modules/shop/files/", 1) if r[2].startswith("!") else r[2]
     _loc = f"/assets/mall/{r[0]}.webp" if os.path.exists(f"{ROOT}/assets/mall/{r[0]}.webp") else None  # 작은 사진(Actions mallthumbs.yml이 만듦)
     PROD.append(dict(id=r[0], name=r[1].strip(), img=_loc or ("https://www.wwood.kr" + img), img0="https://www.wwood.kr" + img, cats=[c for c in r[3].split(",") if c]))
+# 쇼핑몰 상품 상세의 우리 현장·실물 사진(사장님 허락 2026-12-02) — Actions mallphotos.yml 이 src/assets/mallp/ 로 받아 옴
+MALLP = json.load(open(f"{ROOT}/data/mallphotos.json", encoding="utf-8")) if os.path.exists(f"{ROOT}/data/mallphotos.json") else {}
+_MPOK = set(l.strip() for l in open(f"{ROOT}/data/mallphotos_ok.txt", encoding="utf-8") if l.strip() and not l.startswith("#")) if os.path.exists(f"{ROOT}/data/mallphotos_ok.txt") else set()
+_MPSIG = {p["id"] for p in PROD if any(c.split("/")[0] in ("54", "59") and c != "54/373" for c in p["cats"])}  # 시공 분류 사진은 사장님이 전부 우리 것이라 함
+MALLP = {k: [x for x in v if (x[0] in _MPOK or k in _MPSIG) and os.path.exists(f"{ROOT}/assets/mallp/{x[0]}")] for k, v in MALLP.items()}  # 눈으로 확인한 우리 사진만
+def _mpalt(name, orig, n):
+    t = re.sub(r"\.[A-Za-z]+$", "", orig); t = re.sub(r"^\d{8,}", "", t); t = re.sub(r"[_+\-]+", " ", t)
+    t = re.sub(r"\b(IMG|DSC|KakaoTalk|Photo|image|\d+)\b", " ", t, flags=re.I); t = re.sub(r"\s+", " ", t).strip()
+    return f"{name} — {t}" if re.search(r"[가-힣]{2,}", t) and t not in name else f"{name} 현장·실물 사진 {n}"
+def mallgal(pid, name, h="h2", lim=40):
+    ph = MALLP.get(str(pid), [])[:lim]
+    if not ph: return "", []
+    items = [(f"/assets/mallp/{f}", _mpalt(name, o, i + 1)) for i, (f, o) in enumerate(ph)]
+    return (f'<{h}>{E(name)} — 현장·실물 사진 {len(items)}장</{h}><p class="small muted">영진목재(월드건축자재)·월드아키텍쳐가 직접 찍은 사진입니다. 누르면 크게 보입니다.</p><div class="mpg">'
+            + "".join(f'<a href="{s_}" target="_blank"><img loading="lazy" src="{s_}" alt="{E(a_)}"></a>' for s_, a_ in items) + '</div>'), items
 # 홈페이지 전체 자재 분류 (쇼핑몰 대분류 코드 → 주소)
 JCAT = [("23", "gakjae", "각재·구조재", "다루끼·구조재·방부목·히노끼·탄화목·침목"), ("24", "panjae", "판재·합판", "합판·MDF·OSB·집성판·고재판재·임가공판재"),
         ("53", "jipseong", "우드슬랩·집성판", "고무나무·아카시아·멀바우·히노끼 집성판"), ("25", "deck", "데크재", "방부데크·천연데크·합성데크·탄화데크·데크철물"),
@@ -828,7 +843,7 @@ def page(path, title, desc, body, active="", jsonld=None, img=None):
                     + ("사진을 누르면 영상의 그 장면부터 재생됩니다." if _own else "사진을 누르면 영상과 자재 정보로 갑니다.") + '</p>'
                     f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px">{_fg}</div></section>')
             body = body.replace('<section class="cta">', _vfh + '<section class="cta">', 1) if '<section class="cta">' in body else body + _vfh
-            SIMGX[path] = [(src, alt) for _i, src, alt, cap, h in _items][:30]
+            SIMGX[path] = (SIMGX.get(path, []) + [(src, alt) for _i, src, alt, cap, h in _items])[:40]
     if path in BOOST:
         _bb = BOOST[path]
         _bh = '<section class="wrap sec"><h2>' + E(_bb.get("h", "한눈에 정리")) + '</h2>' + "".join(f'<p>{E(_p)}</p>' for _p in _bb.get("lead", []))
@@ -2831,6 +2846,10 @@ var h=location.hash.slice(1);if(h){{var ix=[].slice.call(sl.children).findIndex(
             if re.search(rx, p["name"]): mt = mname.get(ms); break
         use = (f'<h2>{E(mt["name"])} — 어디에 쓰나요?</h2><ul>' + "".join(f"<li>{E(w)}</li>" for w in mt["where"]) + f'</ul><p>{E(mt["effect"])}</p><p><a href="/jajae/{mt["slug"]}.html">{E(mt["name"])} 용도·기준가·시공 영상 자세히 ›</a></p>') if mt else ""
         cat = f"{cn}{' · ' + sname if sname else ''}"
+        _mg, _mi = mallgal(p["id"], p["name"])
+        if len(_mi) >= 3: POPEN.add(f"p/{p['id']}.html")  # 우리가 찍은 사진이 3장 이상이면 검색에 엶
+        if _mi: SIMGX[f"p/{p['id']}.html"] = _mi[:40]
+        use = use + (f'</section><section class="wrap sec">{_mg}' if _mg else "")
         page(f"p/{p['id']}.html", f"{p['name']} 규격·사진 — {cat} | 대전 영진목재" if _sp else f"{p['name']} — {cat} | 대전 영진목재", (f"{p['name']} 규격: {_sz}. " if _sp else f"{p['name']} ({cat}) 사진. ") + "대전 영진목재(월드건축자재) 매장 취급, 원하는 사이즈 재단·배송.",
              f"""<section class="wrap sec"><p class="crumb"><a href="/jaryo/">전체 자재</a> › <a href="/jaryo/{sl}.html">{E(cn)}</a>{f' › {E(sname)}' if sname else ''}</p>
 <div class="g2 pdet"><div><img class="pimg" src="{E(p['img'])}" alt="{E(p['name'])}"></div><div><h1>{E(p['name'])}</h1><p class="muted">{E(cat)}</p>
