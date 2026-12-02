@@ -847,6 +847,12 @@ def page(path, title, desc, body, active="", jsonld=None, img=None):
     if path in BOOST:
         _bb = BOOST[path]
         _bh = '<section class="wrap sec"><h2>' + E(_bb.get("h", "한눈에 정리")) + '</h2>' + "".join(f'<p>{E(_p)}</p>' for _p in _bb.get("lead", []))
+        if _bb.get("tbl"):  # {"cap": 표 제목, "head": [..], "rows": [[..]], "note": 표 아래 한 줄}
+            _tb = _bb["tbl"]
+            _bh += (f'<h3>{E(_tb.get("cap", ""))}</h3>' if _tb.get("cap") else '') + '<div class="tw"><table><thead><tr>' + "".join(f'<th>{E(_c)}</th>' for _c in _tb.get("head", [])) + '</tr></thead><tbody>' + "".join('<tr>' + "".join(f'<td>{E(str(_c))}</td>' for _c in _r) + '</tr>' for _r in _tb.get("rows", [])) + '</tbody></table></div>' + (f'<p class="muted">{E(_tb["note"])}</p>' if _tb.get("note") else '')
+        if _bb.get("links"):  # [[주소, 글자]] — 실제 있는 페이지만
+            _lk = [(_h, _t) for _h, _t in _bb["links"] if os.path.exists(f"{OUT}{_h}") or os.path.exists(f"{ROOT}/..{_h}")]
+            if _lk: _bh += '<div class="qk qk2"><b>이어서 보기</b>' + "".join(f'<a href="{E(_h)}">{E(_t)}</a>' for _h, _t in _lk) + '</div>'
         if _bb.get("faq"): _bh += '<h3>자주 묻는 질문</h3>' + "".join(f'<details><summary>{E(_q)}</summary><p>{E(_a)}</p></details>' for _q, _a in _bb["faq"])
         _bh += '</section>'
         body = body.replace('<section class="cta">', _bh + '<section class="cta">', 1) if '<section class="cta">' in body else body + _bh
