@@ -98,7 +98,7 @@ for line in open(f"{ROOT}/data/products.tsv", encoding="utf-8") if os.path.exist
 MALLP = json.load(open(f"{ROOT}/data/mallphotos.json", encoding="utf-8")) if os.path.exists(f"{ROOT}/data/mallphotos.json") else {}
 _MPOK = set(l.strip() for l in open(f"{ROOT}/data/mallphotos_ok.txt", encoding="utf-8") if l.strip() and not l.startswith("#")) if os.path.exists(f"{ROOT}/data/mallphotos_ok.txt") else set()
 _MPSIG = {p["id"] for p in PROD if any(c.split("/")[0] in ("54", "59") and c != "54/373" for c in p["cats"])}  # 시공 분류 사진은 사장님이 전부 우리 것이라 함
-MALLP = {k: [x for x in v if (x[0] in _MPOK or k in _MPSIG) and os.path.exists(f"{ROOT}/assets/mallp/{x[0]}")] for k, v in MALLP.items()}  # 눈으로 확인한 우리 사진만
+MALLP = {k: [x for x in v if (x[0] in _MPOK or (k in _MPSIG and x[0].endswith("-0.jpg"))) and os.path.exists(f"{ROOT}/assets/mallp/{x[0]}")] for k, v in MALLP.items()}  # 눈으로 확인한 우리 사진만
 def _mpalt(name, orig, n):
     t = re.sub(r"\.[A-Za-z]+$", "", orig); t = re.sub(r"^\d{8,}", "", t); t = re.sub(r"[_+\-]+", " ", t)
     t = re.sub(r"\b(IMG|DSC|KakaoTalk|Photo|image|\d+)\b", " ", t, flags=re.I); t = re.sub(r"\s+", " ", t).strip()
@@ -1277,7 +1277,7 @@ def build():
     page("sigong.html", "대전·세종 인테리어 시공 — 외벽·샷시·데크·리모델링 | 월드아키텍쳐(실내건축공사업)", f"월드아키텍쳐 {LIC}. 대전·세종 외벽 사이딩, 샷시 교체, 데크, 실내 인테리어 시공. 관급·대기업 공사 수행. 전화 {TEL}.",
          f"""<section class="hero dark"><div class="wrap"><span class="chip red">월드아키텍쳐 · {LIC}</span><h1>직접 하기 어렵다면,<br>자재 파는 저희가 시공까지 합니다</h1>
 <p class="lead">자재를 가장 잘 아는 목재상이 직접 시공합니다. 관급·대기업 공사를 수행하는 시공팀이 작업하고, 모든 시공 현장은 유튜브에 그대로 공개합니다.</p>
-<div class="row"><a class="b r" href="tel:{TEL.replace('-','')}">시공 상담 전화 {TEL}</a><a class="b" href="/yeongyeol/">공정별 시공팀 연결 ›</a></div><p class="small">시공 지역: 외벽 사이딩은 전국 · 실내 공정은 대전·세종·공주·계룡·금산·옥천·천안·청주 · 관급·대기업 공사는 전화 문의</p></div></section><section class="wrap sec gg"><h2 class="gt">우리 동네 시공 찾기</h2><div class="qk">{"".join(f'<a href="/local/{a}-{b}.html">{c} {d}</a>' for a, d in (("jungmun", "중문"), ("door", "방문 교체"), ("film", "필름"), ("molding", "몰딩"), ("wall", "템바보드 벽")) for b, c in (("yuseong", "유성구"), ("seogu", "서구"), ("sejong", "세종")))}<a href="/local/">전체 지역 보기 ›</a></div></section>
+<div class="row"><a class="b r" href="tel:{TEL.replace('-','')}">시공 상담 전화 {TEL}</a><a class="b" href="/yeongyeol/">공정별 시공팀 연결 ›</a><a class="b" href="/sigong/photos.html">시공 현장 사진 보기 ›</a></div><p class="small">시공 지역: 외벽 사이딩은 전국 · 실내 공정은 대전·세종·공주·계룡·금산·옥천·천안·청주 · 관급·대기업 공사는 전화 문의</p></div></section><section class="wrap sec gg"><h2 class="gt">우리 동네 시공 찾기</h2><div class="qk">{"".join(f'<a href="/local/{a}-{b}.html">{c} {d}</a>' for a, d in (("jungmun", "중문"), ("door", "방문 교체"), ("film", "필름"), ("molding", "몰딩"), ("wall", "템바보드 벽")) for b, c in (("yuseong", "유성구"), ("seogu", "서구"), ("sejong", "세종")))}<a href="/local/">전체 지역 보기 ›</a></div></section>
 {"".join([]) if not os.path.exists(ROOT+"/data/cases.json") else "<section class=\"wrap sec\"><h2>시공 사례</h2><div class=\"pl hs\">" + "".join(f'<a class="pc" href="/sigong/{c["slug"]}.html"><img loading="lazy" src="https://i.ytimg.com/vi/{c["videos"][0]}/mqdefault.jpg" alt=""><small>{E(c["place"] or "월드아키텍쳐 시공")}</small><b>{E(c["title"])}</b><span>{E(c["desc"][:70])}…</span></a>' for c in json.load(open(ROOT+"/data/cases.json", encoding="utf-8"))) + "</div><p class=\"hsh\">옆으로 밀어서 더 보기 ›</p></section>"}
 <section class="wrap sec"><h2>시공 현장 영상</h2>{sv}</section>{casesec}
 <section class="wrap sec g2"><div class="card"><h2>상담 순서</h2><ol><li>전화 상담 {TEL}</li><li>현장 방문 · 실측</li><li>견적서</li><li>시공 (현장은 유튜브 공개)</li></ol></div>
@@ -1422,6 +1422,25 @@ def build():
 <p>비슷한 공사를 준비 중이시면 현장 실측 후 견적을 드립니다 — 전화 <a href="tel:{TEL.replace('-','')}">{TEL}</a>. 자재만 필요하시면 영진목재(월드건축자재) 매장에서 재단해 드립니다.</p></section>
 <section class="wrap sec"><h2>다른 시공 사례</h2><div class="pl hs">{casecards([x for x in CASES if x is not c])}</div><p class="hsh">옆으로 밀어서 더 보기 ›</p><p>{f'<a href="/{c["area"]}.html">이 지역 자재·배송 안내 →</a>' if c["area"] else '<a href="/sigong.html">시공 안내 →</a>'}</p></section>{CTA}""", f"/sigong/{c['slug']}.html", BIZ, img=f"https://i.ytimg.com/vi/{c['videos'][0]}/hqdefault.jpg")
 
+    # 시공 현장 사진첩 (쇼핑몰 '시공' 분류 상세에 올린 우리 현장 사진 — 사장님 허락 2026-12-02)
+    _sgp = [q for q in PROD if q["id"] in _MPSIG and MALLP.get(q["id"])]
+    if _sgp:
+        _grp = {}
+        for q in _sgp:
+            c_ = next((c for c in q["cats"] if c.split("/")[0] in ("54", "59") and "/" in c and c.split("/")[1]), "")
+            _grp.setdefault(MCAT.get(c_, "시공 사례"), []).append(q)
+        _body, _all = "", []
+        for gi_, (g_, qs) in enumerate(_grp.items()):
+            _body += f'<section class="wrap sec"><h2 id="g{gi_}">{E(g_)}</h2>'
+            for q in qs:
+                nm_ = re.sub(r"^\[시공사례\]\s*", "", q["name"]).strip()
+                gh_, it_ = mallgal(q["id"], nm_, "h3", 24); _body += gh_; _all += it_
+            _body += '</section>'
+        SIMGX["sigong/photos.html"] = _all[:40]
+        page("sigong/photos.html", f"시공 현장 사진 {len(_all)}장 — 데크·사이딩·마루·인테리어 | 월드아키텍쳐·영진목재", f"월드아키텍쳐·영진목재(월드건축자재)가 직접 시공한 현장 사진 {len(_all)}장. 데크, 외장 사이딩, 마루, 카페·매장·주택 인테리어 현장을 자재 이름과 함께 모았습니다.",
+             f"""<section class="wrap sec"><p class="muted"><a href="/sigong.html">시공</a> › 현장 사진</p><h1>시공 현장 사진 {len(_all)}장</h1><p class="lead">대전 영진목재(월드건축자재) 자재로 월드아키텍쳐가 직접 시공한 현장 사진입니다. 데크·외장 사이딩·마루·실내 인테리어까지, 비슷한 공사를 준비 중이면 사진을 보시고 전화(<a href="tel:{TEL.replace('-','')}">{TEL}</a>)로 상담하세요.</p>
+<div class="qk">{"".join(f'<a href="#g{i}">{E(g_)}</a>' for i, g_ in enumerate(_grp))}</div></section>{_body}
+<section class="wrap sec"><p>시공 영상과 지역별 사례는 <a href="/sigong.html">시공 안내</a>, 자재 기준가는 <a href="/price.html">기준가</a>에서 보세요.</p></section>{CTA}""", "/sigong.html", BIZ, BASE + _all[0][0])
     # 지역 안내 (대전 목재 / 세종 목재)
     matlinks = "".join(f'<a class="mc" href="/jajae/{m["slug"]}.html"><b>{m["name"]}</b><small>{m["where"][0]}</small></a>' for m in MATS)
     AREAS = [("daejeon","대전 목재"),("sejong","세종 목재"),("yuseong","유성구"),("seogu","서구"),("daedeok","대덕구"),("junggu-donggu","중구·동구"),("sejong-sinsi","세종 신도심"),("sejong-eupmyeon","세종 조치원·읍면"),("gyeryong-nonsan","계룡·논산"),("gongju","공주"),("geumsan-okcheon","금산·옥천"),("cheongju","청주"),("cheonan-asan","천안·아산")]

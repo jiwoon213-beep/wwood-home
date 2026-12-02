@@ -716,3 +716,4 @@ h2 a.small,.jall h2 a{text-decoration:none!important;font-size:14px;font-weight:
 
 @media(min-width:900px) and (hover:hover){.chips,.jchips,#cchips,.gchip,.plc{flex-wrap:wrap!important;overflow-x:visible!important}}
 @media(min-width:900px) and (hover:hover){.hsl{max-width:none}}
+.mpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0 22px}.mpg a{display:block;border-radius:10px;overflow:hidden;background:#eee;aspect-ratio:4/3}.mpg img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:600px){.mpg{grid-template-columns:repeat(2,1fr);gap:6px}}

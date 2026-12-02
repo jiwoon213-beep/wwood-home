@@ -34,7 +34,7 @@ def one(a):
     if os.path.exists(os.path.join(D, out)): return i, out, u
     try:
         im = Image.open(io.BytesIO(get("https://wwood.kr" + u))); im.seek(0); im = im.convert("RGB")
-        sg = i in SIG  # 시공 사진은 흰 벽 실내도 많아 글자 검사 없이, 가로 300 이상이면 받음
+        sg = i in SIG and n == 0  # 시공 사진은 흰 벽 실내도 많아 글자 검사 없이, 가로 300 이상이면 받음
         if im.width < (300 if sg else 500) or im.height > im.width * 2.2 or (not sg and textish(im)): return i, None, u
         if im.width > 1200: im = im.resize((1200, round(im.height * 1200 / im.width)), Image.LANCZOS)
         im.save(os.path.join(D, out), "JPEG", quality=80, optimize=True, progressive=True)  # 새로 저장 → EXIF·위치정보 없음
@@ -42,6 +42,11 @@ def one(a):
     except Exception as e:
         print("img fail", u, e); return i, None, u
 jobs = []
+MAIN = {}
+for l in open(os.path.join(R, "data", "products.tsv"), encoding="utf-8"):
+    r = l.rstrip("\n").split("\t")
+    if r[0] != "#" and len(r) >= 4 and r[0] in SIG and r[2].startswith("@"): MAIN[r[0]] = r[2].replace("@", "/common/ezs_data/product/", 1)
+for i, u in MAIN.items(): jobs.append((i, 0, u))  # 시공 분류는 대표 사진(현장 사진)도 크게 받음
 for i, v in P.items():
     n = 0
     for u in v:
