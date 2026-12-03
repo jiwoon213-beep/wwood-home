@@ -3394,6 +3394,26 @@ EV.forEach(function(s){var t=document.createElement("tr");t.innerHTML="<td>"+s[1
             if x["i"].startswith(pf): x["i"] = f"~{k_}" + x["i"][len(pf):]; break
         if x.get("l"): x.pop("c", None)
     json.dump({"p": _PF, "d": _sx}, open(f"{OUT}/assets/search.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    # 창고 재고·입고 실물 사진 → 자재 페이지 안 갤러리(새 페이지를 늘리지 않고 기존 페이지 내용 보강)
+    import gonggan_data as _GJ
+    _JG = {}
+    for _x in _GJ.SCENES:
+        if _GJ.cat(_x[0]) not in ("jaego", "ipgo"): continue
+        for _pt in _x[5]:
+            for _u in [_pt[5]] + [q[0] for q in _pt[7]]:
+                if _u.startswith(("/gagyeok/", "/gyugyeok/", "/jaryo/", "/knauf/", "/qna/", "/bigyo/", "/cheolmul/")):
+                    _L = _JG.setdefault(_u, [])
+                    if _x not in _L: _L.append(_x)
+    for _u, _xs in _JG.items():
+        _f = os.path.join(OUT, _u.lstrip("/") + ("index.html" if _u.endswith("/") else ""))
+        if not os.path.exists(_f): continue
+        _h = open(_f, encoding="utf-8").read()
+        if "jgbox" in _h or "noindex" in _h[:3000]: continue
+        _cards = "".join(f'<a class="pc" href="/gonggan/{x[0]}.html"><img loading="lazy" src="{_gth(x[2])}" alt="{E(x[1].split(" — ")[0])} — 영진목재 창고 실물" width="640" height="360"><b>{E(x[1].split(" — ")[0])}</b></a>' for x in _xs[:12])
+        _box = f'<section class="wrap sec jgbox"><h2>영진목재 창고 실물 사진 <small class="muted">{len(_xs[:12])}장 · 직접 찍은 재고</small></h2><p class="small muted">사진은 매장 창고에 실제로 쌓여 있는 자재입니다. 재고는 그날그날 바뀌니 수량은 전화로 확인해 주세요.</p><div class="pl hs">{_cards}</div><p class="hsh">옆으로 밀어서 더 보기 ›</p><p><a href="/gonggan/#c-jaego">창고 재고 사진 전체 보기 ›</a></p></section>'
+        _i = _h.rfind('<section class="wrap sec shr">')
+        if _i < 0: _i = _h.rfind("</main>")
+        if _i > 0: open(_f, "w", encoding="utf-8").write(_h[:_i] + _box + _h[_i:])
     # 제목·설명 중복 정리: 같은 제목이 여러 페이지면 두 번째부터 품번/주소로 구분
     _TT = {}
     for _f in sorted(glob.glob(f"{OUT}/**/*.html", recursive=True)):
