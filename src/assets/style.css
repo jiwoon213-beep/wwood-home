@@ -717,3 +717,18 @@ h2 a.small,.jall h2 a{text-decoration:none!important;font-size:14px;font-weight:
 @media(min-width:900px) and (hover:hover){.chips,.jchips,#cchips,.gchip,.plc{flex-wrap:wrap!important;overflow-x:visible!important}}
 @media(min-width:900px) and (hover:hover){.hsl{max-width:none}}
 .mpg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:10px 0 22px}.mpg a{display:block;border-radius:10px;overflow:hidden;background:#eee;aspect-ratio:4/3}.mpg img{width:100%;height:100%;object-fit:cover;display:block}@media(max-width:600px){.mpg{grid-template-columns:repeat(2,1fr);gap:6px}}
+/* 2026-12-03 디자인 다듬기: PC 카드 줄 폭 맞춤·모바일 헤더·푸터 가독성 */
+@media(min-width:900px){
+.mg.m2,.ug.m2{grid-auto-columns:calc((100% - 30px)/4)}
+.pl.hs>.pc{flex-basis:calc((100% - 24px)/3);max-width:none}
+.pl.hs.gg>.pc .ggi img{aspect-ratio:4/3}
+.hx .ug>*,.hx .mg>*{flex-basis:calc((100% - 36px)/4)}
+}
+@media(max-width:600px){
+.hd .lt small{display:block;font-size:0;line-height:1}
+.hd .lt small em{font-size:11px;line-height:1.3}
+}
+footer{font-size:13px;line-height:2;color:#B9B1A5}
+footer a{color:#EDE6DA}
+footer a:hover{color:#FFD34D}
+footer .wrap{max-width:1200px}
