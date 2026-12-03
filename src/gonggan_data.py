@@ -1188,3 +1188,22 @@ SCENES += [
    (36, 45, '니치 모서리 마감', 'wall', '안쪽 모서리를 퍼티로 다듬고 칠해 깔끔하게 마감했습니다.', '/qna/seokgo-putty.html', '석고보드 퍼티', [])]),
 ]
 _CMAP.update({s: "cafe" for s in "lounge-slab-table lounge-wood-louver-partition lounge-tv-sofa lounge-round-table-glass-rail lounge-tv-niche".split()})
+
+# 자재 새 입고 (2026-12-03, 사장님 촬영) — 매장 공간
+SCENES += [
+ ('store-ipgo-gujomok', '구조목 묶음 새 입고 — 영진목재 매장 하차 현장', G + 'store-ipgo-gujomok.jpg', '사진: 영진종합목재',
+  '2026년 12월 3일, 화물차로 들어온 새 자재를 지게차로 내리는 영진목재 야적장입니다. 앞에 내려놓은 것은 비닐을 덮고 끈으로 묶은 구조목 한 묶음, 차 위에는 합판 팔레트가 실려 있습니다.',
+  [(70, 82, '새로 들어온 구조목 묶음', 'gakjae', '같은 규격 각재를 차곡차곡 쌓아 끈으로 묶고 위에 비닐을 덮어 들어옵니다. 매장에서 필요한 길이로 재단해 드립니다.', '/gyugyeok/gujo.html', '구조목 규격', [('/gagyeok/gakjae-gagyeok.html', '각재 기준가'), ('/cut.html', '재단 미리보기')]),
+   (62, 46, '차에 실린 합판 팔레트', 'gakjae', '합판은 장 단위로 쌓아 팔레트째 들어옵니다.', '/gyugyeok/hapan.html', '합판 규격', [('/gagyeok/hapan-gagyeok.html', '합판 기준가')]),
+   (40, 52, '지게차 하차', 'hardware', '무거운 묶음은 지게차로 바로 내려 야적장에 둡니다. 큰 물량 차량 상차도 지게차로 합니다.', '/visit.html', '매장 길찾기', [('/dome.html', '업체·도매 주문')])]),
+ ('store-ipgo-forklift', '지게차로 구조목·합판 내리는 날 — 영진목재 매장 입고', G + 'store-ipgo-forklift.jpg', '사진: 영진종합목재',
+  '윙바디 화물차 날개를 열고 지게차로 자재를 한 팔레트씩 내리는 모습입니다. 구조목 묶음과 합판 팔레트가 함께 들어왔습니다.',
+  [(53, 55, '구조목 묶음', 'gakjae', '비닐로 덮은 구조목 묶음이 2단으로 실려 있습니다.', '/jaryo/gakjae.html', '각재 보기', [('/gyugyeok/gujo.html', '구조목 규격'), ('/qna/gujomok-jaedan.html', '구조목 재단')]),
+   (47, 50, '합판 팔레트', 'gakjae', '차 앞쪽에는 합판 팔레트를 실었습니다.', '/gyugyeok/hapan.html', '합판 규격', [('/gagyeok/hapan-gagyeok.html', '합판 기준가')]),
+   (40, 72, '지게차 하차', 'hardware', '팔레트 밑으로 포크를 넣어 한 번에 들어 내립니다.', '/jeonguk/', '전국 배송 안내', [('/visit.html', '매장 길찾기')])]),
+ ('store-ipgo-wingbody', '대형 화물차에 실려 온 새 목재 — 영진목재 매장 입고', G + 'store-ipgo-wingbody.jpg', '사진: 영진종합목재',
+  '대형 윙바디 화물차에 구조목과 합판을 가득 싣고 매장에 도착한 모습입니다. 내린 자재는 야적장에 덮개를 씌워 보관합니다.',
+  [(52, 66, '화물차 위 구조목', 'gakjae', '긴 구조목 묶음을 끈으로 고정해 싣고 왔습니다.', '/gyugyeok/gujo.html', '구조목 규격', [('/gagyeok/gakjae-gagyeok.html', '각재 기준가')]),
+   (35, 66, '합판 팔레트', 'gakjae', '앞쪽 칸에는 합판 팔레트가 실려 있습니다.', '/gyugyeok/hapan.html', '합판 규격', [('/cut.html', '재단 미리보기')]),
+   (8, 68, '야적장 덮개 보관', 'gakjae', '내린 자재는 비와 햇빛을 막도록 덮개를 씌워 둡니다.', '/visit.html', '매장 길찾기', [])]),
+]
