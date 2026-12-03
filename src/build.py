@@ -946,6 +946,8 @@ addEventListener("online",fl);addEventListener("pagehide",function(){{busy=0;fl(
 <script src="/assets/site.js?v={ASSET_V}" defer></script></body></html>"""
     if PREFIX: doc = doc.replace('href="/', f'href="{PREFIX}/').replace('src="/', f'src="{PREFIX}/')
     doc = _lazyimg(doc)
+    doc = re.sub(r'href="/v/([\w-]{11})\.html"', lambda m: m.group(0) if m.group(1) in VD else f'href="https://www.youtube.com/watch?v={m.group(1)}" target="_blank" rel="noopener"', doc)  # 영상 페이지 없는 링크 → 유튜브로(깨진 링크 방지)
+    doc = re.sub(r'(<a [^>]*>(?:<span[^>]*>)?<img [^>]*?)alt=""([^>]*>)((?:(?!</a>).){0,1500}?<b>([^<]{2,80})</b>)', lambda m: m.group(1) + 'alt="' + m.group(4).strip().replace('"', '&quot;') + '"' + m.group(2) + m.group(3), doc, flags=re.S)  # 카드 사진 alt = 카드 제목(이미지 검색)
     fp = os.path.join(OUT, path); os.makedirs(os.path.dirname(fp), exist_ok=True)
     open(fp, "w", encoding="utf-8").write(doc)
     if _noidx(path) and canon.startswith(BASE) and "/bupum/p/" not in canon: NOIDXL.append(canon)  # 검색 제외 페이지 → 구글이 빨리 다시 와서 빼도록 별도 사이트맵
