@@ -1020,3 +1020,27 @@ SCENES += [
    (84, 26, "벽시계", "hardware", "문 옆 흰 벽에 둥근 시계를 걸었습니다.", "/qna/namu-sigye.html", "나무 시계", [("/qna/byeok-pis.html", "벽에 피스 박기")]),
    (40, 95, "회색 바닥", "tile", "문 앞 바닥은 옅은 회색으로 깔았습니다.", "/qna/badakjae-goreugi.html", "바닥재 고르기", [])]),
 ]
+
+# 2026-12-03 사장님이 보낸 우리 현장 사진(고벽돌 벽 + 홈 파인 합판 칸막이 문 화장실)
+SCENES += [
+ ("godol-brick-hapan-door", "고벽돌 벽과 합판 칸막이 문 — 매장 화장실 자재 둘러보기", G + "godol-brick-hapan-door.jpg", "사진: 영진종합목재 시공 현장",
+  "붉은 고벽돌을 쌓아 벽을 만들고, 칸막이 문은 홈이 파인 합판에 검은 철제 테두리를 둘러 만든 화장실입니다.",
+  [(25, 50, "고벽돌 벽", "wall", "색이 고르지 않은 오래된 붉은 벽돌을 줄눈 없이 쌓아 거친 느낌을 살렸습니다.", "/qna/godol-tteut.html", "고벽돌 뜻", [("/qna/paebyeokdol-sigong.html", "폐벽돌 시공"), ("/qna/byeokdol-ssatgi-bangsik.html", "벽돌 쌓기 방식")]),
+   (76, 60, "홈 파인 합판 칸막이 문", "woodwall", "나뭇결이 진한 합판에 세로 홈을 일정하게 파서 판자를 이어 붙인 것처럼 보이게 했습니다.", "/jajae/hapan.html", "합판 종류", [("/gagyeok/hapan-gagyeok.html", "합판 가격"), ("/sigongbeop/oilstain.html", "오일스테인 칠하기")]),
+   (58, 30, "칸막이 경첩", "hardware", "문과 기둥을 잇는 은색 칸막이용 경첩입니다.", "/bigyo/gyeongcheop-types.html", "경첩 종류", [("/qna/partition-seolchi.html", "칸막이 설치")]),
+   (54, 17, "옷걸이 고리", "hardware", "칸막이 기둥에 검은 고리를 달아 겉옷을 걸 수 있게 했습니다.", "/qna/byeok-pis.html", "피스 박기", []),
+   (59, 75, "검은 철제 테두리", "door", "합판 문 가장자리를 검은 철제 띠로 감싸 모서리를 보호하고 선을 살렸습니다.", "/qna/sangga-hwajangsil-gongsa.html", "상가 화장실 공사", [("/qna/kanmagi-mandeulgi.html", "칸막이 만들기")])]),
+ ("toilet-hapan-door-top", "합판 화장실 칸막이 문 — 위에서 본 나뭇결과 철제 프레임", G + "toilet-hapan-door-top.jpg", "사진: 영진종합목재 시공 현장",
+  "화장실 칸막이 문을 위쪽에서 올려다본 모습입니다. 홈 파인 합판 문과 칸막이 판, 검은 철제 기둥이 한 줄로 이어집니다.",
+  [(25, 60, "홈 파인 합판 문", "woodwall", "합판 겉면의 물결 같은 나뭇결이 그대로 보이게 투명하게 마감했습니다.", "/jajae/hapan.html", "합판 종류", [("/gagyeok/hapan-gagyeok.html", "합판 가격"), ("/jajae/stain.html", "스테인 종류")]),
+   (70, 50, "합판 칸막이 판", "woodwall", "문 옆 고정 칸막이도 같은 합판으로 맞춰 한 벽처럼 보입니다.", "/qna/kanmagi-mandeulgi.html", "칸막이 만들기", [("/qna/sangga-hwajangsil-gongsa.html", "상가 화장실 공사")]),
+   (44, 45, "철제 칸막이 기둥", "door", "문과 칸막이 판 사이를 검은 철제 기둥으로 나눴습니다.", "/qna/partition-seolchi.html", "칸막이 설치", []),
+   (37, 37, "문 잠금 손잡이", "handle", "문 안쪽에 돌려서 잠그는 손잡이를 달았습니다.", "/qna/hwajangsil-mun-suri.html", "화장실 문 수리", [("/bigyo/gagu-sonjabi-types.html", "손잡이 종류")]),
+   (42, 13, "문 멈춤 철물", "hardware", "문 위쪽에 문이 지나치게 열리지 않게 잡아 주는 철물을 달았습니다.", "/bigyo/gyeongcheop-types.html", "경첩 종류", [])]),
+ ("godol-brick-tile-base", "고벽돌 벽 아래 회색 타일 — 물 닿는 아랫부분 마감 가까이 보기", G + "godol-brick-tile-base.jpg", "사진: 영진종합목재 시공 현장",
+  "고벽돌 벽의 아랫부분은 물청소가 쉽도록 회색 타일로 걸레받이처럼 올려 붙이고, 바닥도 같은 타일로 이었습니다.",
+  [(50, 35, "고벽돌 벽", "wall", "벽돌마다 흰 얼룩과 거친 면이 남아 있는 오래된 벽돌을 쌓았습니다.", "/qna/godol-tteut.html", "고벽돌 뜻", [("/qna/paebyeokdol-sigong.html", "폐벽돌 시공"), ("/qna/byeokdol-paint.html", "벽돌 페인트")]),
+   (45, 72, "벽 아래 타일 띠", "tile", "벽 아래쪽을 회색 타일로 한 줄 올려 붙여 물이 튀어도 벽돌이 젖지 않게 했습니다.", "/jajae/tile.html", "타일 종류", [("/qna/hwajangsil-mulmagi.html", "화장실 물막이")]),
+   (60, 88, "회색 바닥 타일", "tile", "바닥도 같은 회색 타일로 깔아 벽과 이어지게 했습니다.", "/qna/porcelain-tile.html", "포세린 타일", [("/qna/badakjae-goreugi.html", "바닥재 고르기")]),
+   (8, 50, "벽 모서리 벽돌", "wall", "꺾이는 모서리도 벽돌을 엇갈려 쌓아 이음이 드러나지 않게 했습니다.", "/qna/byeokdol-ssatgi-bangsik.html", "벽돌 쌓기 방식", [])]),
+]
