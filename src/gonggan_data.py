@@ -1095,3 +1095,27 @@ SCENES += [
 
 # 도안동 카페 화장실도 카페·상가 분류로
 _CMAP.update({s: "cafe" for s in "godol-brick-hapan-door toilet-hapan-door-top godol-brick-tile-base".split()})
+
+# 외벽 사진 3장 (2026-12-03, 사장님 촬영)
+SCENES += [
+ ('ext-limestone-granite-apt', '베이지 석재 판·검은 화강석 외벽 공동주택 — 건물 외장 둘러보기', G + 'ext-limestone-granite-apt.jpg', '사진: 영진종합목재 제공',
+  '위층은 밝은 베이지 석재 판을 엇갈려 붙이고, 아래층은 짙은 화강석으로 감싼 공동주택 외벽입니다. 검은 창틀과 창 밖 철제 난간으로 색을 맞췄습니다.',
+  [(62, 30, '베이지 석재 판 외벽', 'tile', '물결 무늬가 있는 밝은 석재 판을 줄눈 맞춰 엇갈려 붙였습니다.', '/jaryo/stone.html', '스톤 보기', [('/bigyo/siding-types.html', '외장재 비교'), ('/qna/oebyeok-tile.html', '외벽 타일 떨어짐')]),
+   (72, 88, '아래층 검은 화강석', 'tile', '사람 손과 물이 많이 닿는 아래층은 단단하고 때가 덜 보이는 짙은 화강석으로 마감했습니다.', '/jaryo/stone.html', '스톤 보기', []),
+   (57, 42, '검은 프레임 창', 'door', '외벽 석재와 대비되도록 검은색 창틀을 썼습니다.', '/qna/shassi-gyoche-check.html', '창 교체 전 확인', [('/yeongyeol/shassi.html', '샷시 시공 연결')]),
+   (19, 55, '창 밖 철제 난간', 'stair', '창 아래에 세로살 철제 난간을 달아 안전과 장식을 같이 챙겼습니다.', '/qna/oksang-nangan.html', '난간 알아보기', [])]),
+ ('ext-metal-panel-rust', '가로 메탈 판넬 외벽과 녹물 자국 — 판넬 건물 외장 둘러보기', G + 'ext-metal-panel-rust.jpg', '사진: 영진종합목재 제공',
+  '가로줄 메탈 판넬로 덮은 큰 건물 외벽입니다. 오래되면서 판넬 이음부에서 녹물이 흘러내린 자국이 보입니다. 이런 외벽은 칠을 다시 하거나 위에 사이딩을 덧대 새로 바꿀 수 있습니다.',
+  [(72, 45, '가로 메탈 판넬 외벽', 'siding', '가로줄 금속 판넬을 위아래로 이어 붙인 외벽입니다.', '/qna/ceramic-vs-metal-siding.html', '세라믹 vs 메탈 사이딩', [('/qna/metal-siding-danjeom.html', '메탈 사이딩 단점'), ('/qna/panel-dukke.html', '판넬 두께')]),
+   (40, 32, '이음부 녹물 자국', 'paint', '판넬 이음부·고정 철물 주변에서 녹이 슬어 흘러내린 자국입니다. 녹을 갈아 내고 방청 칠을 하거나, 위에 사이딩을 덧대 덮습니다.', '/qna/oebyeok-paint.html', '외벽 칠하기', [('/qna/nohu-jutaek-remodel.html', '노후 주택 리모델링'), ('/yeongyeol/siding.html', '사이딩 시공 연결')]),
+   (24, 56, '가로로 긴 띠창', 'door', '판넬 벽을 가로로 길게 터서 창을 이어 단 모습입니다.', '/qna/panel-changmun.html', '판넬 벽 창문', [('/qna/shassi-gyoche-check.html', '창 교체 전 확인')]),
+   (48, 40, '모서리 마감재', 'siding', '두 면이 만나는 모서리를 금속 마감재로 덮어 빗물이 들지 않게 했습니다.', '/qna/siding-flashing.html', '사이딩 후레싱', [])]),
+ ('ext-granite-zinc-cafe', '짙은 화강석·금속 판 외벽 카페 건물 (대전 도안동 카페)', G + 'ext-granite-zinc-cafe.jpg', '사진: 영진종합목재 제공',
+  '대전 도안동 카페입니다. 계단실은 짙은 화강석 판, 꼭대기는 금속 판, 테라스 벽은 목재로 마감하고 1층은 통유리로 열었습니다.',
+  [(22, 30, '짙은 화강석 판 외벽', 'tile', '계단실 기둥 전체를 짙은 화강석 판으로 덮었습니다.', '/jaryo/stone.html', '스톤 보기', [('/bigyo/siding-types.html', '외장재 비교')]),
+   (18, 68, '통유리 커튼월', 'door', '계단실 앞면을 큰 유리로 세워 낮에는 빛이 들고 밤에는 안이 보이게 했습니다.', '/qna/shassi-gyoche-check.html', '창 교체 전 확인', []),
+   (45, 11, '꼭대기 금속 판 마감', 'siding', '맨 위층 외벽을 짙은 금속 판으로 세로줄 맞춰 덮었습니다.', '/qna/ceramic-vs-metal-siding.html', '세라믹 vs 메탈 사이딩', [('/qna/metal-siding-bujajae.html', '메탈 사이딩 부자재')]),
+   (60, 20, '옥상 테라스 목재 벽', 'woodwall', '옥상 테라스 안쪽 벽을 나무 판으로 따뜻하게 마감했습니다. 외부 목재는 오일스테인을 주기적으로 칠해야 오래갑니다.', '/qna/wpc-cladding.html', '외부 나무 벽 마감', [('/sigongbeop/oilstain.html', '오일스테인 칠하기')]),
+   (62, 50, '테라스 철제 난간', 'stair', '가로살 철제 난간을 테라스 둘레에 돌렸습니다.', '/qna/oksang-nangan.html', '난간 알아보기', []),
+   (72, 65, '처마 밑 천장', 'ceiling', '튀어나온 층 아래 천장을 붉은 나뭇결 판으로 덮고 매입등을 달았습니다.', '/qna/pvc-sopit.html', '처마 밑 소핏', [])]),
+]
