@@ -1092,3 +1092,6 @@ SCENES += [
    (80, 10, "노출 천장", "ceiling", "천장 콘크리트와 배관을 그대로 드러내고 레일 조명을 달았습니다.", "/qna/nochul-cheonjang.html", "노출 천장", []),
    (32, 70, "원목 상판 테이블", "furniture", "결이 보이는 원목 상판에 검은 철제 다리를 단 테이블입니다.", "/qna/cheolje-dari-table.html", "철제 다리 테이블", [])]),
 ]
+
+# 도안동 카페 화장실도 카페·상가 분류로
+_CMAP.update({s: "cafe" for s in "godol-brick-hapan-door toilet-hapan-door-top godol-brick-tile-base".split()})
