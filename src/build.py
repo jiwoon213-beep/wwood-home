@@ -1022,7 +1022,7 @@ def build():
     _iss = lambda p: _vtyp.get((p.get("videos") or [""])[0]) == "S" or "#shorts" in p["title"].lower() or "쇼츠" in p["title"]
     def nrow(h, ps): return (f'<h2 class="gt">{h} <small>옆으로 넘겨 보세요 ›</small></h2><div class="pl hs nw">{plist(ps)}</div>') if ps else ""
     import gonggan_data as _GG0
-    postsec = f'<section class="wrap sec"><h2>공간 사진 둘러보기 <small class="muted">사진 속 + 누르면 자재·시공법</small></h2><div class="pl hs">' + "".join(f'<a class="pc" href="/gonggan/{x[0]}.html"><span class="ggi"><img loading="lazy" src="{_gth(x[2])}" alt="">' + "".join(f'<i style="left:{q[0]}%;top:{q[1]}%"></i>' for q in (_ggsq(_gth(x[2]), sp[0], sp[1]) for sp in x[5]) if q) + f'</span><b>{E(x[1].split(" — ")[0])}</b></a>' for x in _GG0.SCENES if _GG0.cat(x[0]) != "ipgo") + '</div><p class="hsh">옆으로 밀어서 더 보기 ›</p><p><a href="/gonggan/">전체 보기 →</a></p></section>'
+    postsec = f'<section class="wrap sec"><h2>공간 사진 둘러보기 <small class="muted">사진 속 + 누르면 자재·시공법</small></h2><div class="pl hs">' + "".join(f'<a class="pc" href="/gonggan/{x[0]}.html"><span class="ggi"><img loading="lazy" src="{_gth(x[2])}" alt="">' + "".join(f'<i style="left:{q[0]}%;top:{q[1]}%"></i>' for q in (_ggsq(_gth(x[2]), sp[0], sp[1]) for sp in x[5]) if q) + f'</span><b>{E(x[1].split(" — ")[0])}</b></a>' for x in _GG0.SCENES if _GG0.cat(x[0]) not in ("ipgo", "jaego")) + '</div><p class="hsh">옆으로 밀어서 더 보기 ›</p><p><a href="/gonggan/">전체 보기 →</a></p></section>'
     postsec += (f'<section class="wrap sec"><h2>소식·자재 정보</h2><div class="pl hs nw">{plist(POSTS[:10])}</div><p class="hsh">옆으로 밀어서 더 보기 ›</p><p><a href="/news/">전체 글 보기 →</a></p></section>' if POSTS else "")
     base8 = [("합판","일반 4×8 · 8.5mm(베트남)",22800),("OSB합판","T&G 4×8 · 18.3mm",35200),("MDF","4×8 · 9mm",14800),("구조재 2×4","38×89 · 12ft",10700),
              ("방부목 데크재","20×120 · 12자",10500),("석고보드","3×6 · 9.5T",5200),("합성데크","20×140 · 3000",21500),("다루끼(소송)","1.0×1.0 · 12자 · 12개",42400)]
@@ -2647,7 +2647,7 @@ var h=location.hash.slice(1);if(h){{var ix=[].slice.call(sl.children).findIndex(
                 + "".join(f'<i style="left:{a}%;top:{b}%"></i>' for a, b in _pts)
                 + f'</span><b>{E(x[1].split(" — ")[0])}</b><span>+ {len(x[5])}곳 · {E(x[4][:40])}…</span></a>')
     _ggidx = '<nav class="ggc">' + "".join(f'<a href="#c-{k}">{E(t)} <small>{sum(1 for x in _GG.SCENES if _GG.cat(x[0]) == k)}</small></a>' for k, t, d in _GG.CATS) + '</nav>'
-    _ggidx += '<h2 id="c-new" class="ggh">새로 올라온 공간 <small>최근 8곳</small></h2><p class="small muted">가장 최근에 올린 사진부터 보여 드립니다.</p><div class="pl hs gg">' + "".join(_ggcard(x) for x in [y for y in _GG.SCENES[::-1] if _GG.cat(y[0]) != "ipgo"][:8]) + '</div><p class="hsh">옆으로 밀어서 더 보기 ›</p>'
+    _ggidx += '<h2 id="c-new" class="ggh">새로 올라온 공간 <small>최근 8곳</small></h2><p class="small muted">가장 최근에 올린 사진부터 보여 드립니다.</p><div class="pl hs gg">' + "".join(_ggcard(x) for x in [y for y in _GG.SCENES[::-1] if _GG.cat(y[0]) not in ("ipgo", "jaego")][:8]) + '</div><p class="hsh">옆으로 밀어서 더 보기 ›</p>'
     for k, t, d in _GG.CATS:
         _xs = [x for x in _GG.SCENES[::-1] if _GG.cat(x[0]) == k]
         if _xs:
