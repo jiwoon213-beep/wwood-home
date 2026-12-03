@@ -1294,3 +1294,26 @@ SCENES += [
   [(50, 55, '구조목 옆면', 'gakjae', '옹이 위치와 휨을 매장에서 직접 보고 고를 수 있습니다.', '/gyugyeok/gujo.html', '구조목 규격', [('/gagyeok/gakjae-gagyeok.html', '각재 기준가')])]),
 ]
 _CMAP.update({x[0]: 'jaego' for x in SCENES if x[0].startswith('jaego-')})
+
+# 창고 재고 추가 2 (2026-12-03 오후)
+SCENES += [
+ ('jaego-osb-wrapped', '비닐 포장 OSB 더미 — 영진목재 창고 재고', G + 'jaego-osb-wrapped.jpg', '사진: 영진종합목재',
+  '영진목재 창고에 지금 쌓여 있는 실물입니다(2026년 12월 3일 촬영). 재고는 그날그날 바뀌니 수량은 전화로 확인해 주세요. 옆면을 초록색으로 칠한 OSB를 비닐로 감싸 철 밴드로 묶어 두었습니다.',
+  [(50, 60, 'OSB 판 더미', 'gakjae', '습기를 막으려고 비닐로 감싸 보관합니다.', '/gagyeok/osb-gagyeok.html', 'OSB 기준가', [('/qna/osb-magam.html', 'OSB 마감')])]),
+ ('jaego-film-form-hapan', '필름 코팅 거푸집 합판 — 영진목재 창고 재고', G + 'jaego-film-form-hapan.jpg', '사진: 영진종합목재',
+  '영진목재 창고에 지금 쌓여 있는 실물입니다(2026년 12월 3일 촬영). 재고는 그날그날 바뀌니 수량은 전화로 확인해 주세요. 표면에 필름을 입힌 거푸집용 합판입니다. 콘크리트가 잘 떨어져 여러 번 씁니다.',
+  [(55, 45, '필름 코팅 합판 표면', 'gakjae', '매끈한 필름면이 콘크리트와 붙지 않게 해 줍니다.', '/qna/coating-hapan.html', '코팅 합판', [('/qna/euroform-tteut.html', '거푸집 이야기')])]),
+ ('jaego-spruce-board', '스프러스 판재 묶음 — 영진목재 창고 재고', G + 'jaego-spruce-board.jpg', '사진: 영진종합목재',
+  '영진목재 창고에 지금 쌓여 있는 실물입니다(2026년 12월 3일 촬영). 재고는 그날그날 바뀌니 수량은 전화로 확인해 주세요. 밝은 스프러스 판재를 밴드로 묶어 MDF 팔레트 위에 올려 두었습니다.',
+  [(50, 50, '스프러스 판재', 'woodwall', '옹이가 적고 밝은 판재입니다. 선반·가구·벽 마감에 씁니다.', '/gagyeok/spruce-ruba.html', '스프러스 기준가', [('/cut.html', '재단 미리보기')]), (40, 88, '아래 MDF', 'gakjae', '아래에는 MDF 판이 깔려 있습니다.', '/gagyeok/mdf-gagyeok.html', 'MDF 기준가', [])]),
+ ('jaego-osb-closeup', 'OSB 표면 가까이 — 영진목재 창고 재고', G + 'jaego-osb-closeup.jpg', '사진: 영진종합목재',
+  '영진목재 창고에 지금 쌓여 있는 실물입니다(2026년 12월 3일 촬영). 재고는 그날그날 바뀌니 수량은 전화로 확인해 주세요. 나뭇조각을 눌러 만든 OSB 표면을 가까이서 찍었습니다.',
+  [(50, 60, 'OSB 표면', 'gakjae', '큰 나뭇조각이 겹친 무늬가 그대로 보입니다.', '/bigyo/osb-vs-hapan-roof.html', 'OSB vs 합판', [('/gagyeok/osb-gagyeok.html', 'OSB 기준가')])]),
+ ('jaego-hardwood-deck', '하드우드 데크재 더미 — 영진목재 창고 재고', G + 'jaego-hardwood-deck.jpg', '사진: 영진종합목재',
+  '영진목재 창고에 지금 쌓여 있는 실물입니다(2026년 12월 3일 촬영). 재고는 그날그날 바뀌니 수량은 전화로 확인해 주세요. 붉은 갈색 하드우드 데크재와 각재를 밴드로 묶어 쌓아 두었습니다. 위에는 초록 앵글이 얹혀 있습니다.',
+  [(55, 70, '하드우드 데크재', 'deck', '단단하고 무거운 남양재 데크재입니다. 옥외 데크·계단에 씁니다.', '/mandeul/deck.html', '데크 만들기', [('/bigyo/deck-finish.html', '데크 마감재')]), (45, 25, '초록 앵글', 'hardware', '자재를 덮거나 받칠 때 쓰는 앵글입니다.', '/cheolmul/deck-fence.html', '데크 철물', [])]),
+ ('jaego-vietnam-hapan', '베트남 합판 11.5×910×1820 크레이트 — 영진목재 창고 재고', G + 'jaego-vietnam-hapan.jpg', '사진: 영진종합목재',
+  '영진목재 창고에 지금 쌓여 있는 실물입니다(2026년 12월 3일 촬영). 재고는 그날그날 바뀌니 수량은 전화로 확인해 주세요. 라벨에 11.5mm×910×1820mm가 적힌 합판 크레이트입니다.',
+  [(55, 55, '합판 11.5mm (910×1820)', 'gakjae', '3×6 크기 합판입니다. 운반이 편해 내장·바닥 보강에 많이 씁니다.', '/gyugyeok/hapan.html', '합판 규격', [('/gagyeok/hapan-gagyeok.html', '합판 기준가')])]),
+]
+_CMAP.update({x[0]: 'jaego' for x in SCENES if x[0].startswith('jaego-')})
