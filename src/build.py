@@ -1288,7 +1288,7 @@ def build():
          f"""<section class="hero dark"><div class="wrap"><span class="chip red">월드아키텍쳐 · {LIC}</span><h1>직접 하기 어렵다면,<br>자재 파는 저희가 시공까지 합니다</h1>
 <p class="lead">자재를 가장 잘 아는 목재상이 직접 시공합니다. 관급·대기업 공사를 수행하는 시공팀이 작업하고, 모든 시공 현장은 유튜브에 그대로 공개합니다.</p>
 <div class="row"><a class="b r" href="tel:{TEL.replace('-','')}">시공 상담 전화 {TEL}</a><a class="b" href="/yeongyeol/">공정별 시공팀 연결 ›</a><a class="b" href="/sigong/photos.html">시공 현장 사진 보기 ›</a></div><p class="small">시공 지역: 외벽 사이딩은 전국 · 실내 공정은 대전·세종·공주·계룡·금산·옥천·천안·청주 · 관급·대기업 공사는 전화 문의</p></div></section><section class="wrap sec gg"><h2 class="gt">우리 동네 시공 찾기</h2><div class="qk">{"".join(f'<a href="/local/{a}-{b}.html">{c} {d}</a>' for a, d in (("jungmun", "중문"), ("door", "방문 교체"), ("film", "필름"), ("molding", "몰딩"), ("wall", "템바보드 벽")) for b, c in (("yuseong", "유성구"), ("seogu", "서구"), ("sejong", "세종")))}<a href="/local/">전체 지역 보기 ›</a></div></section>
-{"".join([]) if not os.path.exists(ROOT+"/data/cases.json") else "<section class=\"wrap sec\"><h2>시공 사례</h2><div class=\"pl hs\">" + "".join(f'<a class="pc" href="/sigong/{c["slug"]}.html"><img loading="lazy" src="https://i.ytimg.com/vi/{c["videos"][0]}/mqdefault.jpg" alt=""><small>{E(c["place"] or "월드아키텍쳐 시공")}</small><b>{E(c["title"])}</b><span>{E(c["desc"][:70])}…</span></a>' for c in json.load(open(ROOT+"/data/cases.json", encoding="utf-8"))) + "</div><p class=\"hsh\">옆으로 밀어서 더 보기 ›</p></section>"}
+{"".join([]) if not os.path.exists(ROOT+"/data/cases.json") else "<section class=\"wrap sec\"><h2>시공 사례</h2><div class=\"pl hs\">" + "".join(f'<a class="pc" href="/sigong/{c["slug"]}.html"><img loading="lazy" src="{_gth(c["img"]) if c.get("img") else "https://i.ytimg.com/vi/" + c["videos"][0] + "/mqdefault.jpg"}" alt=""><small>{E(c["place"] or "월드아키텍쳐 시공")}</small><b>{E(c["title"])}</b><span>{E(c["desc"][:70])}…</span></a>' for c in json.load(open(ROOT+"/data/cases.json", encoding="utf-8"))) + "</div><p class=\"hsh\">옆으로 밀어서 더 보기 ›</p></section>"}
 <section class="wrap sec"><h2>시공 현장 영상</h2>{sv}</section>{casesec}
 <section class="wrap sec g2"><div class="card"><h2>상담 순서</h2><ol><li>전화 상담 {TEL}</li><li>현장 방문 · 실측</li><li>견적서</li><li>시공 (현장은 유튜브 공개)</li></ol></div>
 <div class="card"><h2>업체 고르기 전에 꼭 보세요</h2><p>면허 확인, 하자 예방, 견적 보는 법 영상을 모았습니다. 월드아키텍쳐는 실내건축공사업 등록 업체입니다.</p><a href="/video/tips.html">업체 고르는 법 영상 모음 →</a></div></section>
@@ -1420,20 +1420,27 @@ def build():
     CASES = json.load(open(f"{ROOT}/data/cases.json", encoding="utf-8")) if os.path.exists(f"{ROOT}/data/cases.json") else []
     matname = {m["slug"]: m["name"] for m in MATS}
     def casecards(cs):
-        return "".join(f'<a class="pc" href="/sigong/{c["slug"]}.html"><img loading="lazy" src="https://i.ytimg.com/vi/{c["videos"][0]}/mqdefault.jpg" alt=""><small>{E(c["place"] or "월드아키텍쳐 시공")}</small><b>{E(c["title"])}</b><span>{E(c["desc"][:70])}…</span></a>' for c in cs)
+        return "".join(f'<a class="pc" href="/sigong/{c["slug"]}.html"><img loading="lazy" src="{_gth(c["img"]) if c.get("img") else "https://i.ytimg.com/vi/" + c["videos"][0] + "/mqdefault.jpg"}" alt=""><small>{E(c["place"] or "월드아키텍쳐 시공")}</small><b>{E(c["title"])}</b><span>{E(c["desc"][:70])}…</span></a>' for c in cs)
     def area_cases(slug):
         cs = [c for c in CASES if c["area"] == slug or (slug == "daejeon" and c["area"] in ("yuseong","seogu","daedeok","junggu-donggu"))]
         return f'<section class="wrap sec"><h2>이 지역 시공 사례</h2><div class="pl hs">{casecards(cs)}</div><p class="hsh">옆으로 밀어서 더 보기 ›</p></section>' if cs else ""
+    def _cgal(c):
+        if not c.get("gallery"): return ""
+        _pl = c["place"]; _o = f'<section class="wrap sec"><h2>현장 사진 {sum(len(g[2]) for g in c["gallery"])}장 <small class="muted">{E(c.get("year", ""))}년 직접 촬영</small></h2><div class="qk">' + "".join(f'<a href="#cg{i}">{E(g[0])} {len(g[2])}</a>' for i, g in enumerate(c["gallery"])) + '</div></section>'
+        for i, (lb, ds, ps) in enumerate(c["gallery"]):
+            _o += f'<section class="wrap sec"><h2 id="cg{i}">{i + 1}. {E(lb)}</h2>' + (f'<p>{E(ds)}</p>' if ds else "") + '<div class="mpg">' + "".join(f'<a href="{x}" target="_blank" rel="noopener"><img loading="lazy" src="{_gth(x)}" alt="{E(_pl)} {E(lb)} {j + 1} — 월드아키텍쳐 시공 현장" width="640" height="480"></a>' for j, x in enumerate(ps)) + '</div></section>'
+        SIMGX[f"sigong/{c['slug']}.html"] = [(x, f"{_pl} {lb} — 월드아키텍쳐 시공 현장") for lb, ds, ps in c["gallery"] for x in ps][:40]
+        return _o
     for c in CASES:
         vs = [byid[i] for i in c["videos"] if i in byid]
         ml = " · ".join(f'<a href="/jajae/{m}.html">{matname[m]}</a>' for m in c["mats"] if m in matname)
         page(f"sigong/{c['slug']}.html", c["title"] + (" | 월드아키텍쳐·월드도어" if c.get("by") else " | 월드아키텍쳐"), c["desc"],
              f"""<section class="wrap sec"><p class="muted"><a href="/sigong.html">시공</a> › 시공 사례</p><h1>{E(c["title"])}</h1><p class="lead">{E(c["intro"])}</p>
 <div class="tw"><table><tbody>{f'<tr><th>현장</th><td>{E(c["place"])}</td></tr>' if c["place"] else ""}<tr><th>시공</th><td>{E(c.get("by") or "월드아키텍쳐 (실내건축공사업 대전서구24-나-19)")}</td></tr>{f'<tr><th>관련 자재</th><td>{ml}</td></tr>' if ml else ''}</tbody></table></div></section>
-<section class="wrap sec"><h2>시공 영상</h2>{vsplit(vs, "h3")}</section>
+{(f'<section class="wrap sec"><h2>시공 영상</h2>{vsplit(vs, "h3")}</section>') if vs else ""}{_cgal(c)}
 <section class="wrap sec"><h2>공사 내용</h2><ul>{"".join(f"<li>{E(w)}</li>" for w in c["works"])}</ul>
 <p>비슷한 공사를 준비 중이시면 현장 실측 후 견적을 드립니다 — 전화 <a href="tel:{TEL.replace('-','')}">{TEL}</a>. 자재만 필요하시면 영진목재(월드건축자재) 매장에서 재단해 드립니다.</p></section>
-<section class="wrap sec"><h2>다른 시공 사례</h2><div class="pl hs">{casecards([x for x in CASES if x is not c])}</div><p class="hsh">옆으로 밀어서 더 보기 ›</p><p>{f'<a href="/{c["area"]}.html">이 지역 자재·배송 안내 →</a>' if c["area"] else '<a href="/sigong.html">시공 안내 →</a>'}</p></section>{CTA}""", f"/sigong/{c['slug']}.html", BIZ, img=f"https://i.ytimg.com/vi/{c['videos'][0]}/hqdefault.jpg")
+<section class="wrap sec"><h2>다른 시공 사례</h2><div class="pl hs">{casecards([x for x in CASES if x is not c])}</div><p class="hsh">옆으로 밀어서 더 보기 ›</p><p>{f'<a href="/{c["area"]}.html">이 지역 자재·배송 안내 →</a>' if c["area"] else '<a href="/sigong.html">시공 안내 →</a>'}</p></section>{CTA}""", f"/sigong/{c['slug']}.html", BIZ, img=(BASE + c["img"]) if c.get("img") else f"https://i.ytimg.com/vi/{c['videos'][0]}/hqdefault.jpg")
 
     # 시공 현장 사진첩 (쇼핑몰 '시공' 분류 상세에 올린 우리 현장 사진 — 사장님 허락 2026-12-02)
     _sgp = [q for q in PROD if q["id"] in _MPSIG and MALLP.get(q["id"])]
