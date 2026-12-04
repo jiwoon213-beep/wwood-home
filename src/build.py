@@ -3439,6 +3439,14 @@ EV.forEach(function(s){var t=document.createElement("tr");t.innerHTML="<td>"+s[1
             if 'alt=""' not in _h: continue
             _h2 = _ALT1.sub(lambda m: m.group(1) + 'alt="' + m.group(5).strip()[:80].replace('"', "") + '"' + m.group(2) + m.group(3) + m.group(4) + m.group(5), _h)
             _h2 = re.sub(r'(<img\b[^>]*src="/assets/icon-[^"]*"[^>]*?)alt=""', r'\1alt="영진종합목재"', _h2)
+            if 'alt=""' in _h2:
+                _h1m = re.search(r'<h1[^>]*>(.*?)</h1>', _h2, re.S)
+                _pg = re.sub(r'<[^>]+>|\s+', ' ', _h1m.group(1)).strip()[:60] if _h1m else ''
+                def _alt2(m, _h2=_h2, _pg=_pg):
+                    _bef = re.findall(r'>([^<>]{2,80})<', _h2[max(0, m.start() - 400):m.start()])
+                    _t = (_bef[-1].strip() if _bef else '') or _pg or '영진종합목재'
+                    return m.group(1) + 'alt="' + _t.replace('"', '') + ' 사진"'
+                _h2 = re.sub(r'(<img\b[^>]*?)alt=""', _alt2, _h2)
             if _h2 != _h: open(_f, "w", encoding="utf-8").write(_h2)
     # 매장 자재 실물 사진(사장님 자재 폴더, 직접 촬영) → 자재 페이지 안 갤러리(새 페이지 없음)
     _tn = lambda p: "/assets/jajae/t/" + p.rsplit("/", 1)[1]
