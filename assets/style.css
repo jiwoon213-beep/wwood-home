@@ -732,3 +732,5 @@ footer{font-size:13px;line-height:2;color:#B9B1A5}
 footer a{color:#EDE6DA}
 footer a:hover{color:#FFD34D}
 footer .wrap{max-width:1200px}
+
+.mpg2 a{position:relative}.mpg2 small{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:12px;line-height:1.3}

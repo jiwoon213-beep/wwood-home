@@ -3429,6 +3429,22 @@ EV.forEach(function(s){var t=document.createElement("tr");t.innerHTML="<td>"+s[1
         _i = _h.rfind('<section class="wrap sec shr">')
         if _i < 0: _i = _h.rfind("</main>")
         if _i > 0: open(_f, "w", encoding="utf-8").write(_h[:_i] + _box + _h[_i:])
+    # 매장 자재 실물 사진(사장님 자재 폴더, 직접 촬영) → 자재 페이지 안 갤러리(새 페이지 없음)
+    _tn = lambda p: "/assets/jajae/t/" + p.rsplit("/", 1)[1]
+    try: _MP = json.load(open(f"{ROOT}/data/matphotos.json", encoding="utf-8"))
+    except Exception: _MP = {}
+    for _u, _xs in _MP.items():
+        _f = os.path.join(OUT, _u.lstrip("/"))
+        if not os.path.exists(_f): continue
+        _h = open(_f, encoding="utf-8").read()
+        if "mpbox" in _h or "noindex" in _h[:3000]: continue
+        _xs = [x for x in _xs if os.path.exists(f"{ROOT}{x[0]}")]
+        if not _xs: continue
+        _cards = "".join(f'<a href="{x[0]}" target="_blank" rel="noopener"><img loading="lazy" src="{_tn(x[0])}" alt="{E(x[1])} 실물 사진 — 영진목재" width="640" height="480"><small>{E(x[1])}</small></a>' for x in _xs)
+        _box = f'<section class="wrap sec mpbox"><h2>매장 자재 실물 사진 <small class="muted">{len(_xs)}장 · 직접 촬영</small></h2><p class="small muted">영진목재 매장에서 직접 찍은 자재 사진입니다. 수종·등급·로트에 따라 색과 무늬가 조금씩 다르니, 정확한 재고와 규격은 매장에서 확인해 주세요.</p><div class="mpg mpg2">{_cards}</div></section>'
+        _i = _h.rfind('<section class="wrap sec shr">')
+        if _i < 0: _i = _h.rfind("</main>")
+        if _i > 0: open(_f, "w", encoding="utf-8").write(_h[:_i] + _box + _h[_i:])
     # 제목·설명 중복 정리: 같은 제목이 여러 페이지면 두 번째부터 품번/주소로 구분
     _TT = {}
     for _f in sorted(glob.glob(f"{OUT}/**/*.html", recursive=True)):
