@@ -1402,7 +1402,7 @@ SCENES += [
   "가는 나무 살을 세로로 촘촘히 세운 슬라이딩 도어로 안쪽 공간을 가렸습니다. 왼쪽 벽은 짙은 나뭇결로 덮고, 바닥은 나뭇결 마루를 깔았습니다.",
   [(57, 45, "간살 상부구동형 슬림 슬라이딩 도어", "jungmun", "세로 나무 살 사이로 빛이 들어오는 미닫이 문짝입니다. 위 레일에 매달려 움직입니다.", "/younglim/p/3356.html", "제품 보기", [("/qna/gansal-sliding-door.html", "간살 슬라이딩 도어"), ("/qna/gansal-partition.html", "간살 파티션")]),
    (8, 45, "짙은 나뭇결 벽", "woodwall", "왼쪽 벽을 천장까지 짙은 나뭇결로 덮었습니다.", "/younglim/wall.html", "월판넬 보기", [("/sigongbeop/ruba-byeok.html", "루바 벽 시공")]),
-   (35, 50, "벽 속 오픈 선반", "shelf", "벽을 파고 들어간 자리에 작은 나무 선반을 넣었습니다.", "/qna/floating-shelf.html", "숨은 선반", [("/qna/byeok-seonban-butigi.html", "벽 선반 붙이기")]),
+   (35, 57, "벽 속 오픈 선반", "shelf", "벽을 파고 들어간 자리에 작은 나무 선반을 넣었습니다.", "/qna/floating-shelf.html", "숨은 선반", [("/qna/byeok-seonban-butigi.html", "벽 선반 붙이기")]),
    (75, 93, "나뭇결 마루", "maru", "밝은 나뭇결 마루를 문 앞까지 이어 깔았습니다.", "/younglim/maru.html", "마루 보기", [("/bigyo/wonmok-vs-kangmaru.html", "원목마루 vs 강마루")])]),
  ("slim-glass-sliding-dining", "반투명 유리 슬림 슬라이딩 도어 — 다이닝 공간 칸막이 둘러보기", YL + "da7ecadd-50dd-486f-9ed2-d504e38b90ca.jpg", "사진: 영림",
   "얇은 프레임에 반투명 유리를 넣은 슬라이딩 도어로 다이닝 공간을 나눴습니다. 문 너머로 원목 식탁이 보이고, 왼쪽 벽은 나뭇결로 덮었습니다.",
