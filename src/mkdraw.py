@@ -28,7 +28,7 @@ MAT = {  # 기본색, 결 방향 표시 여부
     "birch": ((234, 214, 178), True), "birch2": ((226, 196, 150), True),
     "factron": ((206, 212, 220), False),
     "mtex": ((238, 236, 228), False),
-    "living": ((246, 246, 242), True), "lgroove": ((206, 208, 206), False),
+    "living": ((246, 246, 242), True), "mark": ((200, 40, 40), False), "lgroove": ((206, 208, 206), False),
 }
 S = 2  # 슈퍼샘플
 
@@ -1137,6 +1137,23 @@ for k, x in enumerate((0, 900, 1800, 2700)):
     lo = 1800 if k % 2 == 0 else 600
     m += [B(x, 172, 10, 900, 12.5, lo, "gyp"), B(x, 172, 10 + lo, 900, 12.5, 2390 - lo, "gyp")]
 SGM["insul-mokjo-byeok"] = ("목조 벽 인슐레이션 단열 3.6×2.4m (2×6 스터드·R-21·방습 비닐·석고보드 12.5T)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n2, n2, n3, n3, n4, n4, len(m)))
+
+def _nz(y): return 190 + 0.76 * (-y)  # 계단 앞코 선 높이
+m = [B(-100, -3000, -40, 1050, 3500, 40, "conc"), B(-100, -3000, 0, 100, 3500, 3200, "conc")]
+m += [B(0, -3000, 190 * i, 850, 3000 - 250 * i, 190, "conc") for i in range(10)]
+n1 = len(m)
+m += [B(0, y, _nz(y + 12.5) + 880 - 45, 1, 25, 8, "mark") for y in range(-2450, 200, 25)]
+_by = (50, -733, -1517, -2300)
+m += [B(0, y - 20, _nz(y) + 880 - 70 - 60, 1, 40, 40, "mark") for y in _by]
+n2 = len(m)
+for y in _by:
+    zb = _nz(y) + 880 - 70
+    m += [B(1, y - 30, zb - 80, 8, 60, 60, "metal"), B(9, y - 8, zb - 60, 62, 16, 16, "metal"), B(62, y - 8, zb - 44, 16, 16, 36, "metal"), B(45, y - 25, zb - 8, 50, 50, 8, "metal")]
+n3 = len(m)
+m += [B(45, y, _nz(y + 12.5) + 880 - 70, 50, 25, 70, "misong") for y in range(-2450, 200, 25)]
+n4 = len(m)
+m += [B(0, 150, _nz(162.5) + 880 - 70, 45, 50, 70, "misong"), B(0, -2450, _nz(-2437.5) + 880 - 70, 45, 50, 70, "misong")]
+SGM["gyedan-sonseuchim"] = ("계단 벽 손스침 설치 10단 (미송 집성 50×70·브라켓 4개)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n2, n2, n3, n3, n4, n4, len(m)))
 
 if __name__ == "__main__":
     root = os.path.dirname(os.path.abspath(__file__))
