@@ -1372,7 +1372,7 @@ SCENES += [
   [(40, 25, '더치랩 사이딩 상자', 'siding', '겹쳐 붙이는 가로형 사이딩입니다.', '/bigyo/siding-types.html', '사이딩 종류', [('/gagyeok/siding-gagyeok.html', '사이딩 기준가')]), (40, 85, '구조목 묶음', 'gakjae', '덮개 아래 구조목입니다.', '/gyugyeok/gujo.html', '구조목 규격', []), (80, 40, '석고보드', 'wall', '팔레트째 쌓은 석고보드입니다.', '/gagyeok/seokgo-gagyeok.html', '석고보드 기준가', [])]),
  ('jaego-glasswool', '유리섬유 단열재 롤 — 영진목재 창고 재고', G + 'jaego-glasswool.jpg', '사진: 영진종합목재',
   '영진목재 창고에 지금 쌓여 있는 실물입니다(2026년 12월 3일 촬영). 재고는 그날그날 바뀌니 수량은 전화로 확인해 주세요. 노란 비닐에 싸인 유리섬유(글라스울) 단열재 롤을 쌓아 두었습니다.',
-  [(50, 45, '글라스울 롤', 'wall', '벽·천장 속에 채우는 단열·흡음재입니다.', '/qna/glasswool-r.html', '글라스울 단열 성능', [('/qna/glasswool-vs-mineralwool.html', '글라스울 vs 미네랄울'), ('/gagyeok/danyeol-gagyeok.html', '단열재 기준가')])]),
+  [(50, 45, '글라스울 롤', 'wall', '벽·천장 속에 채우는 단열·흡음재입니다.', '/qna/glasswool-r.html', '글라스울 단열 성능', [('/bigyo/glasswool-vs-mineralwool.html', '글라스울 vs 미네랄울'), ('/gagyeok/danyeol-gagyeok.html', '단열재 기준가')])]),
  ('jaego-rack-ga8', '가-7·가-8 선반 — 고무나무·멀바우 집성판 — 영진목재 창고 재고', G + 'jaego-rack-ga8.jpg', '사진: 영진종합목재',
   '영진목재 창고에 지금 쌓여 있는 실물입니다(2026년 12월 3일 촬영). 재고는 그날그날 바뀌니 수량은 전화로 확인해 주세요. 위에 고무나무 30T·24T 집성판 팔레트, 아래 칸에 멀바우 집성판 4×8 18T·고무나무 집성판 4×8 24T 이름표를 붙인 선반입니다.',
   [(45, 22, '고무나무 집성판 30T·24T', 'jipseong', '두꺼운 고무나무 집성판입니다. 상판·선반에 씁니다.', '/qna/gomu-vs-samnamu-jipseong.html', '고무나무 vs 삼나무', [('/gagyeok/jipseong-gagyeok.html', '집성목 기준가')]), (40, 70, '멀바우 집성판', 'jipseong', '짙은 색의 단단한 집성판입니다.', '/qna/merbau-jipseong.html', '멀바우 집성', [('/bigyo/jipseongpan-sujong.html', '집성판 수종별')])]),

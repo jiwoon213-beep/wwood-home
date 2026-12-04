@@ -3429,6 +3429,17 @@ EV.forEach(function(s){var t=document.createElement("tr");t.innerHTML="<td>"+s[1
         _i = _h.rfind('<section class="wrap sec shr">')
         if _i < 0: _i = _h.rfind("</main>")
         if _i > 0: open(_f, "w", encoding="utf-8").write(_h[:_i] + _box + _h[_i:])
+    # 빈 alt 채우기: 카드 안 이미지 뒤 제목(b/span/strong/small) 글자를 alt로
+    _ALT1 = re.compile(r'(<img\b[^>]*?)alt=""([^>]*>)((?:(?!</a>|<img).){0,400}?)(<(?:b|span|strong|small|h3|em)\b[^>]*>)([^<]{2,120})', re.S)
+    for _dp, _dn, _fn in os.walk(OUT):
+        for _n in _fn:
+            if not _n.endswith(".html"): continue
+            _f = os.path.join(_dp, _n)
+            _h = open(_f, encoding="utf-8").read()
+            if 'alt=""' not in _h: continue
+            _h2 = _ALT1.sub(lambda m: m.group(1) + 'alt="' + m.group(5).strip()[:80].replace('"', "") + '"' + m.group(2) + m.group(3) + m.group(4) + m.group(5), _h)
+            _h2 = re.sub(r'(<img\b[^>]*src="/assets/icon-[^"]*"[^>]*?)alt=""', r'\1alt="영진종합목재"', _h2)
+            if _h2 != _h: open(_f, "w", encoding="utf-8").write(_h2)
     # 매장 자재 실물 사진(사장님 자재 폴더, 직접 촬영) → 자재 페이지 안 갤러리(새 페이지 없음)
     _tn = lambda p: "/assets/jajae/t/" + p.rsplit("/", 1)[1]
     try: _MP = json.load(open(f"{ROOT}/data/matphotos.json", encoding="utf-8"))
