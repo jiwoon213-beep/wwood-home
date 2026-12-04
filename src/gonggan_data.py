@@ -1396,3 +1396,30 @@ SCENES += [
   [(20, 45, '아카시아 집성판', 'jipseong', '밝고 어두운 결이 섞인 단단한 집성판입니다. 상판·선반에 씁니다.', '/qna/acacia-wonmok.html', '아카시아 원목', [('/gagyeok/jipseong-gagyeok.html', '집성목 기준가'), ('/bigyo/jipseongpan-sujong.html', '집성판 수종별')]), (45, 85, '분홍 단열재', 'wall', '아래 칸 단열재입니다.', '/gagyeok/danyeol-gagyeok.html', '단열재 기준가', [])]),
 ]
 _CMAP.update({x[0]: 'jaego' for x in SCENES if x[0].startswith('jaego-')})
+
+SCENES += [
+ ("gansal-slim-sliding-woodwall", "세로 간살 슬림 슬라이딩 도어와 짙은 나무 벽 — 거실 칸막이 둘러보기", YL + "ef021df6-66d9-491b-8135-cae852f272a0.jpg", "사진: 영림",
+  "가는 나무 살을 세로로 촘촘히 세운 슬라이딩 도어로 안쪽 공간을 가렸습니다. 왼쪽 벽은 짙은 나뭇결로 덮고, 바닥은 나뭇결 마루를 깔았습니다.",
+  [(57, 45, "간살 상부구동형 슬림 슬라이딩 도어", "jungmun", "세로 나무 살 사이로 빛이 들어오는 미닫이 문짝입니다. 위 레일에 매달려 움직입니다.", "/younglim/p/3356.html", "제품 보기", [("/qna/gansal-sliding-door.html", "간살 슬라이딩 도어"), ("/qna/gansal-partition.html", "간살 파티션")]),
+   (8, 45, "짙은 나뭇결 벽", "woodwall", "왼쪽 벽을 천장까지 짙은 나뭇결로 덮었습니다.", "/younglim/wall.html", "월판넬 보기", [("/sigongbeop/ruba-byeok.html", "루바 벽 시공")]),
+   (35, 50, "벽 속 오픈 선반", "shelf", "벽을 파고 들어간 자리에 작은 나무 선반을 넣었습니다.", "/qna/floating-shelf.html", "숨은 선반", [("/qna/byeok-seonban-butigi.html", "벽 선반 붙이기")]),
+   (75, 93, "나뭇결 마루", "maru", "밝은 나뭇결 마루를 문 앞까지 이어 깔았습니다.", "/younglim/maru.html", "마루 보기", [("/bigyo/wonmok-vs-kangmaru.html", "원목마루 vs 강마루")])]),
+ ("slim-glass-sliding-dining", "반투명 유리 슬림 슬라이딩 도어 — 다이닝 공간 칸막이 둘러보기", YL + "da7ecadd-50dd-486f-9ed2-d504e38b90ca.jpg", "사진: 영림",
+  "얇은 프레임에 반투명 유리를 넣은 슬라이딩 도어로 다이닝 공간을 나눴습니다. 문 너머로 원목 식탁이 보이고, 왼쪽 벽은 나뭇결로 덮었습니다.",
+  [(63, 45, "상부구동형 슬림 슬라이딩 도어", "jungmun", "위 레일에 매달린 얇은 프레임 유리 문짝입니다. 바닥 레일이 드러나지 않습니다.", "/younglim/p/2672.html", "제품 보기", [("/qna/sliding-door-rail.html", "슬라이딩 도어 레일"), ("/bigyo/pocket-vs-sliding-door.html", "포켓 vs 슬라이딩")]),
+   (6, 50, "나뭇결 벽", "woodwall", "문 왼쪽 벽을 나뭇결 판으로 덮었습니다.", "/younglim/wall.html", "월판넬 보기", [("/sigongbeop/ruba-byeok.html", "루바 벽 시공")]),
+   (35, 57, "원목 식탁", "furniture", "문 너머 다이닝 공간에 놓인 원목 식탁입니다.", "/qna/wonmok-table-mandeulgi.html", "원목 테이블 만들기", [("/qna/sikdang-table-sangpan.html", "식탁 상판")]),
+   (60, 92, "짙은 나뭇결 마루", "maru", "짙은 회갈색 나뭇결 마루를 깔았습니다.", "/younglim/maru.html", "마루 보기", [("/qna/kangmaru-jongryu.html", "강마루 종류")])]),
+ ("slim-arch-sliding-bench", "둥근 모서리 유리 슬라이딩 도어와 원목 벤치 — 흰 복도 둘러보기", YL + "13e55b3e-c803-48e0-960c-9eb35fc6a7aa.JPG", "사진: 영림",
+  "복도 끝을 모서리가 둥근 반투명 유리 슬라이딩 도어로 막고, 문 너머로 침실이 비칩니다. 왼쪽은 세로 줄 흰 수납장, 오른쪽은 원목 벤치입니다.",
+  [(45, 45, "슬림 아치 슬라이딩 도어", "jungmun", "얇은 프레임 안에 모서리를 둥글린 반투명 유리를 넣은 미닫이 문입니다.", "/younglim/p/2676.html", "제품 보기", [("/qna/arch-mun.html", "아치 문"), ("/qna/sliding-door-size.html", "슬라이딩 도어 크기")]),
+   (12, 45, "흰 붙박이 수납장", "cabinet", "왼쪽 벽 전체를 세로 줄이 보이는 흰 문짝 수납장으로 채웠습니다.", "/mandeul/sinbaljang.html", "신발장 만들기", [("/qna/sunapjang-mun-jejak.html", "수납장 문 만들기")]),
+   (85, 78, "원목 벤치", "furniture", "오른쪽 벽에 붙여 원목 벤치를 놓고 화분을 올렸습니다.", "/mandeul/hyeongwanbench.html", "현관 벤치 만들기", [("/qna/wonmok-sinbaljang-bench.html", "원목 신발장 벤치")]),
+   (40, 94, "밝은 바닥 타일", "tile", "밝은 큰 타일을 복도 바닥에 깔았습니다.", "/qna/porcelain-tile.html", "포세린 타일", [("/qna/hyeongwan-tile-gyoche.html", "현관 타일 교체")])]),
+ ("slim-glass-sliding-living-bench", "슬림 유리 슬라이딩 도어 너머 거실 — 흰 벽장과 원목 벤치 둘러보기", YL + "8d32dbd3-0be7-4433-a6ba-47bd00d96b1b.jpg", "사진: 영림",
+  "얇은 프레임 유리 슬라이딩 도어 너머로 밝은 거실과 창밖 나무가 보입니다. 앞쪽 왼쪽에는 원목 벤치, 오른쪽에는 세로 줄 흰 벽장이 있습니다.",
+  [(55, 45, "슬림 슬라이딩 도어", "jungmun", "가는 프레임에 투명 유리를 넣은 미닫이 문으로 거실을 나눴습니다.", "/younglim/p/1678.html", "제품 보기", [("/qna/geosil-jungmun.html", "거실 중문"), ("/qna/slim-jungmun-duggae.html", "슬림 중문 두께")]),
+   (88, 50, "흰 붙박이 벽장", "cabinet", "오른쪽 벽을 세로 줄이 보이는 흰 문짝 벽장으로 채웠습니다.", "/qna/sunapjang-mun-jejak.html", "수납장 문 만들기", [("/mandeul/sinbaljang.html", "신발장 만들기")]),
+   (12, 80, "원목 벤치", "furniture", "문 앞 왼쪽에 원목 벤치를 놓고 화분을 올렸습니다.", "/mandeul/hyeongwanbench.html", "현관 벤치 만들기", [("/qna/hyeongwan-sunap-bench.html", "현관 수납 벤치")]),
+   (45, 93, "밝은 바닥 타일", "tile", "밝은 큰 타일을 바닥에 깔았습니다.", "/qna/porcelain-tile.html", "포세린 타일", [("/qna/hyeongwan-tile-gyoche.html", "현관 타일 교체")])]),
+]
