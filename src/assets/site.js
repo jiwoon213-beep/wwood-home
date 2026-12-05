@@ -308,3 +308,27 @@ document.addEventListener("click", function (e) {
     });
   });
 })();
+
+/* 사진 묶음(.mpg) 크게 보기 — 좌우 넘기기·밀기·키보드 */
+(function(){
+  var L=[].slice.call(document.querySelectorAll('.mpg a')).filter(function(a){return /\.(jpe?g|png|webp)$/i.test(a.getAttribute('href')||'');});
+  if(!L.length)return;
+  var st=document.createElement('style');
+  st.textContent='#gv{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:9999;display:none;align-items:center;justify-content:center;touch-action:pan-y}#gv.on{display:flex}#gv img{max-width:96vw;max-height:84vh;object-fit:contain;user-select:none}#gv button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;font-size:34px;line-height:1;width:52px;height:64px;border-radius:8px;cursor:pointer}#gv .p{left:8px;top:50%;transform:translateY(-50%)}#gv .n{right:8px;top:50%;transform:translateY(-50%)}#gv .x{right:10px;top:10px;width:48px;height:48px;font-size:28px}#gv .c{position:absolute;left:0;right:0;bottom:12px;color:#fff;text-align:center;font-size:15px;padding:0 60px}';
+  document.head.appendChild(st);
+  var g=document.createElement('div');g.id='gv';
+  g.innerHTML='<img alt=""><button class="p" aria-label="이전 사진">‹</button><button class="n" aria-label="다음 사진">›</button><button class="x" aria-label="닫기">×</button><div class="c"></div>';
+  document.body.appendChild(g);
+  var im=g.querySelector('img'),cp=g.querySelector('.c'),i=0;
+  function show(k){i=(k+L.length)%L.length;var a=L[i],t=a.querySelector('img');im.src=a.getAttribute('href');im.alt=t?t.alt:'';var s=a.querySelector('small');cp.textContent=(i+1)+' / '+L.length+(s?' · '+s.textContent:'');var nx=new Image();nx.src=L[(i+1)%L.length].getAttribute('href');}
+  function open(k){show(k);g.classList.add('on');document.body.style.overflow='hidden';}
+  function close(){g.classList.remove('on');document.body.style.overflow='';}
+  L.forEach(function(a,k){a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();open(k);});});
+  g.querySelector('.p').onclick=function(e){e.stopPropagation();show(i-1);};
+  g.querySelector('.n').onclick=function(e){e.stopPropagation();show(i+1);};
+  g.querySelector('.x').onclick=close;
+  g.addEventListener('click',function(e){if(e.target===g)close();});
+  document.addEventListener('keydown',function(e){if(!g.classList.contains('on'))return;if(e.key==='ArrowLeft')show(i-1);else if(e.key==='ArrowRight')show(i+1);else if(e.key==='Escape')close();});
+  var sx=null;g.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  g.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>40)show(d<0?i+1:i-1);},{passive:true});
+})();
