@@ -1423,3 +1423,28 @@ SCENES += [
    (12, 80, "원목 벤치", "furniture", "문 앞 왼쪽에 원목 벤치를 놓고 화분을 올렸습니다.", "/mandeul/hyeongwanbench.html", "현관 벤치 만들기", [("/qna/hyeongwan-sunap-bench.html", "현관 수납 벤치")]),
    (45, 93, "밝은 바닥 타일", "tile", "밝은 큰 타일을 바닥에 깔았습니다.", "/qna/porcelain-tile.html", "포세린 타일", [("/qna/hyeongwan-tile-gyoche.html", "현관 타일 교체")])]),
 ]
+
+SCENES += [
+ ("slim-partition-living-armchair", "검은 프레임 슬림 파티션과 흰 암체어 — 밝은 거실 둘러보기", YL + "f1da9ca8-50ef-46a3-91ba-6f962dac67d3.jpg", "사진: 영림",
+  "가는 검은 프레임에 반투명 유리를 넣은 파티션으로 거실 한쪽을 나눴습니다. 창가에는 얇은 커튼을 드리우고, 나뭇결 마루 위에 둥근 러그와 흰 암체어를 놓았습니다.",
+  [(30, 40, "슬림 파티션", "jungmun", "가는 검은 프레임 안에 반투명 유리를 넣은 고정형 칸막이입니다. 공간을 나눠도 빛은 그대로 들어옵니다.", "/younglim/p/2078.html", "제품 보기", [("/qna/partition-seolchi.html", "파티션 설치"), ("/qna/yuri-gabyeok.html", "유리 가벽")]),
+   (92, 30, "창가 커튼", "furniture", "창 전체를 얇은 흰 커튼으로 덮어 빛을 부드럽게 걸렀습니다.", "/qna/curtain-rail.html", "커튼 레일", [("/qna/curtainbox-pok.html", "커튼박스 폭")]),
+   (80, 92, "나뭇결 마루", "maru", "밝은 갈색 나뭇결 마루를 거실 전체에 깔았습니다.", "/younglim/maru.html", "마루 보기", [("/bigyo/wonmok-vs-kangmaru.html", "원목마루 vs 강마루"), ("/qna/maru-saeksang.html", "마루 색상 고르기")])]),
+ ("ganemo-glass-swing-hallway", "가네모 글라스 스윙도어 — 흰 복도와 돌 벤치 둘러보기", YL + "9e72b3eb-cd89-425e-8e31-a7c1e5eb15d9.jpg", "사진: 영림",
+  "긴 흰 복도 중간을 투명 유리 스윙도어로 막았습니다. 문 앞 왼쪽에는 돌 무늬 벤치와 화분, 바닥에는 큰 회색 타일을 깔았습니다.",
+  [(45, 40, "가네모 글라스 스윙도어", "jungmun", "틀이 거의 보이지 않는 투명 유리 여닫이 문입니다. 위아래 경첩으로 열립니다.", "/younglim/p/3482.html", "제품 보기", [("/qna/jungmun-swing.html", "스윙 중문"), ("/bigyo/slide-vs-swing-jungmun.html", "슬라이딩 vs 스윙 중문")]),
+   (54, 57, "세로 막대 손잡이", "handle", "유리문에 길게 세로로 단 막대형 손잡이입니다.", "/qna/pushpull-handle.html", "푸시풀 손잡이", [("/qna/door-closer.html", "도어클로저")]),
+   (15, 82, "돌 무늬 벤치", "furniture", "복도 왼쪽 벽에 붙여 놓은 대리석 무늬의 낮은 벤치입니다.", "/qna/injo-daeriseok.html", "인조 대리석", [("/mandeul/hyeongwanbench.html", "현관 벤치 만들기")]),
+   (70, 90, "회색 큰 타일 바닥", "tile", "복도 바닥에 회색 큰 타일을 깔았습니다.", "/qna/porcelain-tile.html", "포세린 타일", [("/qna/daehyeong-tile-sigong.html", "대형 타일 시공")])]),
+ ("crema-oak-maru-dining", "크레마 오크 마루와 액자 몰딩 벽 — 다이닝 코너 둘러보기", YL + "b6f3cdd5-1dcc-4c34-a3db-c458c8d8b19f.jpg", "사진: 영림",
+  "밝은 오크 무늬 마루 위에 원목 식탁과 의자를 놓았습니다. 뒤쪽 흰 벽에는 네모 액자 모양 몰딩을 둘렀습니다.",
+  [(60, 70, "YMP-3000 크레마 오크", "maru", "옅은 갈색에 오크 나뭇결이 살아 있는 마루입니다.", "/younglim/p/3028.html", "제품 보기", [("/qna/kangmaru-jongryu.html", "강마루 종류"), ("/qna/maru-saeksang.html", "마루 색상 고르기")]),
+   (75, 15, "액자 몰딩 벽", "molding", "흰 벽에 네모 테두리 몰딩을 붙여 액자처럼 나눴습니다.", "/qna/aekja-molding.html", "액자 몰딩", [("/sigongbeop/wainscoting-byeok.html", "웨인스코팅 벽 시공"), ("/bigyo/wainscoting-vs-tempa.html", "웨인스코팅 vs 템바")]),
+   (30, 9, "원목 식탁", "furniture", "짙은 갈색 원목 상판의 식탁입니다.", "/qna/wonmok-table-mandeulgi.html", "원목 테이블 만들기", [("/qna/table-dari.html", "테이블 다리")])]),
+ ("ya870-bay-door-living", "YA-870 베이 흰 방문 — 짙은 마루 거실 둘러보기", YL + "6c135761-e086-4f8c-8c02-a823cb8b63e1.jpg", "사진: 영림",
+  "밝은 벽 오른쪽에 천장 가까이 올라가는 흰 방문을 달았습니다. 짙은 나뭇결 바닥 위에 주황 소파와 러그, 스탠드를 놓았습니다.",
+  [(76, 35, "YA-870 베이", "door", "면이 매끈한 흰 방문입니다. 가는 흰 문틀과 함께 벽에 자연스럽게 묻힙니다.", "/younglim/p/545.html", "제품 보기", [("/qna/bangmun-saek-chucheon.html", "방문 색 고르기"), ("/qna/bangmun-gyoche-self.html", "방문 셀프 교체")]),
+   (65, 49, "레버 손잡이", "handle", "검은 일자형 레버 손잡이입니다.", "/qna/mungori-gyoche.html", "문고리 교체", [("/younglim/door-hardware.html", "도어 하드웨어")]),
+   (89, 20, "흰 문틀", "door", "문짝과 같은 흰색의 가는 문틀입니다.", "/sigongbeop/munteul-gyoche.html", "문틀 교체", [("/qna/munteul-seolchi.html", "문틀 설치")]),
+   (40, 93, "짙은 나뭇결 마루", "maru", "짙은 회갈색 나뭇결 마루를 깔았습니다.", "/younglim/maru.html", "마루 보기", [("/qna/maru-saeksang.html", "마루 색상 고르기")])]),
+]
