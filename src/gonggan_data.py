@@ -1444,7 +1444,7 @@ SCENES += [
  ("ya870-bay-door-living", "YA-870 베이 흰 방문 — 짙은 마루 거실 둘러보기", YL + "6c135761-e086-4f8c-8c02-a823cb8b63e1.jpg", "사진: 영림",
   "밝은 벽 오른쪽에 천장 가까이 올라가는 흰 방문을 달았습니다. 짙은 나뭇결 바닥 위에 주황 소파와 러그, 스탠드를 놓았습니다.",
   [(76, 35, "YA-870 베이", "door", "면이 매끈한 흰 방문입니다. 가는 흰 문틀과 함께 벽에 자연스럽게 묻힙니다.", "/younglim/p/545.html", "제품 보기", [("/qna/bangmun-saek-chucheon.html", "방문 색 고르기"), ("/qna/bangmun-gyoche-self.html", "방문 셀프 교체")]),
-   (65, 49, "레버 손잡이", "handle", "검은 일자형 레버 손잡이입니다.", "/qna/mungori-gyoche.html", "문고리 교체", [("/younglim/door-hardware.html", "도어 하드웨어")]),
+   (67, 48, "레버 손잡이", "handle", "검은 일자형 레버 손잡이입니다.", "/qna/mungori-gyoche.html", "문고리 교체", [("/younglim/door-hardware.html", "도어 하드웨어")]),
    (89, 20, "흰 문틀", "door", "문짝과 같은 흰색의 가는 문틀입니다.", "/sigongbeop/munteul-gyoche.html", "문틀 교체", [("/qna/munteul-seolchi.html", "문틀 설치")]),
    (40, 93, "짙은 나뭇결 마루", "maru", "짙은 회갈색 나뭇결 마루를 깔았습니다.", "/younglim/maru.html", "마루 보기", [("/qna/maru-saeksang.html", "마루 색상 고르기")])]),
 ]
