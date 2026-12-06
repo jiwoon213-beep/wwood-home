@@ -41,3 +41,4 @@
 - 현장 폴더 사진(2026-12-03): 사장님 PC 현장 폴더(공정별 하위 폴더)는 data/cases.json 시공 사례 한 페이지에 공정별 갤러리("gallery": [[공정, 설명, [사진]]], "img" 대표, "videos" 없어도 됨)로 넣음. 사진은 src/assets/sigong/<slug>/ 1600px·EXIF(위치) 삭제. 얼굴이 보이는 사진·번호판 보이는 사진은 뺌. 공사 내용은 폴더 안 메모(txt)에 적힌 사실만.
 - 자재 폴더 사진(2026-12-04): 사장님 PC E:\월드건축자재\(1~13 분류) 중 직접 찍은 사진만 src/assets/jajae/(1600px, t/ 640px 미리보기)로, src/data/matphotos.json {자재 페이지 주소: [[사진, 이름]]}에 넣으면 build.py가 '매장 자재 실물 사진' 갤러리(mpbox)로 붙임. 제조사 카탈로그·홈페이지 캡처·다른 회사 상표 사진은 넣지 않음. 새 페이지 만들지 않음.
 - 사진 보정(2026-12-05 사장님 "포토샵한 것처럼 전부"): 우리 사진을 새로 넣을 때 `python3 src/tools/retouch.py prod|scene|frame 파일들` 로 보정(prod=흰 배경 제품 사진 배경 정리, scene=현장·매장·공간, frame=영상 장면). 제조사 사진(영림 yl·samik gj 등)은 건드리지 않음.
+- 검색 정리 3차(2026-12-06): yongeo·v·franchise·local·지역 폴더·video·영림 사진 공간 장면·영상 소식(news/*-yt-) 중 서치콘솔 90일 노출 0이고 12/2 전에 생긴 페이지는 googlebot noindex(build.py _GK3). 노출 생기면 src/data/gsc_keep.txt 에 경로 추가해 다시 엶.
