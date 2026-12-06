@@ -400,7 +400,14 @@ def _noidx(path):
     if path.startswith("bupum/p/") and path != "bupum/p/index.html": return True  # 철물박사 상품 6천여 개: 원 판매처와 같은 사진·이름이라 구글이 색인 안 함 — 크롤링을 우리만의 페이지로  # 사무용품: 우리 업종과 무관 — 크롤링 예산 낭비
     # 2026-12-01 2차: 서치콘솔 90일 노출 0인 자동 생성 페이지(질문 답·제조사 제품 상세·아파트 지역)는 검색 제외 — 노출 있던 페이지(GKEEP)·12/2 이후 새 페이지는 유지. 질문 답은 11/18~22에 286→1,815쪽으로 급증한 직후 11/24 노출 폭락
     if _GKRE.match(path) and not path.endswith("index.html") and _FS0.get(f"https://www.wwood.co.kr/{path}", "2026-01-01") < "2026-12-02": return True  # 12/2 이후 새로 생긴 페이지만 예외
+    # 2026-12-06 3차(사장님 "니가 뿌린 똥은 니가 해결"): 틀이 같은 자동 페이지 중 서치콘솔 90일 노출 0 → 검색 제외(사람은 그대로 봄). 용어 575쪽(11/27 일괄)·영상 페이지·체인점·지역×시공·영림 사진 공간 장면·영상 소식
+    if _GK3.match(path) and not path.endswith("index.html") and _FS0.get(f"https://www.wwood.co.kr/{path}", "2026-01-01") < "2026-12-02":
+        if not path.startswith("gonggan/") or path[8:-5] in _GGV: return True
     return False
+_GK3 = re.compile(r"(yongeo|v|franchise|local|gongju|gyeryong-nonsan|geumsan-okcheon|cheongju|cheonan-asan|video|gonggan)/|news/[^/]*-yt-")
+try:
+    import gonggan_data as _GGD; _GGV = {x[0] for x in _GGD.SCENES if "영림" in x[3]}
+except Exception: _GGV = set()
 _GKRE = re.compile(r"(qna|apt|younglim/p|yerim/p|shenu/p|geonjae/p|suip/p|knauf/p|bondex/p|taka/p|nichiha/p)/")
 GKEEP = set(l.strip() for l in open(f"{ROOT}/data/gsc_keep.txt", encoding="utf-8") if l.strip() and not l.startswith("#")) if os.path.exists(f"{ROOT}/data/gsc_keep.txt") else set()
 _FS0 = json.load(open(f"{ROOT}/data/firstseen.json", encoding="utf-8")) if os.path.exists(f"{ROOT}/data/firstseen.json") else {}
