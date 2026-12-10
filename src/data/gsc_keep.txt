@@ -990,3 +990,4 @@ younglim/p/871.html
 younglim/p/946.html
 younglim/wall.html
 yuseong.html
+younglim/p/3482.html
