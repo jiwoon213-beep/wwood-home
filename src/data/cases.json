@@ -1359,5 +1359,48 @@
    "gujo",
    "insul"
   ]
+ },
+ {
+  "slug": "sangga-sikdang-interior",
+  "area": "",
+  "place": "",
+  "title": "상가 식당 인테리어 — 타일·목공·페인트 시공 사례",
+  "desc": "작은 상가 식당의 벽 서브웨이 타일, 카운터 대리석 무늬 타일, 목공, 페인트를 월드아키텍쳐가 직접 시공한 현장 사진. 흰 타일 벽과 나뭇결 벽, 레일 조명이 어우러진 홀과 카운터.",
+  "videos": [],
+  "img": "/assets/sigong/sangga-sikdang/hol.jpg",
+  "intro": "작은 상가 식당 인테리어 현장입니다. 타일, 목공, 페인트를 월드아키텍쳐가 직접 시공했습니다. 홀은 흰 벽에 남색 출입문을 포인트로 두었고, 카운터 쪽은 흰 직사각형 타일 벽과 대리석 무늬 타일 카운터, 나뭇결 벽으로 마감했습니다.",
+  "works": [
+   "벽 흰 서브웨이 타일 시공",
+   "카운터 대리석 무늬 타일 마감",
+   "목공",
+   "벽·천장 페인트"
+  ],
+  "mats": [
+   "tile"
+  ],
+  "gallery": [
+   [
+    "홀",
+    "흰 벽 페인트와 창가 원목 벤치, 남색 출입문으로 꾸민 식당 홀입니다.",
+    [
+     "/assets/sigong/sangga-sikdang/hol.jpg"
+    ]
+   ],
+   [
+    "카운터·타일",
+    "흰 직사각형 타일 벽과 대리석 무늬 타일 카운터, 나뭇결 수납장 쪽 모습입니다.",
+    [
+     "/assets/sigong/sangga-sikdang/counter.jpg",
+     "/assets/sigong/sangga-sikdang/tile-wood.jpg"
+    ]
+   ],
+   [
+    "조명·벽",
+    "레일 스포트 조명과 갓 펜던트 조명이 흰 타일 벽을 비춥니다.",
+    [
+     "/assets/sigong/sangga-sikdang/jomyeong.jpg"
+    ]
+   ]
+  ]
  }
 ]
