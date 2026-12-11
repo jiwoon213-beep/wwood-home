@@ -1448,3 +1448,20 @@ SCENES += [
    (89, 20, "흰 문틀", "door", "문짝과 같은 흰색의 가는 문틀입니다.", "/sigongbeop/munteul-gyoche.html", "문틀 교체", [("/qna/munteul-seolchi.html", "문틀 설치")]),
    (40, 93, "짙은 나뭇결 마루", "maru", "짙은 회갈색 나뭇결 마루를 깔았습니다.", "/younglim/maru.html", "마루 보기", [("/qna/maru-saeksang.html", "마루 색상 고르기")])]),
 ]
+
+SCENES += [
+ ("cafe-sikdang-hol", "흰 벽·남색 문·원목 벤치 식당 홀 — 작은 상가 식당 자재 둘러보기", G + "sangga-sikdang-hol.jpg", "사진: 영진종합목재",
+  "흰 벽에 남색 출입문을 포인트로 두고, 창가에 원목 벤치와 시폰 커튼, 구리색 펜던트 조명을 단 작은 식당 홀입니다. 사진 속 +를 누르면 자재와 만드는 법을 볼 수 있어요.",
+  [(25, 36, "구리색 펜던트 조명", "ceiling", "천장에서 줄로 내린 갓 조명 두 개를 창가 쪽에 높이를 달리해 달았습니다.", "/qna/seokgo-cheonjang-jomyeong.html", "천장 조명 달기", [("/yeongyeol/jeongi.html", "전기·조명 시공 연결")]),
+   (34, 45, "창가 시폰 커튼", "blind", "얇은 흰 커튼을 양쪽으로 묶어 밤에는 창밖이 은은하게 비치도록 했습니다.", "/qna/curtain-rail.html", "커튼 레일 달기", [("/yeongyeol/blind.html", "커튼·블라인드 시공 연결"), ("/qna/door-silcheuk.html", "실측하는 법")]),
+   (33, 82, "창가 원목 벤치", "furniture", "창 아래 벽을 따라 놓은 낮은 원목 벤치입니다. 등받이 없이 단순해 좁은 홀에 잘 맞습니다.", "/qna/bench-namu.html", "벤치 나무 고르기", [("/mandeul/hyeongwanbench.html", "벤치 만들기"), ("/gagyeok/jipseong-gagyeok.html", "집성목 가격"), ("/cut.html", "원하는 크기로 재단")]),
+   (65, 70, "남색 출입문", "door", "흰 벽 사이에 짙은 남색 문을 둬 공간에 포인트를 줬습니다. 오래된 문도 칠이나 필름으로 색을 바꿀 수 있습니다.", "/qna/bangmun-paint.html", "문 칠하는 법", [("/local/film-daejeon.html", "필름 시공(대전)")]),
+   (82, 79, "흰 상판 테이블과 원목 의자", "furniture", "흰 상판 테이블에 밝은 원목 의자를 맞춰 홀을 환하게 꾸몄습니다.", "/qna/siktak-sangpan.html", "상판 고르기", [("/qna/table-dari.html", "테이블 다리 만들기")]),
+   (88, 30, "흰 벽 마감", "paint", "벽 전체를 흰색으로 칠해 좁은 홀이 넓어 보이게 했습니다.", "/yeongyeol/paint.html", "도장 시공 연결", [("/qna/cafe-byeok-interior.html", "가게 벽 꾸미기")])]),
+ ("cafe-sikdang-jomyeong", "레일 조명과 흰 서브웨이 타일 벽 — 상가 식당 조명·벽 자재 둘러보기", G + "sangga-sikdang-jomyeong.jpg", "사진: 영진종합목재",
+  "천장에 레일을 달아 스포트 조명을 끼우고, 흰 직사각형 타일 벽 앞에 갓 펜던트 조명을 내린 식당 벽면입니다. 사진 속 +를 누르면 자재와 만드는 법을 볼 수 있어요.",
+  [(50, 37, "천장 조명 레일", "ceiling", "천장에 긴 레일을 달면 조명을 원하는 자리로 옮기거나 더 끼울 수 있습니다.", "/qna/seokgo-cheonjang-jomyeong.html", "천장 조명 달기", [("/yeongyeol/jeongi.html", "전기·조명 시공 연결")]),
+   (31, 49, "레일 스포트 조명", "ceiling", "레일에 끼운 원통형 조명으로 벽과 테이블을 비춥니다. 각도를 돌려 비출 곳을 바꿀 수 있습니다.", "/qna/seokgo-cheonjang-jomyeong.html", "천장 조명 달기", [("/yeongyeol/jeongi.html", "전기·조명 시공 연결")]),
+   (80, 52, "갓 펜던트 조명", "ceiling", "넓은 갓 안에 둥근 전구를 넣은 펜던트 조명으로 따뜻한 빛을 더했습니다.", "/qna/seokgo-cheonjang-jomyeong.html", "천장 조명 달기", [("/yeongyeol/jeongi.html", "전기·조명 시공 연결")]),
+   (22, 78, "흰 서브웨이 타일 벽", "tile", "광택 있는 흰 직사각형 타일을 벽돌 쌓듯 엇갈려 붙였습니다. 조명이 비치면 은은하게 반짝입니다.", "/qna/artwall-tile.html", "벽 타일 붙이기", [("/jajae/tile.html", "타일 자재"), ("/qna/tile-jareugi.html", "타일 자르기"), ("/yeongyeol/tile.html", "타일 시공 연결")])]),
+]
