@@ -1215,6 +1215,24 @@ m += [B(0, 51, 875, 3000, 1, 50, "putty"), B(0, 51, 1775, 3000, 1, 50, "putty"),
 m += [B(1200, 52, 1150, 600, 30, 400, "metal"), B(850, 82, 1000, 1300, 40, 740, "tvblack")]
 SGM["hapan-bogang-byeok"] = ("합판 보강 TV 벽 3.0×2.4m (다루끼·합판 11.5mm·석고보드 9.5T)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n2, n2, n3, n3, n4, n4, len(m)))
 
+H = 1400
+m = [B(-100, 0, 0, 100, 3000, 2000, "conc"), B(2400, 0, 0, 100, 3000, H + 18, "conc")]
+m += [B(0, 0, H - 140, 38, 3000, 140, "gujo"), B(2362, 0, H - 140, 38, 3000, 140, "gujo")]
+_jc = (19, 407, 813, 1220, 1627, 2033, 2440, 2720, 2981)
+m += [B(38, (a + b) / 2 - 8, H - 70 + (35 if i % 2 else -35) - 8, 3, 16, 16, "metal") for i, (a, b) in enumerate(zip(_jc, _jc[1:]))]
+n2 = len(m)
+for c in _jc:
+    m.append(B(38, c - 19, H - 140, 2324, 38, 140, "gujo"))
+    for x0 in (38, 2302):
+        m += [B(x0, c - 21, H - 140, 60, 2, 112, "metal"), B(x0, c + 19, H - 140, 60, 2, 112, "metal"), B(x0, c - 21, H - 143, 60, 42, 3, "metal")]
+n3 = len(m)
+m += [B(1201, a + 19, H - 140, 38, b - a - 38, 140, "gujo") for a, b in zip(_jc, _jc[1:])]
+n4 = len(m)
+for x0, w, cuts in ((0, 1220, (0, 2440, 3000)), (1220, 1180, (0, 1220, 3000))):
+    for a, b in zip(cuts, cuts[1:]):
+        m.append(B(x0 + 1, a + 1, H, w - 2, b - a - 2, 18, "osb"))
+SGM["darak-jangseon-badak"] = ("수납 다락 바닥 3.0×2.4m (구조목 2×6 장선·LUS26·OSB TG 18.3mm)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n2, n2, n3, n3, n4, n4, len(m)))
+
 if __name__ == "__main__":
     root = os.path.dirname(os.path.abspath(__file__))
     od = os.path.join(root, "assets", "mandeul"); os.makedirs(od, exist_ok=True)
