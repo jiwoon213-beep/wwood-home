@@ -5586,6 +5586,7 @@ store_code	id	availability	price	pickup_method	pickup_sla
 11962997655006403809	bupum-1705	in_stock	43000 KRW	buy	same_day
 11962997655006403809	bupum-1313	in_stock	10500 KRW	buy	same_day
 11962997655006403809	bupum-1131	in_stock	8900 KRW	buy	same_day
+11962997655006403809	bupum-12142	in_stock	11900 KRW	buy	same_day
 11962997655006403809	bupum-9797	in_stock	7900 KRW	buy	same_day
 11962997655006403809	bupum-6555	in_stock	12500 KRW	buy	same_day
 11962997655006403809	bupum-6554	in_stock	6500 KRW	buy	same_day
@@ -5779,6 +5780,7 @@ store_code	id	availability	price	pickup_method	pickup_sla
 11962997655006403809	bupum-647	in_stock	7200 KRW	buy	same_day
 11962997655006403809	bupum-9799	in_stock	25000 KRW	buy	same_day
 11962997655006403809	bupum-1058	in_stock	241800 KRW	buy	same_day
+11962997655006403809	bupum-12141	in_stock	47900 KRW	buy	same_day
 11962997655006403809	bupum-4341	in_stock	15200 KRW	buy	same_day
 11962997655006403809	bupum-2683	in_stock	5500 KRW	buy	same_day
 11962997655006403809	bupum-1082	in_stock	12400 KRW	buy	same_day
