@@ -15,8 +15,8 @@ store_code	id	availability	price	pickup_method	pickup_sla
 11962997655006403809	bondex-538	in_stock	88400 KRW	buy	same_day
 11962997655006403809	bondex-539	in_stock	624000 KRW	buy	same_day
 11962997655006403809	bondex-542	in_stock	647400 KRW	buy	same_day
-11962997655006403809	bondex-615	in_stock	76700 KRW	buy	same_day
 11962997655006403809	bondex-614	in_stock	128700 KRW	buy	same_day
+11962997655006403809	bondex-615	in_stock	76700 KRW	buy	same_day
 11962997655006403809	bondex-622	in_stock	572000 KRW	buy	same_day
 11962997655006403809	bondex-621	in_stock	162500 KRW	buy	same_day
 11962997655006403809	bondex-613	in_stock	507000 KRW	buy	same_day
