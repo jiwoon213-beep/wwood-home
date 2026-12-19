@@ -1579,3 +1579,20 @@ SCENES += [
    (80, 45, "짙은 나무 패널 벽", "woodwall", "옆 벽은 짙은 나뭇결 패널로 마감해 흰 벽과 대비를 줬습니다.", "/qna/wood-byeok-panel.html", "나무 벽 패널", [("/jaryo/naejang.html", "내장재 보기")]),
    (55, 90, "밝은 큰 판 바닥 타일", "tile", "밝은 베이지 톤 큰 판 타일 바닥입니다.", "/qna/porcelain-tile.html", "포세린 타일", [("/qna/tile-corner-magam.html", "타일 모서리 마감")])]),
 ]
+
+SCENES += [
+ ("cafe-yesikjang-arch", "아치 벽과 우물 천장 — 대전 도안동 예식장 홀 자재 둘러보기", G + "cafe-yesikjang-arch.jpg", "사진: 영진종합목재",
+  "벽에 아치 모양 홈을 일정하게 파고, 그 사이에 세로 벽등을 달았습니다. 위로는 간접조명 라인과 사각 패턴 우물 천장이 이어지는 대전 도안동 예식장 홀입니다. 사진 속 +를 누르면 자재와 만드는 법을 볼 수 있어요.",
+  [(55, 64, "아치 홈 벽", "wall", "벽을 아치 모양으로 한 단 들어가게 만들어 같은 간격으로 반복했습니다. 목공으로 아치 틀을 짜고 석고보드를 휘어 붙인 뒤 도장으로 마감하는 방식입니다.", "/qna/arch-gabyeok-mandeulgi.html", "아치형 가벽 만들기", [("/qna/arch-mun.html", "아치형 입구 만들기"), ("/yeongyeol/mokgong.html", "목공 시공 연결")]),
+   (50, 12, "사각 우물 천장 패널", "ceiling", "사각형이 몇 겹으로 들어가는 패턴 패널을 천장 전체에 반복해 깔고, 가운데에 매입등을 넣었습니다.", "/qna/downlight-gyoche.html", "매입등(다운라이트) 알아보기", [("/yeongyeol/mokgong.html", "목공 시공 연결")]),
+   (62, 50, "천장 턱 간접조명", "ceiling", "벽과 천장이 만나는 턱 아래에 라인 조명을 숨겨 벽 위쪽을 은은하게 밝혔습니다.", "/qna/maejang-ganjeop-jomyeong.html", "간접조명 목공 순서", [("/qna/curtainbox-ganjeop.html", "커튼박스 간접조명"), ("/yeongyeol/jeongi.html", "전기·조명 시공 연결")]),
+   (29, 93, "세로 벽등", "ceiling", "아치 사이 기둥마다 위아래로 빛이 퍼지는 가는 세로 벽등을 달았습니다.", "/yeongyeol/jeongi.html", "전기·조명 시공 연결", []),
+   (6, 92, "원목 양개문", "door", "밝은 벽 사이에 짙은 원목 무늬 양문을 둬 출입구를 표시했습니다.", "/yeongyeol/mokgong.html", "목공 시공 연결", [("/yerim/", "도어 제품 보기")])]),
+ ("cafe-yesikjang-ceiling", "아치형 우물 천장과 석재 세로 패널 벽 — 예식장 천장·벽 자재 둘러보기", G + "cafe-yesikjang-ceiling.jpg", "사진: 영진종합목재",
+  "사각 패턴 패널을 둥글게 휜 천장에 이어 붙이고, 정면 벽은 거친 돌 질감의 세로 패널로 마감한 대전 도안동 예식장 홀입니다. 사진 속 +를 누르면 자재와 만드는 법을 볼 수 있어요.",
+  [(58, 28, "아치형 우물 천장", "ceiling", "사각 패턴 패널을 둥글게 휜 천장 면을 따라 줄 맞춰 붙였습니다. 매입등과 환기구도 패널 가운데에 맞춰 넣었습니다.", "/qna/downlight-gyoche.html", "매입등(다운라이트) 알아보기", [("/yeongyeol/mokgong.html", "목공 시공 연결")]),
+   (35, 72, "돌 질감 세로 패널 벽", "wall", "가장자리를 거칠게 깬 돌 느낌의 세로 패널을 촘촘히 세워 붙여 정면 벽에 깊이를 줬습니다.", "/gonggan/store-stone-panel.html", "매장 석재 패널 견본 보기", [("/yeongyeol/tile.html", "타일·석재 시공 연결")]),
+   (32, 44, "벽 위 매입등 줄", "ceiling", "석재 벽 바로 위 천장에 매입등을 한 줄로 넣어 벽 질감이 위에서 비치게 했습니다.", "/qna/downlight-gyoche.html", "매입등 알아보기", [("/yeongyeol/jeongi.html", "전기·조명 시공 연결")]),
+   (10, 40, "천장 턱 라인 조명", "ceiling", "천장 단 끝에 라인 조명을 숨겨 홀 가장자리를 길게 밝혔습니다.", "/qna/maejang-ganjeop-jomyeong.html", "간접조명 목공 순서", [("/qna/curtainbox-ganjeop.html", "커튼박스 간접조명")]),
+   (88, 90, "아치 홈 벽", "wall", "옆벽은 아치 모양 홈을 반복해 천장의 곡선과 맞췄습니다.", "/qna/arch-gabyeok-mandeulgi.html", "아치형 가벽 만들기", [])]),
+]
