@@ -1551,3 +1551,31 @@ SCENES += [
    (75, 72, "파벽돌 벽", "brick", "낡은 느낌의 벽돌 타일 벽에 흰 글씨를 칠해 빨래방 분위기를 냈습니다.", "/qna/artwall-tile.html", "타일 아트월 붙이기", [("/qna/byeokdol-paint.html", "벽돌 칠하기")]),
    (18, 72, "창 콤비 블라인드", "blind", "가로줄 콤비 블라인드로 창 빛을 조절합니다.", "/qna/blind-seolchi.html", "블라인드 설치", [("/yeongyeol/blind.html", "블라인드 시공 연결")])]),
 ]
+
+# 2026-12-19 추가: 영림 스타일월 연출 사진 4장
+SCENES += [
+ ("rone-dark-wall-hall", "로네 다크 월판넬 복도 — 회색 큰 판 벽과 유리문 공간", YL + "1aca5513-9468-49bd-b2e3-740a70baf0d9.jpg", "사진: 영림",
+  "어두운 회색 돌무늬 월판넬로 양쪽 벽을 감싸고, 안쪽에 유리문과 흰 카운터가 보이는 공간입니다. 사진 속 +를 누르면 자재와 시공 순서를 볼 수 있어요.",
+  [(20, 40, "영림 로네 다크 SWP-134", "wall", "큰 판을 줄눈을 엇갈려 붙인 회색 돌무늬 월판넬입니다. 오른쪽 벽도 같은 판으로 감쌌습니다.", "/younglim/p/2416.html", "제품 보기", [("/younglim/wall.html", "영림 월판넬 전체"), ("/qna/wallpanel-vs-tempa.html", "월판넬 vs 템바보드")]),
+   (67, 50, "유리 여닫이문", "door", "안쪽 공간을 투명 유리문으로 나눠 빛이 통하게 했습니다.", "/qna/yuri-gabyeok.html", "유리 가벽·유리문", [("/jaryo/door.html", "도어 보기")]),
+   (48, 64, "둥근 흰색 카운터", "furniture", "모서리를 둥글게 돌린 흰색 카운터 위에 화분을 올렸습니다.", "/mandeul/kaunteosunapjang.html", "카운터 수납장 만들기", [("/bigyo/gagu-nopi.html", "가구 높이")]),
+   (55, 86, "회색 큰 판 바닥 타일", "tile", "벽과 비슷한 회색 톤의 큰 판 타일로 바닥을 깔아 공간을 하나로 이었습니다.", "/qna/porcelain-tile.html", "포세린 타일", [("/qna/daehyeong-tile-sigong.html", "대형 타일 시공"), ("/bigyo/floor-types.html", "바닥재 종류 비교")])]),
+ ("charcoal-stone-wall-gallery", "차콜스톤 월판넬 벽 — 짙은 돌무늬 벽과 그림 소품", YL + "8c6a8cd7-f0cb-45ed-9f71-cd2616056d89.png", "사진: 영림",
+  "짙은 차콜 돌무늬 월판넬 벽 앞에 흰 그림 캔버스와 오브제를 기대 놓은 공간입니다. 사진 속 +를 누르면 자재와 시공 순서를 볼 수 있어요.",
+  [(60, 22, "영림 차콜스톤 SWP-206", "wall", "검은 결이 흐르는 짙은 회색 돌무늬 월판넬입니다. 조명이 위에서 벽을 비춥니다.", "/younglim/p/2429.html", "제품 보기", [("/younglim/wall.html", "영림 월판넬 전체"), ("/jaryo/stone.html", "스톤 보기")]),
+   (45, 68, "흰 그림 캔버스", "furniture", "큰 캔버스를 벽에 걸지 않고 단 위에 기대 놓아 포인트를 줬습니다.", "/qna/aekja-geolgi.html", "액자 거는 법", [("/qna/namu-aekja-frame.html", "나무 액자 틀")]),
+   (60, 93, "짙은 색 낮은 단", "shelf", "벽 앞에 낮고 짙은 색 단을 두어 소품을 올렸습니다.", "/mandeul/dansang.html", "단상 만들기", [("/mandeul/byeokseonban.html", "선반 만들기")]),
+   (5, 82, "짙은 색 바닥", "maru", "벽과 어울리는 짙은 톤 바닥으로 차분하게 맞췄습니다.", "/younglim/maru.html", "마루 보기", [("/qna/maru-saeksang.html", "마루 색상 고르기")])]),
+ ("urban-gray-wall-lounge", "어반그레이 월판넬 라운지 — 회색 벽과 라운지 의자", YL + "e52fa5a0-d14d-4089-befe-e0c49863d16d.png", "사진: 영림",
+  "밝은 회색 돌결 월판넬 벽 앞에 라운지 의자와 작은 사이드 테이블을 둔 공간입니다. 사진 속 +를 누르면 자재와 시공 순서를 볼 수 있어요.",
+  [(30, 30, "영림 어반그레이 SWP-132", "wall", "가로 결이 은은한 밝은 회색 월판넬을 판 이음을 맞춰 벽 전체에 붙였습니다.", "/younglim/p/2414.html", "제품 보기", [("/younglim/wall.html", "영림 월판넬 전체"), ("/qna/yoksil-panel.html", "욕실 판넬")]),
+   (68, 68, "라운지 의자", "furniture", "철제 다리 위에 둥근 쿠션 좌석을 얹은 1인 의자입니다.", "/mandeul/seutul.html", "의자·스툴 만들기", [("/bigyo/gagu-nopi.html", "가구 높이")]),
+   (47, 61, "원형 사이드 테이블", "furniture", "의자 옆 작은 원형 테이블에 화병과 컵을 올렸습니다.", "/mandeul/saideu.html", "사이드 테이블 만들기", [("/mandeul/teibeul.html", "테이블 만들기")]),
+   (25, 88, "회색 석재 느낌 바닥", "tile", "벽보다 조금 짙은 회색 바닥으로 무게감을 줬습니다.", "/bigyo/polishing-vs-matt-tile.html", "폴리싱 vs 무광 타일", [("/qna/porcelain-tile.html", "포세린 타일")])]),
+ ("gyeol-round-corner-wall", "결 패널 라운드 코너 — 둥근 모서리 벽 마감", YL + "8505f3d8-d248-4c5e-aa76-c50b87e1a570.jpg", "사진: 영림",
+  "흰 결 패널 벽의 모서리를 둥근 코너 몰딩으로 감싸고, 옆 벽은 짙은 나무 패널로 마감한 공간입니다. 사진 속 +를 누르면 자재와 시공 순서를 볼 수 있어요.",
+  [(15, 40, "영림 결 패널 APW", "wall", "세로 결이 살아 있는 흰색 패널로 벽을 덮었습니다.", "/younglim/p/3445.html", "제품 보기", [("/younglim/wall.html", "영림 월판넬 전체")]),
+   (36, 60, "영림 결 라운드 코너 몰딩 APM", "molding", "벽 바깥 모서리를 각지지 않게 둥근 몰딩으로 감쌌습니다.", "/younglim/p/3446.html", "제품 보기", [("/qna/corner-bead.html", "코너비드"), ("/bigyo/molding-types.html", "몰딩 종류")]),
+   (80, 45, "짙은 나무 패널 벽", "woodwall", "옆 벽은 짙은 나뭇결 패널로 마감해 흰 벽과 대비를 줬습니다.", "/qna/wood-byeok-panel.html", "나무 벽 패널", [("/jaryo/naejang.html", "내장재 보기")]),
+   (55, 90, "밝은 큰 판 바닥 타일", "tile", "밝은 베이지 톤 큰 판 타일 바닥입니다.", "/qna/porcelain-tile.html", "포세린 타일", [("/qna/tile-corner-magam.html", "타일 모서리 마감")])]),
+]
