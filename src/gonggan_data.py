@@ -1596,3 +1596,22 @@ SCENES += [
    (10, 40, "천장 턱 라인 조명", "ceiling", "천장 단 끝에 라인 조명을 숨겨 홀 가장자리를 길게 밝혔습니다.", "/qna/maejang-ganjeop-jomyeong.html", "간접조명 목공 순서", [("/qna/curtainbox-ganjeop.html", "커튼박스 간접조명")]),
    (88, 90, "아치 홈 벽", "wall", "옆벽은 아치 모양 홈을 반복해 천장의 곡선과 맞췄습니다.", "/qna/arch-gabyeok-mandeulgi.html", "아치형 가벽 만들기", [])]),
 ]
+
+SCENES += [
+ ("cafe-jeongyuk-ceiling", "트랙 조명과 세로 간살 벽 — 정육 매장 천장·벽 자재 둘러보기", G + "cafe-jeongyuk-ceiling.jpg", "사진: 영진종합목재",
+  "흰 평천장에 트랙 레일 조명 두 줄과 라인 조명을 달고, 벽 윗부분은 세로 간살 패널로 마감한 정육 매장입니다. 사진 속 +를 누르면 자재와 만드는 법을 볼 수 있어요.",
+  [(27, 30, "트랙 레일 스포트 조명", "ceiling", "천장에서 줄로 내린 레일에 원통형 스포트 조명을 일정한 간격으로 끼워 쇼케이스 쪽을 비췄습니다.", "/qna/maejang-ganjeop-jomyeong.html", "매장 조명 목공 순서", [("/yeongyeol/jeongi.html", "전기·조명 시공 연결")]),
+   (20, 62, "긴 라인 조명", "ceiling", "벽 쪽을 따라 길게 매단 라인 조명으로 진열대 앞을 고르게 밝혔습니다.", "/yeongyeol/jeongi.html", "전기·조명 시공 연결", []),
+   (5, 88, "세로 간살 벽 패널", "woodwall", "벽 위쪽을 촘촘한 세로 홈 패널로 마감하고 매장 안내판을 띄워 달았습니다.", "/gagyeok/tempa-board.html", "템바보드 가격", [("/qna/tempa-board-jongryu.html", "템바보드 종류"), ("/qna/tempa-board-vs-ruba.html", "템바보드 vs 루바")]),
+   (20, 48, "우드 블라인드", "blind", "높은 창은 밝은 나무색 블라인드로 가렸습니다.", "/qna/blind-seolchi.html", "블라인드 설치", [("/yeongyeol/blind.html", "블라인드 시공 연결")]),
+   (55, 81, "벽 턱 간접조명", "ceiling", "안쪽 벽 턱에 조명을 숨겨 벽면이 은은하게 빛나게 했습니다.", "/qna/maejang-ganjeop-jomyeong.html", "간접조명 목공 순서", [("/qna/curtainbox-ganjeop.html", "커튼박스 간접조명")])]),
+ ("cafe-jeongyuk-floor", "큰 회색 포세린 타일 바닥 — 정육 매장 바닥 자재 둘러보기", G + "cafe-jeongyuk-floor.jpg", "사진: 영진종합목재",
+  "큰 판형 회색 타일을 줄 맞춰 깔고, 벽 쪽에 쇼케이스를 붙여 둔 정육 매장입니다. 사진 속 +를 누르면 자재와 시공 연결 페이지를 볼 수 있어요.",
+  [(45, 72, "큰 판형 회색 타일", "tile", "줄눈이 적게 보이는 큰 회색 타일을 깔아 넓어 보이고, 물청소도 쉽게 했습니다.", "/jajae/tile.html", "타일 알아보기", [("/yeongyeol/tile.html", "타일 시공 연결")]),
+   (66, 42, "벽 걸레받이", "molding", "흰 벽 아래를 가는 걸레받이로 마감해 바닥 타일과 깔끔하게 이었습니다.", "/gagyeok/molding-gagyeok.html", "몰딩·걸레받이 가격", [])]),
+ ("cafe-jeongyuk-counter", "세로 간살 벽과 조명 선반 — 정육 매장 계산대 자재 둘러보기", G + "cafe-jeongyuk-counter.jpg", "사진: 영진종합목재",
+  "창가 계산대 벽을 세로 간살 패널로 마감하고, 아래에 LED 조명을 숨긴 선반과 흰 하부장을 짜 넣었습니다. 사진 속 +를 누르면 자재와 만드는 법을 볼 수 있어요.",
+  [(15, 25, "세로 간살 벽", "woodwall", "벽 전체를 촘촘한 세로 홈 패널로 덮어 밋밋한 벽에 결을 줬습니다.", "/gagyeok/tempa-board.html", "템바보드 가격", [("/qna/tempa-board-jongryu.html", "템바보드 종류"), ("/yeongyeol/mokgong.html", "목공 시공 연결")]),
+   (40, 21, "LED 조명 선반", "shelf", "선반 아래에 LED 라인을 숨겨 간살 벽을 위에서 비추게 했습니다.", "/qna/bracket-seolchi.html", "선반 설치", [("/qna/maejang-ganjeop-jomyeong.html", "간접조명 목공 순서")]),
+   (50, 80, "흰 하부장", "cabinet", "계산대 아래를 흰 문짝 하부장으로 짜고 한쪽은 서랍과 열린 칸으로 나눴습니다.", "/mandeul/kaunteosunapjang.html", "카운터 수납장 만들기", [("/yeongyeol/gagu.html", "가구 제작 연결")])]),
+]
