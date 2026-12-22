@@ -1250,6 +1250,19 @@ for x0, w, cuts in ((0, 1220, (0, 2440, 3000)), (1220, 1180, (0, 1220, 3000))):
         m.append(B(x0 + 1, a + 1, H, w - 2, b - a - 2, 18, "osb"))
 SGM["darak-jangseon-badak"] = ("수납 다락 바닥 3.0×2.4m (구조목 2×6 장선·LUS26·OSB TG 18.3mm)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n2, n2, n3, n3, n4, n4, len(m)))
 
+MAT["cedar"] = ((196, 128, 92), True)
+m = [B(0, -111, 0, 3000, 100, 2400, "conc"), B(0, -11, 0, 3000, 11, 2400, "osb"), B(0, 0, 0, 3000, 1, 2400, "wrap")]
+_bx = [round(i * (3000 - 38) / 8) for i in range(9)]
+m += [B(x, 1, 0, 38, 38, 2400, "bangbu") for x in _bx] + [B(0, 1, -8, 3000, 40, 8, "mesh")]
+n2 = len(m)
+_rz = [10 + i * 98 for i in range(24)]
+m += [B(0, 39, z, 3000, 19, 90, "cedar") for z in _rz[:4]]
+n3 = len(m)
+m += [B(0, 39, z, 3000, 19, 90, "cedar") for z in _rz[4:]]
+n4 = len(m)
+m += [B(0, 58, 0, 90, 19, 2400, "stained"), B(2910, 58, 0, 90, 19, 2400, "stained")]
+SGM["jeoksammok-oebyeok"] = ("적삼목 외벽 판벽 3.0×2.4m (방부목 2×2 통기 각재·1×4 가로 24줄·8mm 간격)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n2, n2, n3, n3, n4, n4, len(m)))
+
 if __name__ == "__main__":
     root = os.path.dirname(os.path.abspath(__file__))
     od = os.path.join(root, "assets", "mandeul"); os.makedirs(od, exist_ok=True)
