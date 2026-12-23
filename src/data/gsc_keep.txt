@@ -993,3 +993,4 @@ yuseong.html
 younglim/p/3482.html
 qna/keurineo.html
 yongeo/supyeonggi.html
+yongeo/yangsaeng.html
