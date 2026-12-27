@@ -946,8 +946,9 @@ function lq(){{try{{return JSON.parse(localStorage.getItem("wwq")||"[]")}}catch(
 var busy=0;function fl(){{if(busy)return;var q=lq();if(!q.length)return;busy=1;var x=q[0];fetch(b+x,{{cache:"no-store",keepalive:true}}).then(function(r){{if(!r.ok)throw 0;var z=lq();z.shift();sq(z);busy=0;setTimeout(fl,150)}}).catch(function(){{busy=0;setTimeout(fl,8000)}})}}
 window.WWH=function(x){{var q=lq();q.push(x);sq(q);fl()}};
 var bot=navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent);
-if(!bot&&rd("vcd")!==k){{wr("vcd",k);var rf=document.referrer||"",src=/youtube|youtu\\.be/.test(rf)?"yt":/naver/.test(rf)?"naver":/google/.test(rf)?"google":/daum|kakao/.test(rf)?"daum":/bing/.test(rf)?"bing":/daangn|karrot/.test(rf)?"daangn":/wwood\\.kr/.test(rf)?"wwoodkr":rf&&rf.indexOf(location.host)<0?"etc":"direct";
-WWH("d"+k);WWH("total");WWH("src-"+src);WWH("src-"+src+"-d"+k)}}else fl();
+var rf=document.referrer||"",src=/youtube|youtu\\.be/.test(rf)?"yt":/naver/.test(rf)?"naver":/google/.test(rf)?"google":/daum|kakao/.test(rf)?"daum":/bing/.test(rf)?"bing":/daangn|karrot/.test(rf)?"daangn":/wwood\\.kr/.test(rf)?"wwoodkr":rf&&rf.indexOf(location.host)<0?"etc":"direct";
+if(!bot&&rd("vcd")!==k){{wr("vcd",k);wr("vsrc",src);WWH("d"+k);WWH("total");WWH("src-"+src);WWH("src-"+src+"-d"+k)}}else fl();
+if(!bot&&rd("hcd")!==k){{var t0=Date.now(),hd=0,hs=src!=="direct"?src:(rd("vsrc")||src);function hu(){{if(hd||rd("hcd")===k)return;if(Date.now()-t0<5000){{setTimeout(hu,5200-(Date.now()-t0));return}}if(document.visibilityState&&document.visibilityState!=="visible")return;hd=1;wr("hcd",k);WWH("h-d"+k);WWH("h-src-"+hs+"-d"+k)}}["scroll","click","touchstart","keydown"].forEach(function(e){{addEventListener(e,hu,{{passive:true,once:true}})}})}}
 addEventListener("online",fl);addEventListener("pagehide",function(){{busy=0;fl()}})}}catch(e){{}}}})()}},800)}});</script>
 <div class="mbar"><a class="b g" href="/visit.html">매장 길찾기</a><a class="b d" href="tel:{TEL.replace('-','')}">전화</a></div>
 <script src="/assets/site.js?v={ASSET_V}" defer></script></body></html>"""
@@ -3220,7 +3221,7 @@ var h=location.hash.slice(1);if(h){{var ix=[].slice.call(sl.children).findIndex(
     open(f"{OUT}/stats/index.html", "w", encoding="utf-8").write("""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>방문 통계 · 영진종합목재</title><meta name="description" content="영진종합목재 홈페이지 방문 통계(사장님용).">
 <style>body{font-family:Pretendard,'Noto Sans KR',sans-serif;background:#f6f3ee;color:#1d1b18;margin:0;padding:18px;max-width:640px;margin:auto}h1{font-size:22px}.k{display:flex;gap:10px}.k div{flex:1;background:#fff;border:1px solid #e4ded4;border-radius:14px;padding:14px}.k b{display:block;font-size:30px}small{color:#5e574e}
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;margin-top:14px;font-size:15px}th,td{padding:10px;border-bottom:1px solid #eee;text-align:right}th:first-child,td:first-child{text-align:left}th{background:#1d1b18;color:#fff;font-weight:700}.bar{height:8px;background:#c62a1f;border-radius:4px;display:inline-block;vertical-align:middle;margin-left:6px}</style></head><body>
-<h1>www.wwood.co.kr 방문 통계</h1><div class="k"><div><small>오늘 방문</small><b id="td">…</b></div><div><small>전체 방문(누적)</small><b id="tt">…</b></div></div><p><small>같은 사람(같은 휴대폰·컴퓨터)이 하루에 여러 번 들어와도 그날은 1명으로 셉니다. 전체 방문은 날마다 방문자를 더한 누적입니다. 검색 로봇은 세지 않습니다.</small></p>
+<h1>www.wwood.co.kr 방문 통계</h1><div class="k"><div><small>오늘 방문</small><b id="td">…</b></div><div><small>오늘 실제 사람(5초+스크롤·터치)</small><b id="hd">…</b></div><div><small>전체 방문(누적)</small><b id="tt">…</b></div></div><p><small>같은 사람(같은 휴대폰·컴퓨터)이 하루에 여러 번 들어와도 그날은 1명으로 셉니다. 전체 방문은 날마다 방문자를 더한 누적입니다. 검색 로봇은 세지 않습니다.</small></p>
 <table id="src"><tr><th>어디서 왔나</th><th>오늘</th><th>누적</th></tr></table>
 <table id="ev"><tr><th>앱·저장·주문</th><th>오늘</th><th>누적</th></tr></table><p><small>앱 설치는 크롬·삼성인터넷에서 설치를 끝까지 누른 횟수예요. 아이폰은 홈 화면 추가 여부를 알 수 없어 안내 화면을 본 횟수로 셉니다. 브라우저 즐겨찾기(별표)는 어떤 사이트도 셀 수 없어요. 2026-11-16부터 집계.</small></p>
 <table id="days"><tr><th>날짜</th><th>방문</th></tr></table>
@@ -3234,7 +3235,7 @@ function g1(k,n){return fetch(b+k,{cache:"no-store"}).then(function(r){if(r.stat
 function g(k,t){t=t||0;return new Promise(function(ok){Q.push(function(){g1(k,0).then(function(v){act--;pump();if(v==null&&t<4){setTimeout(function(){g(k,t+1).then(ok)},3000*(t+1))}else ok(v==null?"?":v)})});pump()})}
 setInterval(function(){if(fail){var p=document.getElementById("note");p.style.display="block"}},3000);
 function day(i){return new Date(Date.now()+9*3600e3-i*864e5).toISOString().slice(0,10).replace(/-/g,"")}
-var k=day(0);g("d"+k).then(function(v){td.textContent=v.toLocaleString()});g("total").then(function(v){tt.textContent=v.toLocaleString()});
+var k=day(0);g("d"+k).then(function(v){td.textContent=v.toLocaleString()});g("h-d"+k).then(function(v){var e=document.getElementById("hd");if(e)e.textContent=v.toLocaleString()});g("total").then(function(v){tt.textContent=v.toLocaleString()});
 var mx=1,RW=[];S.forEach(function(s,i){var t=document.createElement("tr");t.innerHTML="<td>"+s[1]+"</td><td>…</td><td>…<span class=bar></span></td>";document.getElementById("src").appendChild(t);RW[i]=t;
  g("src-"+s[0]+"-d"+k).then(function(v){t.children[1].textContent=v.toLocaleString()});g("src-"+s[0]).then(function(v){t.dataset.v=v;mx=Math.max(mx,+v||0);t.children[2].firstChild.textContent=v.toLocaleString();RW.forEach(function(r){if(r.dataset.v!=null)r.querySelector(".bar").style.width=Math.round((+r.dataset.v||0)/mx*60)+"px"})})});
 var EV=[["appinstall","앱 설치(홈 화면 추가)"],["appguide","아이폰 홈 화면 안내 본 횟수"],["appopen","앱으로 들어온 사람(하루 1번)"],["hjsave","내 현장함 저장"],["order","미리 재단 주문서 보냄"],["share","공유 버튼 누름"]];

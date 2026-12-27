@@ -37,8 +37,9 @@ function lq(){try{return JSON.parse(localStorage.getItem("wwq")||"[]")}catch(e){
 var busy=0;function fl(){if(busy)return;var q=lq();if(!q.length)return;busy=1;var x=q[0];fetch(b+x,{cache:"no-store",keepalive:true}).then(function(r){if(!r.ok)throw 0;var z=lq();z.shift();sq(z);busy=0;setTimeout(fl,150)}).catch(function(){busy=0;setTimeout(fl,8000)})}
 window.WWH=function(x){var q=lq();q.push(x);sq(q);fl()};
 var bot=navigator.webdriver||/bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent);
-if(!bot&&rd("vcd")!==k){wr("vcd",k);var rf=document.referrer||"",src=/youtube|youtu\.be/.test(rf)?"yt":/naver/.test(rf)?"naver":/google/.test(rf)?"google":/daum|kakao/.test(rf)?"daum":/bing/.test(rf)?"bing":/daangn|karrot/.test(rf)?"daangn":/wwood\.kr/.test(rf)?"wwoodkr":rf&&rf.indexOf(location.host)<0?"etc":"direct";
-WWH("d"+k);WWH("total");WWH("src-"+src);WWH("src-"+src+"-d"+k)}else fl();
+var rf=document.referrer||"",src=/youtube|youtu\.be/.test(rf)?"yt":/naver/.test(rf)?"naver":/google/.test(rf)?"google":/daum|kakao/.test(rf)?"daum":/bing/.test(rf)?"bing":/daangn|karrot/.test(rf)?"daangn":/wwood\.kr/.test(rf)?"wwoodkr":rf&&rf.indexOf(location.host)<0?"etc":"direct";
+if(!bot&&rd("vcd")!==k){wr("vcd",k);wr("vsrc",src);WWH("d"+k);WWH("total");WWH("src-"+src);WWH("src-"+src+"-d"+k)}else fl();
+if(!bot&&rd("hcd")!==k){var t0=Date.now(),hd=0,hs=src!=="direct"?src:(rd("vsrc")||src);function hu(){if(hd||rd("hcd")===k)return;if(Date.now()-t0<5000){setTimeout(hu,5200-(Date.now()-t0));return}if(document.visibilityState&&document.visibilityState!=="visible")return;hd=1;wr("hcd",k);WWH("h-d"+k);WWH("h-src-"+hs+"-d"+k)}["scroll","click","touchstart","keydown"].forEach(function(e){addEventListener(e,hu,{passive:true,once:true})})}
 addEventListener("online",fl);addEventListener("pagehide",function(){busy=0;fl()})}catch(e){}})()},800)});</script>
 <div class="mbar"><a class="b g" href="/visit.html">매장 길찾기</a><a class="b d" href="tel:0425452900">전화</a></div>
 <script src="/assets/site.js?v=38436384" defer></script></body></html>
