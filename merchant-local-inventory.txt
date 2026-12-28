@@ -5405,7 +5405,6 @@ store_code	id	availability	price	pickup_method	pickup_sla
 11962997655006403809	bupum-4448	in_stock	3100 KRW	buy	same_day
 11962997655006403809	bupum-3699	in_stock	900 KRW	buy	same_day
 11962997655006403809	bupum-3677	in_stock	1400 KRW	buy	same_day
-11962997655006403809	bupum-3676	in_stock	1300 KRW	buy	same_day
 11962997655006403809	bupum-3431	in_stock	4200 KRW	buy	same_day
 11962997655006403809	bupum-3430	in_stock	35500 KRW	buy	same_day
 11962997655006403809	bupum-3429	in_stock	18200 KRW	buy	same_day
