@@ -995,3 +995,4 @@ qna/keurineo.html
 yongeo/supyeonggi.html
 yongeo/yangsaeng.html
 knauf/p/ekobaeteu-weol-gibon-byeogce-26936-4247.html
+knauf/p/siteurag-jibtegseu-29647-1088.html
