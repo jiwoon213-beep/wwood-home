@@ -25,7 +25,7 @@
 function sv(){try{localStorage.setItem("wwPLAN",JSON.stringify({k:K,s:st}))}catch(e){}}
 function vis(){return S.filter(function(x){return x.k=="all"||(x.k=="house"&&K=="house")})}
 function draw(){[].forEach.call(document.querySelectorAll("#gjk button"),function(b){b.className=b.dataset.k==K?"on":""});var v=vis(),dn=0;
-document.getElementById("gjl").innerHTML=v.map(function(x){var c=!!st[x.id];if(c)dn++;return '<li class="'+(c?"dn ":"")+(x.on?"":"op")+'"><label class="gjh"><input type="checkbox" data-id="'+x.id+'"'+(c?" checked":"")+'><div><b>'+x.n+(x.on?"":'<small class="gjop">필요하면</small>')+'</b><span>'+x.d+'</span></div></label><p class="gjt">'+x.tip+'</p>'+(x.l.length?'<div class="gjlk">'+x.l.map(function(a){return '<a class="mr" href="'+a[0]+'">'+a[1]+'<i>›</i></a>'}).join("")+'</div>':'')+'</li>'}).join("");
+document.getElementById("gjl").innerHTML=v.map(function(x){var c=!!st[x.id];if(c)dn++;return '<li class="'+(c?"dn ":"")+(x.on?"":"op")+'"><label class="gjh"><input type="checkbox" data-id="'+x.id+'"'+(c?" checked":"")+'><div><b>'+x.n+(x.on?"":'<small class="gjop">필요하면</small>')+'</b><span>'+x.d+'</span></div></label><p class="gjt">'+x.tip+'</p>'+(x.l.length?'<div class="gjlk">'+x.l.map(function(a){return '<a href="'+a[0]+'">'+a[1]+' ›</a>'}).join("")+'</div>':'')+'</li>'}).join("");
 document.getElementById("gjpn").textContent=dn+" / "+v.length+" 완료";document.getElementById("gjbi").style.width=(v.length?dn/v.length*100:0)+"%";
 [].forEach.call(document.querySelectorAll("#gjl input"),function(i){i.onchange=function(){if(i.checked)st[i.dataset.id]=1;else delete st[i.dataset.id];sv();draw()}})}
 [].forEach.call(document.querySelectorAll("#gjk button"),function(b){b.onclick=function(){K=b.dataset.k;sv();draw()}});
