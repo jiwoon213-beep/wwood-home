@@ -1279,6 +1279,27 @@ n4 = len(m)
 m += [B(0, 58, 0, 90, 19, 2400, "stained"), B(2910, 58, 0, 90, 19, 2400, "stained")]
 SGM["jeoksammok-oebyeok"] = ("적삼목 외벽 판벽 3.0×2.4m (방부목 2×2 통기 각재·1×4 가로 24줄·8mm 간격)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n2, n2, n3, n3, n4, n4, len(m)))
 
+# 다락 경사 천장 단열: 경사면을 펼쳐 세운 모습. 지붕 OSB(-y), 2×8 서까래 600 간격(깊이 185, +y가 실내), 래프트벤트·아이소핑크 2겹·다루끼·석고보드
+MAT["rvent"] = ((214, 220, 226), False)
+_rf = [0] + [i * 600 - 19 for i in range(1, 6)] + [3562]
+m = [B(0, -11, 0, 3600, 11, 2400, "osb")]
+m += [B(x, 0, 0, 38, 185, 2400, "gujo") for x in _rf]
+m += [B(a + 38, 0, 0, b - a - 38, 25, 2400, "rvent") for a, b in zip(_rf, _rf[1:])]
+n1 = len(m)
+for a, b in zip(_rf, _rf[1:]):
+    for z0, h in ((0, 900), (900, 900), (1800, 600)):
+        m.append(B(a + 39, 26, z0 + 1, b - a - 40, 50, h - 2, "pink"))
+n2 = len(m)
+for a, b in zip(_rf, _rf[1:]):
+    for z0, h in ((0, 600), (600, 900), (1500, 900)):
+        m.append(B(a + 39, 77, z0 + 1, b - a - 40, 50, h - 2, "pink"))
+m += [B(0, 185, z, 3600, 30, 30, "daru") for z in (0, 300, 600, 900, 1200, 1500, 1800, 2100, 2370)]
+n3 = len(m)
+for k, x in enumerate((0, 900, 1800, 2700)):
+    lo = 1800 if k % 2 == 0 else 600
+    m += [B(x, 215, 0, 900, 12.5, lo, "gyp"), B(x, 215, lo, 900, 12.5, 2400 - lo, "gyp")]
+SGM["gyeongsa-cheonjang-dangyeol"] = ("다락 경사 천장 단열 3.6×2.4m (서까래 600·래프트벤트·아이소핑크 2겹)", m, "0:%d|%d:%d|%d:%d|%d:%d" % (n1, n1, n2, n2, n3, n3, len(m)))
+
 if __name__ == "__main__":
     root = os.path.dirname(os.path.abspath(__file__))
     od = os.path.join(root, "assets", "mandeul"); os.makedirs(od, exist_ok=True)
