@@ -1683,3 +1683,11 @@ SCENES += [
    (60, 72, "긴 붙박이 소파", "furniture", "벽을 따라 한 줄로 길게 붙박이 소파를 짜 넣었습니다.", "/qna/bench-nopi.html", "벤치 높이 정하기", [("/yeongyeol/gagu.html", "가구 제작 연결")]),
    (36, 75, "원목 살 등받이 의자", "furniture", "세로 살 등받이 원목 의자를 소파 맞은편에 놓았습니다.", "/yeongyeol/gagu.html", "가구 제작 연결", [])]),
 ]
+
+SCENES += [
+ ("ganjeop-gaeksil-cheonjang", "곡면 천장 간접조명 — 비행기 객실 천장에서 본 우물천장 간접등 아이디어", G + "ganjeop-gaeksil-cheonjang.jpg", "사진: 영진종합목재",
+  "비행기 객실 천장입니다. 천장 판 가장자리에 조명을 숨겨 빛만 은은하게 번지게 했습니다. 집 거실이나 매장 우물천장에 간접등을 넣을 때 참고하기 좋은 모양이에요. 사진 속 +를 누르면 비슷하게 만드는 법을 볼 수 있습니다.",
+  [(55, 30, "천장 가장자리 간접조명", "ceiling", "천장 판 끝을 살짝 띄우고 그 안쪽에 조명을 숨겨 빛이 천장 면을 타고 번지게 했습니다. 우물천장 테두리에 LED 바를 넣으면 비슷한 느낌이 납니다.", "/qna/uomul-cheonjang-ganjeop.html", "우물천장 간접조명", [("/qna/led-bar.html", "LED 바 조명"), ("/qna/ganjeop-molding-self.html", "간접조명 몰딩 셀프"), ("/yeongyeol/jeongi.html", "전기·조명 시공 연결")]),
+   (40, 62, "반복되는 천장 판 칸 나누기", "ceiling", "같은 크기의 천장 판을 줄지어 이어 붙이고, 칸마다 조명을 넣어 길이 방향으로 리듬을 줬습니다.", "/qna/uomul-cheonjang-mandeulgi.html", "우물천장 만들기", [("/qna/cheonjang-mokgong-bangbeop.html", "천장 목공 방법")]),
+   (75, 55, "곡면 수납장(선반) 마감", "cabinet", "천장 아래 수납장 문을 둥글게 마감해 좁은 공간이 덜 답답해 보입니다.", "/yeongyeol/mokgong.html", "목공 시공 연결", [("/qna/cheonjang-seonban.html", "천장 선반 달기")])]),
+]
