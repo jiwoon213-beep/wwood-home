@@ -1823,3 +1823,23 @@ SCENES += [
   _JM + "호텔 객실 문을 가로 나뭇결의 짙은 우드 필름으로 마감했습니다. 오래된 방문도 필름으로 이렇게 바꿀 수 있어요.",
   [(50, 55, "가로 나뭇결 우드 필름 문", "door", "문 전체에 가로 나뭇결 인테리어 필름을 붙였습니다. 문을 바꾸지 않고 색만 새로 낼 수 있습니다.", "/qna/hyeongwanmun-film.html", "문 필름 시공", [("/gagyeok/interior-film.html", "인테리어 필름 가격"), ("/yeongyeol/film.html", "필름 시공 연결")])]),
 ]
+
+SCENES += [
+ ("jp-mokjae-gyeokja", "가로세로 각재를 짜 맞춘 목재 격자 — 일본 오사카 법선사 골목 외장 둘러보기", G + "jp-mokjae-gyeokja.jpg", "사진: 영진종합목재",
+  _JM + "창 앞에 굵은 세로 각재와 가로 띠장을 엇갈려 짜 맞춘 목재 격자입니다. 뒤의 망입 유리로 빛은 들어오고 안은 잘 안 보입니다.",
+  [(30, 45, "세로 각재 + 가로 띠장 격자", "gakjae", "세로 각재 사이를 가로 띠장으로 물려 짰습니다. 담장·창 가림·데크 난간으로 응용하기 좋습니다.", "/gagyeok/gakjae-gagyeok.html", "각재 가격", [("/qna/gansal-partition.html", "간살 파티션"), ("/cut.html", "원하는 길이로 재단")]),
+   (75, 35, "외부용 목재 마감", "siding", "비를 맞는 외부라 오일스테인으로 색을 입혀 썩지 않게 관리합니다.", "/gagyeok/oilstain.html", "오일스테인 가격", [("/jajae/bangbu.html", "방부목 알아보기")])]),
+ ("cafe-jp-menu-namupan", "나무판 손글씨 메뉴판과 집성목 벽 — 일본 오사카 라멘집 둘러보기", G + "cafe-jp-menu-namupan.jpg", "사진: 영진종합목재",
+  _JM + "밝은 집성목 판으로 벽을 마감하고, 그 위에 손글씨를 쓴 나무판 메뉴를 줄지어 걸었습니다.",
+  [(50, 45, "손글씨 나무판 메뉴", "woodwall", "길쭉한 원목 판에 붓글씨로 메뉴를 써서 걸었습니다. 가게 분위기가 바로 살아납니다.", "/qna/namu-ganpan.html", "나무 간판 만들기", [("/qna/namu-ganpan-jaeryo.html", "나무 간판 재료"), ("/cut.html", "원하는 크기로 재단")]),
+   (60, 85, "밝은 집성목 벽 마감", "jipseong", "밝은 색 집성목 판을 이어 붙여 벽을 마감했습니다.", "/gagyeok/jipseong-gagyeok.html", "집성목 가격", [("/jajae/jipseong.html", "집성목 알아보기")])]),
+ ("jp-gyeokja-facade", "세로 목재 살 외벽과 격자 미닫이문 — 일본 오사카 법선사 골목 요리집 외장 둘러보기", G + "jp-gyeokja-facade.jpg", "사진: 영진종합목재",
+  _JM + "흰 미장벽 위에 짙은 갈색 세로 목재 살을 두르고, 입구는 가는 살 격자 미닫이문, 처마 끝에는 빗물 체인을 달았습니다. 상호는 모자이크했어요.",
+  [(25, 35, "짙은 갈색 세로 목재 살", "siding", "가는 각재를 촘촘히 세워 창을 가리고 외벽에 리듬을 줬습니다.", "/qna/gansal-partition.html", "간살(격자) 알아보기", [("/gagyeok/gakjae-gagyeok.html", "각재 가격"), ("/gagyeok/oilstain.html", "오일스테인 가격")]),
+   (68, 55, "격자 미닫이문", "door", "가는 살을 촘촘히 짠 나무 미닫이문입니다.", "/qna/gansal-sliding-door.html", "간살 미닫이문", [("/yerim/", "예림 중문·도어")]),
+   (36, 70, "화강석 문주와 판석 바닥", "brick", "입구 앞에 화강석 기둥을 세우고 바닥은 판석을 깔았습니다.", "/qna/hwagangseok-gyedan.html", "화강석 알아보기", [])]),
+ ("jp-gyeokja-nangan", "목재 격자 난간과 석재 하부 — 일본 오사카 법선사 골목 외장 둘러보기", G + "jp-gyeokja-nangan.jpg", "사진: 영진종합목재",
+  _JM + "아래는 짙은 석재(워시드 마감)로 쌓고, 위는 원목 격자 난간을 둘러 조명이 새어 나오게 했습니다. 지나가는 사람은 모자이크했어요.",
+  [(35, 35, "원목 격자 난간", "gakjae", "세로 살과 가로 띠장을 짜 맞춘 원목 난간입니다. 데크 난간으로도 그대로 쓸 수 있습니다.", "/qna/deck-nangan.html", "데크 난간 만들기", [("/qna/deck-nangan-nopi.html", "난간 높이"), ("/jajae/bangbu.html", "방부목 알아보기")]),
+   (45, 80, "짙은 석재 하부 벽", "brick", "아래 벽을 돌 알갱이가 보이는 짙은 석재로 마감해 튼튼해 보입니다.", "/qna/terrazzo.html", "테라조·석재 마감", [("/qna/seokjae-vs-porcelain.html", "석재 vs 포세린")])]),
+]
