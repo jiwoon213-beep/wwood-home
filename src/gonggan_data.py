@@ -1919,3 +1919,10 @@ SCENES += [
    (55, 35, "흰 원목 스툴", "furniture", "다리가 휜 원목 스툴을 줄지어 놓았습니다.", "/mandeul/seutul.html", "스툴 만들기", [("/qna/wonmok-stool-dari.html", "원목 스툴 다리")]),
    (75, 15, "비계 파이프 테이블", "hardware", "비계용 쇠 파이프로 다리를 짜고 합판 상판을 얹은 큰 테이블입니다.", "/mandeul/jakeopdae.html", "작업대 만들기", [("/gagyeok/hapan-gagyeok.html", "합판 가격")])]),
 ]
+
+SCENES += [
+ ("cafe-jp-green-hapan", "초록 스테인을 바른 합판 선반 — 일본 오사카성 공원 카페 둘러보기", G + "cafe-jp-green-hapan.jpg", "사진: 영진종합목재",
+  _JM + "카페 테이블·선반을 구조용 합판으로 짜고 초록색 스테인을 발랐습니다. 나뭇결과 옹이, 합판 등급 도장까지 그대로 비쳐서 꾸미지 않은 멋이 납니다.",
+  [(55, 40, "초록 스테인 합판", "wall", "칠이 덮지 않고 스며드는 스테인이라 합판 나뭇결과 옹이가 그대로 보입니다.", "/qna/hapan-stain.html", "합판 스테인 바르기", [("/gagyeok/hapan-gagyeok.html", "합판 가격"), ("/qna/oilstain-color.html", "스테인 색 고르기")]),
+   (50, 82, "합판 상자 선반", "shelf", "합판을 재단해 상자처럼 짜면 간단한 진열 선반이 됩니다.", "/mandeul/byeokseonban.html", "벽선반 만들기", [("/cut.html", "합판 원하는 크기로 재단")])]),
+]
