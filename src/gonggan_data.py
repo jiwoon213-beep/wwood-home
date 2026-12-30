@@ -1926,3 +1926,14 @@ SCENES += [
   [(55, 40, "초록 스테인 합판", "wall", "칠이 덮지 않고 스며드는 스테인이라 합판 나뭇결과 옹이가 그대로 보입니다.", "/qna/hapan-stain.html", "합판 스테인 바르기", [("/gagyeok/hapan-gagyeok.html", "합판 가격"), ("/qna/oilstain-color.html", "스테인 색 고르기")]),
    (50, 82, "합판 상자 선반", "shelf", "합판을 재단해 상자처럼 짜면 간단한 진열 선반이 됩니다.", "/mandeul/byeokseonban.html", "벽선반 만들기", [("/cut.html", "합판 원하는 크기로 재단")])]),
 ]
+
+SCENES += [
+ ("cafe-jp-gojae-sanggabang", "고재 느낌 판재를 엇갈려 붙인 문 위 벽 — 일본 오사카 레스토랑 입구 둘러보기", G + "cafe-jp-gojae-sanggabang.jpg", "사진: 영진종합목재",
+  _JM + "입구 문 위 벽을 길이가 다른 고재 느낌 판재로 엇갈려 붙이고, 아래 문틀과 창틀은 같은 나무색으로 맞췄습니다.",
+  [(45, 30, "고재 느낌 판재 벽", "woodwall", "톱자국·옹이가 남은 판재를 길이를 다르게 엇갈려 붙였습니다.", "/qna/wood-byeok-panel.html", "나무 벽 판넬 만들기", [("/gagyeok/oilstain.html", "오일스테인 가격"), ("/tteori/", "떨이몰 자투리 목재")]),
+   (30, 80, "원목 문틀·창틀", "door", "유리문 둘레를 원목 문틀로 감쌌습니다.", "/yerim/", "예림 문틀·도어", [("/qna/munteul-molding.html", "문틀 몰딩")])]),
+ ("cafe-jp-wainscot-window", "원목 웨인스코팅과 흰 격자 유리창 — 일본 오사카 레스토랑 외관 둘러보기", G + "cafe-jp-wainscot-window.jpg", "사진: 영진종합목재",
+  _JM + "가게 앞 아래쪽은 나무 판넬로 사각 틀을 짠 웨인스코팅, 위쪽은 흰 격자 창틀에 무늬 시트를 붙인 반투명 유리로 마감했습니다. 포스터·광고판은 모자이크했어요.",
+  [(45, 75, "나무 판넬 웨인스코팅", "molding", "사각 틀 안에 세로 홈 판을 넣어 아래 벽을 마감했습니다.", "/qna/wainscoting-sigong.html", "웨인스코팅 시공", [("/gagyeok/molding-gagyeok.html", "몰딩 가격"), ("/younglim/", "영림 몰딩·월")]),
+   (40, 35, "흰 격자 창틀과 무늬 유리 시트", "wall", "흰 격자 창살에 반투명 무늬 시트를 붙여 안이 덜 보이게 했습니다.", "/qna/gansal-partition.html", "격자 파티션 알아보기", [("/yeongyeol/shassi.html", "창호·샷시 시공 연결")])]),
+]
