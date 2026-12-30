@@ -1902,3 +1902,20 @@ SCENES += [
   [(30, 70, "흰 각재 격자 프레임 벽", "molding", "미장 벽 위에 흰 각재로 칸을 나눠 웨인스코팅처럼 꾸몄습니다.", "/qna/wainscoting-sigong.html", "웨인스코팅 시공", [("/gagyeok/molding-gagyeok.html", "몰딩 가격")]),
    (55, 22, "곡면 천장 간접조명", "ceiling", "천장 단을 둥글게 휘어 그 틈에 조명을 숨겼습니다.", "/qna/uomul-cheonjang-ganjeop.html", "우물천장 간접조명", [])]),
 ]
+
+SCENES += [
+ ("cafe-jp-nochul-ceiling", "노출 천장과 사각 펜던트 조명 — 일본 오사카성 공원 카페 천장 둘러보기", G + "cafe-jp-nochul-ceiling.jpg", "사진: 영진종합목재",
+  _JM + "천장을 막지 않고 덕트·배관·전선을 그대로 드러낸 노출 천장 카페입니다. 달대볼트에 찬넬을 걸고 사각 조명과 라인 조명을 매달았어요.",
+  [(42, 70, "사각 펜던트·라인 조명", "ceiling", "천장에 찬넬을 매달고 사각 조명과 긴 라인 조명을 줄지어 달았습니다.", "/qna/line-jomyeong.html", "라인 조명 알아보기", [("/yeongyeol/jeongi.html", "전기·조명 시공 연결")]),
+   (15, 55, "은박 보온 덕트", "ceiling", "냉난방 덕트를 은박 보온재로 감싸 그대로 노출했습니다.", "/qna/nochul-cheonjang.html", "노출 천장 알아보기", [("/qna/nochul-cheonjang-paint.html", "노출 천장 도장")]),
+   (60, 30, "달대볼트와 찬넬", "hardware", "천장 슬래브에 앙카를 박고 달대볼트로 찬넬을 내려 설비를 매달았습니다.", "/cheolmul/bolt.html", "앙카볼트·구조 피스", [("/qna/concrete-cheonjang-pis.html", "콘크리트 천장 고정")])]),
+ ("cafe-jp-ppumchil", "뿜칠 단열 천장과 노출 배관 — 일본 오사카성 공원 카페 둘러보기", G + "cafe-jp-ppumchil.jpg", "사진: 영진종합목재",
+  _JM + "천장 보와 기둥에 회색 뿜칠(내화·단열 피복)이 그대로 보이고, 그 아래 흰 배관·덕트·에어컨을 드러낸 노출 천장입니다.",
+  [(35, 30, "뿜칠 피복 보", "ceiling", "보와 기둥에 섬유질 재료를 뿜어 붙여 불·열을 막았습니다. 노출 천장에서는 이 질감이 그대로 디자인이 됩니다.", "/qna/spray-foam-danyeol.html", "뿜칠 단열 알아보기", [("/qna/cheonjang-danyeol.html", "천장 단열"), ("/jajae/insul.html", "단열재 알아보기")]),
+   (55, 45, "노출 배관과 덕트", "ceiling", "배관·전선을 정리해 천장 아래로 가지런히 매달았습니다.", "/qna/nochul-cheonjang.html", "노출 천장 알아보기", [])]),
+ ("cafe-jp-concrete-floor", "콘크리트 바닥과 원목 스툴 — 일본 오사카성 공원 카페 바닥 둘러보기", G + "cafe-jp-concrete-floor.jpg", "사진: 영진종합목재",
+  _JM + "바닥은 따로 마감재를 깔지 않고 콘크리트를 매끈하게 다듬어 코팅했습니다. 비계 파이프로 짠 큰 테이블에 흰 원목 스툴을 놓았어요.",
+  [(45, 70, "코팅한 콘크리트 바닥", "tile", "콘크리트를 갈아 코팅만 했습니다. 시간이 지나면 잔금이 생기는데, 에폭시·폴리싱으로 보수합니다.", "/qna/badak-epoxy.html", "바닥 에폭시", [("/qna/concrete-crack.html", "콘크리트 균열 보수"), ("/qna/concrete-bunjin.html", "콘크리트 분진 막기")]),
+   (55, 35, "흰 원목 스툴", "furniture", "다리가 휜 원목 스툴을 줄지어 놓았습니다.", "/mandeul/seutul.html", "스툴 만들기", [("/qna/wonmok-stool-dari.html", "원목 스툴 다리")]),
+   (75, 15, "비계 파이프 테이블", "hardware", "비계용 쇠 파이프로 다리를 짜고 합판 상판을 얹은 큰 테이블입니다.", "/mandeul/jakeopdae.html", "작업대 만들기", [("/gagyeok/hapan-gagyeok.html", "합판 가격")])]),
+]
