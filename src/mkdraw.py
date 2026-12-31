@@ -1026,6 +1026,13 @@ m += [B(0, 880, z, 900, 20, 120, "bangbu") for z in _tz]  # 16-19 앞판
 m += [B(110, 110, 0, 680, 680, 380, "soil")]  # 20 퇴비
 MODELS["toebiham"] = ("방부목 퇴비함 900×900×570", m)
 STEPS["toebiham"] = "0:12|12:16|16:20|*"
+m = [B(50, 30, 0, 18, 340, 282, "wood2"), B(532, 30, 0, 18, 340, 282, "wood2"), B(68, 191, 202, 464, 18, 80, "wood2"), B(0, 0, 282, 600, 400, 18, "wood2")]
+MODELS["kaempingteibeul"] = ("캠핑 좌식 테이블 600×400×300", m)
+STEPS["kaempingteibeul"] = "0:2|2|3|*"
+m = [B(0, 0, 0, 260, 12, 98, "misong"), B(0, 138, 0, 260, 12, 98, "misong"), B(0, 12, 0, 12, 126, 98, "misong"), B(248, 12, 0, 12, 126, 98, "misong"),
+     B(0, 0, 98, 55, 150, 12, "misong"), B(205, 0, 98, 55, 150, 12, "misong"), B(55, 0, 98, 150, 60, 12, "misong"), B(55, 90, 98, 150, 60, 12, "misong")]
+MODELS["gaktisyu"] = ("원목 각티슈 케이스 260×150×110", m)
+STEPS["gaktisyu"] = "0:4|4:8|4:8|*"
 def _idx(spec, n):
     if spec == "*": return set(range(n))
     out = set()
