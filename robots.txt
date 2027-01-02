@@ -5,6 +5,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -17,6 +18,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -34,6 +36,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Googlebot
 Allow: /
@@ -42,6 +45,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -54,6 +58,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -71,6 +76,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Bingbot
 Allow: /
@@ -79,6 +85,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -91,6 +98,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -108,6 +116,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Yeti
 Allow: /
@@ -116,6 +125,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -128,6 +138,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -145,6 +156,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Daumoa
 Allow: /
@@ -153,6 +165,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -165,6 +178,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -182,6 +196,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: OAI-SearchBot
 Allow: /
@@ -190,6 +205,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -202,6 +218,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -219,6 +236,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: ChatGPT-User
 Allow: /
@@ -227,6 +245,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -239,6 +258,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -256,6 +276,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: GPTBot
 Allow: /
@@ -264,6 +285,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -276,6 +298,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -293,6 +316,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: ClaudeBot
 Allow: /
@@ -301,6 +325,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -313,6 +338,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -330,6 +356,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Claude-SearchBot
 Allow: /
@@ -338,6 +365,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -350,6 +378,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -367,6 +396,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Claude-User
 Allow: /
@@ -375,6 +405,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -387,6 +418,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -404,6 +436,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: PerplexityBot
 Allow: /
@@ -412,6 +445,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -424,6 +458,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -441,6 +476,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Perplexity-User
 Allow: /
@@ -449,6 +485,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -461,6 +498,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -478,6 +516,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Google-Extended
 Allow: /
@@ -486,6 +525,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -498,6 +538,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -515,6 +556,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Applebot
 Allow: /
@@ -523,6 +565,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -535,6 +578,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -552,6 +596,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Applebot-Extended
 Allow: /
@@ -560,6 +605,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -572,6 +618,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -589,6 +636,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Bravebot
 Allow: /
@@ -597,6 +645,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -609,6 +658,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -626,6 +676,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: DuckAssistBot
 Allow: /
@@ -634,6 +685,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -646,6 +698,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -663,6 +716,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Amazonbot
 Allow: /
@@ -671,6 +725,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -683,6 +738,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -700,6 +756,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: meta-externalagent
 Allow: /
@@ -708,6 +765,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -720,6 +778,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -737,6 +796,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: CCBot
 Allow: /
@@ -745,6 +805,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -757,6 +818,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -774,6 +836,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: MistralAI-User
 Allow: /
@@ -782,6 +845,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -794,6 +858,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -811,6 +876,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: YouBot
 Allow: /
@@ -819,6 +885,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -831,6 +898,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -848,6 +916,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: cohere-ai
 Allow: /
@@ -856,6 +925,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -868,6 +938,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -885,6 +956,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: Grok
 Allow: /
@@ -893,6 +965,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -905,6 +978,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -922,6 +996,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 User-agent: xAI-Bot
 Allow: /
@@ -930,6 +1005,7 @@ Allow: /bupum/p/1035.html
 Allow: /bupum/p/1077.html
 Allow: /bupum/p/11859.html
 Allow: /bupum/p/11910.html
+Allow: /bupum/p/1328.html
 Allow: /bupum/p/1739.html
 Allow: /bupum/p/195.html
 Allow: /bupum/p/2658.html
@@ -942,6 +1018,7 @@ Allow: /bupum/p/551.html
 Allow: /bupum/p/5653.html
 Allow: /bupum/p/6114.html
 Allow: /bupum/p/6549.html
+Allow: /bupum/p/6763.html
 Allow: /bupum/p/694.html
 Allow: /bupum/p/6944.html
 Allow: /bupum/p/7326.html
@@ -959,6 +1036,7 @@ Allow: /bupum/p/8316.html
 Allow: /bupum/p/8883.html
 Allow: /bupum/p/913.html
 Allow: /bupum/p/9742.html
+Allow: /bupum/p/index.html
 
 Sitemap: https://www.wwood.co.kr/sitemap.xml
 Sitemap: https://www.wwood.co.kr/sitemap-video.xml
