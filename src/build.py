@@ -2696,7 +2696,7 @@ var h=location.hash.slice(1);if(h){{var ix=[].slice.call(sl.children).findIndex(
         oth2 = [x for x in _GG.SCENES if _GG.cat(x[0]) != _mc]
         ld = {"@context": "https://schema.org", "@type": "ImageObject", "contentUrl": img if img.startswith("http") else BASE + img, "name": ttl, "description": lead,
               "about": [{"@type": "Thing", "name": sp[2], "url": BASE + sp[5]} for sp in spots]}
-        page(f"gonggan/{slug}.html", ttl + " | 영진목재", (lead + " " + ", ".join(sp[2] for sp in spots))[:155],
+        page(f"gonggan/{slug}.html", ttl + " | 영진목재", (ttl.split(" — ")[0] + ". " + re.sub(r"^(사장님이 [^.]*찍은 사진입니다\. |영진목재 창고에 지금 쌓여 있는 실물입니다\([^)]*\)\. 재고는 그날그날 바뀌니 수량은 전화로 확인해 주세요\. )", "", lead) + " " + ", ".join(sp[2] for sp in spots))[:155],
              f'''<section class="wrap sec"><p class="crumb"><a href="/gonggan/">공간 사진 둘러보기</a> › {E(ttl.split(" — ")[0])}</p><h1>{E(ttl)}</h1><p class="lead">{E(lead)}</p>
 {_gscene(sc).replace('<div class="hsl', _gnav + '<div class="hsl', 1)}
 <p class="small muted">사진 속 제품은 매장에서 주문·상담할 수 있습니다(가격·재고는 매장 문의). 비슷한 다른 자재로 같은 느낌을 내는 방법도 안내해 드립니다.</p></section>
@@ -3494,6 +3494,32 @@ EV.forEach(function(s){var t=document.createElement("tr");t.innerHTML="<td>"+s[1
                     return m.group(1) + 'alt="' + _t.replace('"', '') + ' 사진"'
                 _h2 = re.sub(r'(<img\b[^>]*?)alt=""', _alt2, _h2)
             if _h2 != _h: open(_f, "w", encoding="utf-8").write(_h2)
+    # 레이아웃 밀림(CLS) 줄이기: 우리 사진인데 width/height가 없는 <img>에 실제 크기를 넣음
+    try:
+        from PIL import Image as _PI
+        _WH = {}
+        def _whf(m):
+            _tag = m.group(0)
+            if " width=" in _tag: return _tag
+            _yt = re.search(r'src="https://i\.ytimg\.com/vi/[^/"]+/(hq|mq|sd|maxres)default\.jpg"', _tag)
+            if _yt: _w, _hh = {"hq": (480, 360), "mq": (320, 180), "sd": (640, 480), "maxres": (1280, 720)}[_yt.group(1)]; return _tag[:4] + f' width="{_w}" height="{_hh}"' + _tag[4:]
+            _sm = re.search(r'src="(/[^"]+\.(?:jpe?g|png|webp|gif))"', _tag)
+            if not _sm: return _tag
+            _p = _sm.group(1)
+            if _p not in _WH:
+                _fp = os.path.join(OUT, _p.lstrip("/"))
+                if not os.path.exists(_fp): _fp = os.path.join(ROOT, _p.lstrip("/"))
+                if not os.path.exists(_fp): _fp = os.path.join(ROOT, "..", _p.lstrip("/"))
+                try:
+                    with _PI.open(_fp) as _im: _WH[_p] = _im.size
+                except Exception: _WH[_p] = None
+            if not _WH[_p]: return _tag
+            return _tag[:4] + f' width="{_WH[_p][0]}" height="{_WH[_p][1]}"' + _tag[4:]
+        for _f in glob.glob(f"{OUT}/**/*.html", recursive=True):
+            _h = open(_f, encoding="utf-8").read()
+            _h2 = re.sub(r"<img\b[^>]*>", _whf, _h)
+            if _h2 != _h: open(_f, "w", encoding="utf-8").write(_h2)
+    except Exception as _e: print("img WH skip", _e)
     # 매장 자재 실물 사진(사장님 자재 폴더, 직접 촬영) → 자재 페이지 안 갤러리(새 페이지 없음)
     _tn = lambda p: "/assets/jajae/t/" + p.rsplit("/", 1)[1]
     try: _MP = json.load(open(f"{ROOT}/data/matphotos.json", encoding="utf-8"))
